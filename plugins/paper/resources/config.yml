@@ -3,8 +3,9 @@
 # A Lunarya Központ címe (ez jelenik meg a kirúgási üzenetekben is)
 center-url: "https://kozpont.lunarya.hu"
 
-# Szerverkulcs a Központból. Készíts egyet a Központ szerverén:
-#   npm run cli -- server-key
+# Szerverkulcs a Központból. Készíts egyet a Központ konzolában (panel: Lunarya NodeJS → Konzol):
+#   server-key
+# (saját gépen: npm run cli -- server-key)
 # majd írd be a Központ .env fájljában a SERVER_API_KEYS sorába ÉS ide.
 server-key: ""
 
