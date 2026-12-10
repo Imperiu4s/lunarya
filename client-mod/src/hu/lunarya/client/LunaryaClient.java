@@ -34,7 +34,7 @@ public final class LunaryaClient implements ClientModInitializer {
 
     public static final String SERVER_NAME = prop("lunarya.serverName", "Lunarya");
     public static final String SERVER_ADDRESS = prop("lunarya.server", "node.solaryn.hu");
-    public static final String VERSION = prop("lunarya.version", "1.0.0");
+    public static final String VERSION = prop("lunarya.version", "1.1.0");
     /** A kliens készítői (főmenü, modulmenü, mod-adatok). */
     public static final String[] AUTHORS = {"Imperiu4s", "Noemi"};
 

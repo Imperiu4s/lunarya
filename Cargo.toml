@@ -1,6 +1,6 @@
 [package]
 name = "lunarya-launcher"
-version = "1.0.0"
+version = "1.1.0"
 authors = ["Imperiu4s", "Noemi"]
 edition = "2021"
 description = "Lunarya – optimalizált Minecraft kliens és launcher"
