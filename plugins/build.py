@@ -172,10 +172,33 @@ def build(name: str, javac: Path) -> Path:
         res = HERE / name / "resources"
         for f in sorted(res.rglob("*")):
             if f.is_file():
-                data = f.read_text(encoding="utf-8").replace("${version}", VERSION).encode("utf-8")
-                z.writestr(f.relative_to(res).as_posix(), data)
+                text = f.read_text(encoding="utf-8").replace("${version}", VERSION)
+                if f.suffix in (".yml", ".yaml"):
+                    check_yaml(f, text)
+                z.writestr(f.relative_to(res).as_posix(), text.encode("utf-8"))
     print(f"Kész: {jar.relative_to(PROJECT)}")
     return jar
+
+
+def check_yaml(path: Path, text: str) -> None:
+    """Érvénytelen plugin.yml-lel a szerver el sem indítja a plugint – ezt már fordításkor kiszűrjük."""
+    try:
+        import yaml  # PyYAML; ha nincs telepítve, az ellenőrzés kimarad
+    except ImportError:
+        print(f"  (a {path.name} ellenőrzése kimaradt: pip install pyyaml)")
+        return
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        sys.exit(f"Hibás YAML: {path.relative_to(PROJECT)}\n{e}")
+    if path.name == "plugin.yml":
+        missing = [k for k in ("name", "version", "main") if not (isinstance(data, dict) and data.get(k))]
+        if missing:
+            sys.exit(f"A plugin.yml-ből hiányzik: {', '.join(missing)}")
+        for section in ("commands", "permissions"):
+            for key, value in (data.get(section) or {}).items():
+                if not isinstance(value, dict):
+                    sys.exit(f"A plugin.yml {section}.{key} bejegyzése hibás (nem kulcs–érték lista).")
 
 
 def main() -> None:

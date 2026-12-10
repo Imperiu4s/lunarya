@@ -12,7 +12,7 @@ commands:
     permission: lunarya.admin
   kredit:
     description: Kreditegyenleg és toplista; konzolból kreditkezelés (offline játékosoknak is)
-    usage: /kredit [játékos | top]  (konzolból: kredit ad | elvesz | beallit <játékos> <összeg> [indok])
+    usage: '/kredit [játékos | top] – konzolból: kredit ad | elvesz | beallit <játékos> <összeg> [indok]'
     aliases: [kreditek, credit, credits]
     permission: lunarya.credits
 permissions:
