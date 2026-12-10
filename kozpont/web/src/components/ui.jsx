@@ -1,5 +1,6 @@
 // A Központ közös építőelemei: gombok, mezők, ablakok, értesítések, játékosfej, kredit.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CircleAlert,
   CircleCheck,
@@ -243,7 +244,8 @@ export function Modal({ title, sub, icon, tone, onClose, children, footer, wide 
       document.body.style.overflow = prev;
     };
   }, [onClose]);
-  return (
+  // Portálon át a <body>-ba: az üvegpanelek (backdrop-filter) befoglalnák a fix pozíciójú ablakot.
+  return createPortal(
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}>
       <div className={`modal${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
         <div className="modal-head">
@@ -259,7 +261,8 @@ export function Modal({ title, sub, icon, tone, onClose, children, footer, wide 
         <div className="modal-body">{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
