@@ -110,3 +110,23 @@ export function sendTicketReply(user, ticket, body) {
     `Válasz érkezett a #${ticket.id} ticketedre:\n\n${body}\n\n${link}`,
   );
 }
+
+/** Hírlevél egy új felhívásról azoknak, akik ehhez hozzájárultak (sorban, hogy az SMTP ne fulladjon le). */
+export async function sendNewsletter(users, news) {
+  const link = config.websiteUrl ? `${config.websiteUrl}/hirek/${news.id}` : `${config.publicUrl}/fiok`;
+  const plain = String(news.body).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  for (const user of users) {
+    await send(
+      user.email,
+      `${news.title} – Lunarya`,
+      layout(
+        news.title,
+        `<span style="white-space:pre-wrap">${escapeHtml(plain.slice(0, 1500))}</span>`,
+        'Elolvasom',
+        link,
+        `Ezt a levelet azért kaptad, mert a Lunarya Központ beállításaiban feliratkoztál a hírlevélre. Leiratkozni ugyanott tudsz: ${escapeHtml(config.publicUrl)}/fiok/beallitasok`,
+      ),
+      `${news.title}\n\n${plain}\n\n${link}\n\nLeiratkozás: ${config.publicUrl}/fiok/beallitasok`,
+    );
+  }
+}

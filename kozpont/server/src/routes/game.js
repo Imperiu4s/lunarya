@@ -2,8 +2,9 @@
 import { Router } from 'express';
 import { config } from '../config.js';
 import { q, tx, now } from '../db.js';
-import { serverKey } from '../auth.js';
+import { liftExpiredBan, serverKey } from '../auth.js';
 import { addCredits } from '../store.js';
+import { heartbeat } from '../playtime.js';
 import { audit, fail, int, limit, text, USERNAME_RE } from '../util.js';
 
 export const gameRouter = Router();
@@ -39,13 +40,14 @@ serverRouter.get('/has-joined', (req, res) => {
     const row = q.get('SELECT * FROM game_joins WHERE nonce = ?', nonce);
     if (!row || row.created_at < now() - JOIN_TTL) return null;
     q.run('DELETE FROM game_joins WHERE nonce = ?', nonce);
-    return q.get('SELECT * FROM users WHERE id = ?', row.user_id);
+    return liftExpiredBan(q.get('SELECT * FROM users WHERE id = ?', row.user_id));
   });
   if (!result || result.username_lower !== username.toLowerCase()) {
     return res.status(404).json({ ok: false, error: 'A csatlakozás nincs igazolva.' });
   }
   if (result.banned) {
-    return res.status(403).json({ ok: false, banned: true, error: result.ban_reason || 'Ki vagy tiltva a szerverről.' });
+    const until = result.ban_expires_at ? ` (lejár: ${new Date(result.ban_expires_at).toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' })})` : '';
+    return res.status(403).json({ ok: false, banned: true, error: `${result.ban_reason || 'Ki vagy tiltva a szerverről.'}${until}` });
   }
   q.run('UPDATE users SET last_join_at = ? WHERE id = ?', now(), result.id);
   const rank = result.rank && (!result.rank_expires_at || result.rank_expires_at > now()) ? result.rank : null;
@@ -60,6 +62,8 @@ serverRouter.get('/deliveries', (req, res) => {
     .map((s) => s.trim().toLowerCase())
     .filter((s) => USERNAME_RE.test(s))
     .slice(0, 500);
+  // a fent lévő játékosok listájából számoljuk a játékidőt és az online állapotot
+  heartbeat(server, online);
   const claimed = tx(() => {
     // beragadt (10 percnél régebben lefoglalt, nem visszaigazolt) tételek újra sorra kerülnek
     q.run("UPDATE deliveries SET status = 'pending' WHERE status = 'claimed' AND delivered_at < ? AND attempts < 3", now() - 600_000);
@@ -97,7 +101,7 @@ serverRouter.post('/deliveries/ack', (req, res) => {
 });
 
 serverRouter.get('/user/:username', (req, res) => {
-  const u = q.get('SELECT * FROM users WHERE username_lower = ?', String(req.params.username).toLowerCase());
+  const u = liftExpiredBan(q.get('SELECT * FROM users WHERE username_lower = ?', String(req.params.username).toLowerCase()));
   if (!u) return res.status(404).json({ ok: false });
   res.json({ ok: true, uuid: u.uuid, username: u.username, banned: Boolean(u.banned), rank: u.rank, role: u.role });
 });

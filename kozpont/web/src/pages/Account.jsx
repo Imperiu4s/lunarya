@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Ban,
-  CalendarDays,
   CircleSlash,
   Crown,
   Download,
@@ -33,9 +32,23 @@ import {
   Upload,
   Zap,
   Check,
+  Clock,
+  Dices,
+  Newspaper,
+  Palette,
+  Search,
+  Send,
+  Trophy,
+  Users,
+  BadgePercent,
+  ImagePlus,
+  Library,
 } from 'lucide-react';
 import { ago, date, del, fileToDataUrl, get, num, post } from '../api.js';
-import { useAuth } from '../auth.jsx';
+import { isStaff, useAuth } from '../auth.jsx';
+import { Badge, Bars, dayLabel, duration, PlayerLink, useLoad } from '../components/extra.jsx';
+import { useTheme } from '../theme.jsx';
+import { Security } from './Security.jsx';
 import { useServerStatus } from '../components/Layout.jsx';
 import { CapeFront, SkinCanvas } from '../components/Skin.jsx';
 import {
@@ -44,7 +57,9 @@ import {
   CopyButton,
   Credits,
   Empty,
+  Face,
   Field,
+  Modal,
   PageHead,
   PasswordInput,
   Pill,
@@ -53,6 +68,7 @@ import {
   Spinner,
   Stat,
   Strength,
+  Switch,
   Tile,
   fieldFail,
   useForm,
@@ -119,6 +135,7 @@ export function Dashboard() {
     get('/me/orders').then((r) => setOrders(r.orders)).catch(() => setOrders([]));
     get('/me/cosmetics').then(setCos).catch(() => {});
   }, []);
+  const { data: perks } = useLoad('/me/perks');
   const cape = cos?.cosmetics.find((c) => c.id === cos.equipped)?.texture;
   const hour = new Date().getHours();
   const greet = hour < 5 ? 'Jó éjszakát' : hour < 10 ? 'Jó reggelt' : hour < 18 ? 'Szia' : 'Jó estét';
@@ -137,6 +154,18 @@ export function Dashboard() {
             Töltsd le a Lunarya klienst, lépj be ezzel a fiókkal, és már csatlakozhatsz is. A szerverre csak a Lunarya klienssel lehet
             fellépni.
           </p>
+          {(perks?.badges.length > 0 || user.discount > 0) && (
+            <div className="row tight">
+              {user.discount > 0 && (
+                <Pill tone="gold" icon={BadgePercent}>
+                  Egyéni kedvezmény: {user.discount}%{user.discountExpiresAt ? ` · lejár ${date(user.discountExpiresAt, false)}` : ''}
+                </Pill>
+              )}
+              {perks?.badges.map((b) => (
+                <Badge key={b.id} badge={b} />
+              ))}
+            </div>
+          )}
           <div className="row mt-s">
             {(site.downloadUrl || site.websiteUrl) && (
               <a className="btn" href={site.downloadUrl || `${site.websiteUrl}/letoltes`}>
@@ -180,7 +209,25 @@ export function Dashboard() {
           }
         />
         <Stat icon={ShoppingBag} tone="info" label="Vásárlások" value={orders ? num(orders.length) : '–'} foot={<Link to="/fiok/elozmenyek">Előzmények <ArrowRight /></Link>} />
-        <Stat icon={CalendarDays} tone="teal" label="Tag óta" value={<span style={{ fontSize: '1.15rem' }}>{date(user.createdAt, false)}</span>} foot={ago(user.createdAt)} />
+        <Stat
+          icon={Dices}
+          tone="pink"
+          label="Casino pörgetés"
+          value={num(user.casinoSpins)}
+          foot={
+            <Link to="/casino">
+              Casino <ArrowRight />
+            </Link>
+          }
+        />
+      </div>
+
+      <div className="grid g-dash">
+        <PlaytimeCard />
+        <div className="stack">
+          <StaffCard />
+          <FriendsCard />
+        </div>
       </div>
 
       <div className="grid g-dash">
@@ -246,6 +293,7 @@ export function Dashboard() {
               A kliens főmenüjében egy kattintással csatlakozhatsz.
             </p>
           </div>
+          <NewsCard />
           <div className="card pad row nw" style={{ alignItems: 'flex-start' }}>
             <Tile icon={LifeBuoy} tone="info" />
             <div className="grow">
@@ -259,6 +307,146 @@ export function Dashboard() {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function PlaytimeCard() {
+  const [range, setRange] = useState('week');
+  const { data } = useLoad(`/me/playtime?range=${range}`, [range]);
+  const month = range === 'month';
+  return (
+    <div className="card">
+      <CardHead icon={Clock} title="Játékidő" sub={data ? `Mindösszesen ${duration(data.allTime)} a szerveren` : null}>
+        <Seg
+          value={range}
+          onChange={setRange}
+          items={[
+            { value: 'week', label: '7 nap' },
+            { value: 'month', label: '30 nap' },
+          ]}
+        />
+      </CardHead>
+      <div className="card-body">
+        {!data ? (
+          <Skeleton rows={4} />
+        ) : (
+          <>
+            <div className="faint" style={{ marginBottom: 12 }}>
+              Ebben az időszakban: <strong style={{ color: 'var(--text)' }}>{duration(data.total)}</strong>
+            </div>
+            <Bars
+              items={data.days.map((d) => ({ label: dayLabel(d.day, month), value: Math.round(d.seconds / 60), title: `${dayLabel(d.day, true)}: ${duration(d.seconds)}` }))}
+              labelEvery={month ? 5 : 1}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FriendsCard() {
+  const { data } = useLoad('/friends');
+  const online = data?.friends.filter((f) => f.online) || [];
+  return (
+    <div className="card">
+      <CardHead icon={Users} title="Barátok" sub={data ? `${online.length} online · ${data.friends.length} összesen` : null}>
+        <Link to="/baratok" className="btn ghost sm">
+          Mind <ArrowRight />
+        </Link>
+      </CardHead>
+      {!data ? (
+        <Skeleton rows={2} />
+      ) : !data.friends.length ? (
+        <div className="card-body faint">
+          Még nincs barátod. <Link to="/jatekosok">Keress játékosokat</Link>
+          {data.incoming.length ? ` · ${data.incoming.length} bejövő jelölés` : ''}
+        </div>
+      ) : (
+        <div className="list">
+          {(online.length ? online : data.friends).slice(0, 4).map((f) => (
+            <div key={f.id} className="list-item">
+              <PlayerLink name={f.username} skin={f.skin} online={f.online} />
+              <div className="grow" />
+              <span className="faint nowrap">{f.online ? f.server || 'Online' : f.lastSeenAt ? ago(f.lastSeenAt) : ''}</span>
+            </div>
+          ))}
+          {data.incoming.length > 0 && (
+            <Link to="/baratok" className="list-item hover">
+              <Pill tone="info">{data.incoming.length} bejövő jelölés</Pill>
+            </Link>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StaffCard() {
+  const { user } = useAuth();
+  const { data } = useLoad(isStaff(user) ? '/staff/my-stats' : null);
+  if (!data?.staff) return null;
+  const diff = data.points - data.prevPoints;
+  return (
+    <div className="card pad stack s">
+      <div className="row nw">
+        <Tile icon={Trophy} tone="gold" />
+        <div className="grow">
+          <div style={{ fontWeight: 650 }}>Csapatpontjaid ebben a hónapban</div>
+          <div className="faint">
+            Előző hónap: {num(data.prevPoints)} pont {diff ? `(${diff > 0 ? '+' : ''}${num(diff)})` : ''}
+          </div>
+        </div>
+        <span className="big-num">{num(data.points)}</span>
+      </div>
+      <div className="mini-stats">
+        <span>
+          <strong>{num(data.closedTickets)}</strong> lezárt ticket
+        </span>
+        <span>
+          <strong>{num(data.replies)}</strong> válasz
+        </span>
+        <span>
+          <strong>{num(data.bans)}</strong> kitiltás
+        </span>
+        <span>
+          <strong>{duration(data.playtime, true)}</strong> játék
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function NewsCard() {
+  const { site } = useAuth();
+  const { data } = useLoad('/news?limit=3');
+  if (!data?.news.length) return null;
+  return (
+    <div className="card">
+      <CardHead icon={Newspaper} title="Hírek" />
+      <div className="list">
+        {data.news.map((n) => {
+          const inner = (
+            <>
+              <div className="grow">
+                <div className="title">{n.title}</div>
+                <div className="meta">{date(n.publishedAt, false)}</div>
+              </div>
+              {n.pinned && <Pill tone="gold">Kiemelt</Pill>}
+            </>
+          );
+          return site.websiteUrl ? (
+            <a key={n.id} href={`${site.websiteUrl}/hirek/${n.id}`} className="list-item hover">
+              {inner}
+            </a>
+          ) : (
+            <div key={n.id} className="list-item">
+              {inner}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -484,7 +672,156 @@ export function SkinPage() {
           )}
         </div>
       </div>
+
+      <SkinLibrary onCape={loadCos} />
     </>
+  );
+}
+
+const SUB_TONE = { pending: 'warn', accepted: 'ok', rejected: 'err', expired: 'gray' };
+
+function SkinLibrary({ onCape }) {
+  const { setUser } = useAuth();
+  const toast = useToast();
+  const { data } = useLoad('/me/skin/library');
+  const subs = useLoad('/me/skin/submissions');
+  const [kind, setKind] = useState('skin');
+  const [submit, setSubmit] = useState(false);
+  const items = data?.items.filter((i) => i.kind === kind) || [];
+  async function use(item) {
+    try {
+      const r = await post(`/me/skin/library/${item.id}`);
+      setUser(r.user);
+      if (item.kind === 'cape') onCape();
+      toast(item.kind === 'cape' ? `Köpeny felvéve: ${item.name}` : `Skin beállítva: ${item.name}`);
+    } catch (e) {
+      toast(e.message, 'error');
+    }
+  }
+  return (
+    <div className="grid g-dash" style={{ marginTop: 22, alignItems: 'start' }}>
+      <div className="card">
+        <CardHead icon={Library} title="Alap skinek és köpenyek" sub="Ingyen választható, a csapat által válogatott skinek és köpenyek.">
+          <Seg
+            value={kind}
+            onChange={setKind}
+            items={[
+              { value: 'skin', label: 'Skinek', icon: PersonStanding },
+              { value: 'cape', label: 'Köpenyek', icon: Sparkles },
+            ]}
+          />
+        </CardHead>
+        <div className="card-body">
+          {!data ? (
+            <Skeleton rows={3} />
+          ) : !items.length ? (
+            <Empty icon={Library} title="Itt még nincs semmi" text="Hamarosan érkeznek az első alap skinek." />
+          ) : (
+            <div className="cape-grid">
+              {items.map((i) => (
+                <button key={i.id} className="cape" onClick={() => use(i)} title={i.author ? `Készítette: ${i.author}` : i.name}>
+                  <div className="art">{i.kind === 'cape' ? <CapeFront src={i.url} scale={4.5} /> : <Face skin={i.url} size={64} />}</div>
+                  <span className="name">{i.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="card">
+        <CardHead icon={ImagePlus} title="Skin beküldése" sub="Küldd be a saját skinedet, és ha a csapat elfogadja, bekerül az alap skinek közé.">
+          <button className="btn outline sm" onClick={() => setSubmit(true)}>
+            <Send /> Beküldés
+          </button>
+        </CardHead>
+        {!subs.data ? (
+          <Skeleton rows={2} />
+        ) : !subs.data.submissions.length ? (
+          <div className="card-body faint">Még nem küldtél be skint. Egyszerre legfeljebb 3 várhat elbírálásra, 3 nap után lejárnak.</div>
+        ) : (
+          <div className="list">
+            {subs.data.submissions.map((x) => (
+              <div key={x.id} className="list-item">
+                <Face skin={x.url} size={32} />
+                <div className="grow">
+                  <div className="title">{x.name}</div>
+                  <div className="meta">
+                    {ago(x.createdAt)}
+                    {x.reason ? ` · ${x.reason}` : ''}
+                  </div>
+                </div>
+                <Pill tone={SUB_TONE[x.status]} dot>
+                  {x.statusLabel}
+                </Pill>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {submit && (
+        <SubmitSkinModal
+          onClose={() => setSubmit(false)}
+          onDone={() => {
+            setSubmit(false);
+            toast('Beküldve – a csapat hamarosan elbírálja.');
+            subs.load();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function SubmitSkinModal({ onClose, onDone }) {
+  const f = useForm({ name: '', model: 'classic' });
+  const [image, setImage] = useState(null);
+  const input = useRef(null);
+  async function pick(file) {
+    if (!file) return;
+    if (file.type !== 'image/png') return f.setError({ message: 'Csak PNG-képet tölthetsz fel.' });
+    const url = await fileToDataUrl(file);
+    const img = new Image();
+    img.onload = () => (img.width === 64 && img.height === 64 ? (setImage(url), f.setError(null)) : f.setError({ message: 'A skin 64×64-es PNG legyen.' }));
+    img.src = url;
+  }
+  return (
+    <Modal title="Skin beküldése" icon={ImagePlus} onClose={onClose}>
+      <form
+        className="stack"
+        onSubmit={f.submit(async (v) => {
+          if (!image) throw new Error('Válassz ki egy képet.');
+          await post('/me/skin/submissions', { name: v.name, model: v.model, image });
+          onDone();
+        })}
+      >
+        <Alert kind="error">{f.formError}</Alert>
+        <div className="row nw">
+          <div className="dropzone" role="button" tabIndex={0} style={{ flex: 1 }} onClick={() => input.current?.click()}>
+            {image ? <Face skin={image} size={64} /> : <Tile icon={Upload} />}
+            <strong>{image ? 'Másik kép választása' : 'Kép kiválasztása'}</strong>
+            <span>PNG · 64×64</span>
+            <input ref={input} type="file" accept="image/png" hidden onChange={(e) => pick(e.target.files?.[0])} />
+          </div>
+        </div>
+        <Field label="Név" error={f.fieldError('name')}>
+          <input value={f.values.name} onChange={f.set('name')} maxLength={40} required placeholder="Pl. Holdlovag" />
+        </Field>
+        <Field label="Kartípus">
+          <select value={f.values.model} onChange={f.set('model')}>
+            <option value="classic">Klasszikus</option>
+            <option value="slim">Vékony</option>
+          </select>
+        </Field>
+        <div className="row">
+          <button className="btn" disabled={f.busy}>
+            {f.busy ? <Spinner inline /> : <Send />} Beküldés
+          </button>
+          <button type="button" className="btn outline" onClick={onClose}>
+            Mégse
+          </button>
+        </div>
+      </form>
+    </Modal>
   );
 }
 
@@ -493,12 +830,18 @@ export function SkinPage() {
 export function History() {
   const [tab, setTab] = useState('orders');
   const [data, setData] = useState(null);
+  const [filter, setFilter] = useState({ q: '', from: '', to: '' });
+  const [applied, setApplied] = useState(filter);
   useEffect(() => {
     setData(null);
-    get(tab === 'orders' ? '/me/orders' : '/me/transactions')
+    const qs = new URLSearchParams();
+    if (applied.q) qs.set('q', applied.q);
+    if (applied.from) qs.set('from', new Date(`${applied.from}T00:00:00`).getTime());
+    if (applied.to) qs.set('to', new Date(`${applied.to}T23:59:59`).getTime());
+    get(tab === 'orders' ? '/me/orders' : `/me/transactions?${qs}`)
       .then(setData)
       .catch(() => setData({}));
-  }, [tab]);
+  }, [tab, applied]);
   return (
     <>
       <PageHead icon={HistoryIcon} title="Előzmények" sub="Minden vásárlásod és kreditmozgásod egy helyen." />
@@ -512,6 +855,24 @@ export function History() {
           ]}
         />
       </div>
+      {tab === 'tx' && (
+        <form
+          className="toolbar"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setApplied(filter);
+          }}
+        >
+          <div className="search">
+            <input placeholder="Keresés a leírásban (pl. átutalás, piac)" value={filter.q} onChange={(e) => setFilter({ ...filter, q: e.target.value })} />
+          </div>
+          <input type="date" value={filter.from} onChange={(e) => setFilter({ ...filter, from: e.target.value })} aria-label="Ettől" />
+          <input type="date" value={filter.to} onChange={(e) => setFilter({ ...filter, to: e.target.value })} aria-label="Eddig" />
+          <button className="btn outline">
+            <Search /> Szűrés
+          </button>
+        </form>
+      )}
       <div className="card">
         {!data ? (
           <Skeleton rows={5} />
@@ -661,6 +1022,8 @@ export function Settings() {
     <>
       <PageHead icon={SettingsIcon} title="Beállítások" sub="A fiókod biztonsága és adatai." />
       <div className="card pad-l">
+        <Security />
+
         <section className="settings-row">
           <div>
             <h2>
@@ -726,6 +1089,8 @@ export function Settings() {
           </form>
         </section>
 
+        <Preferences />
+
         <section className="settings-row">
           <div>
             <h2>
@@ -780,5 +1145,51 @@ export function Settings() {
         </section>
       </div>
     </>
+  );
+}
+
+function Preferences() {
+  const { user, setUser } = useAuth();
+  const toast = useToast();
+  const { theme, setTheme, available } = useTheme();
+  async function newsletter(on) {
+    try {
+      const r = await post('/me/newsletter', { on });
+      setUser(r.user);
+      toast(on ? 'Feliratkoztál a hírlevélre.' : 'Leiratkoztál a hírlevélről.');
+    } catch (e) {
+      toast(e.message, 'error');
+    }
+  }
+  return (
+    <section className="settings-row">
+      <div>
+        <h2>
+          <Palette /> Megjelenés és értesítések
+        </h2>
+        <p className="desc">A Központ témája ezen az eszközön, és hogy kapj-e e-mailt a fontos hírekről.</p>
+      </div>
+      <div className="stack" style={{ maxWidth: 560 }}>
+        <Switch checked={user.newsletter} onChange={(e) => newsletter(e.target.checked)}>
+          Hírlevél: e-mailt kérek a fontos hírekről és eseményekről
+        </Switch>
+        <div>
+          <div className="field-label" style={{ marginBottom: 8 }}>
+            Téma
+          </div>
+          <div className="theme-grid">
+            {[{ key: '', name: 'Lunarya (alap)' }, ...available].map((t) => (
+              <button key={t.key || 'base'} type="button" className={`theme-pick${theme === t.key ? ' on' : ''}`} onClick={() => setTheme(t.key)}>
+                <span className={`swatch theme-${t.key || 'base'}`} />
+                <span>{t.name}</span>
+                {t.isNew && <Pill tone="info">Új</Pill>}
+                {t.test && <Pill tone="warn">Teszt</Pill>}
+              </button>
+            ))}
+          </div>
+          {!available.length && <p className="faint" style={{ margin: '8px 0 0' }}>Ünnepi és évszakos témák itt jelennek meg, amikor elérhetők.</p>}
+        </div>
+      </div>
+    </section>
   );
 }

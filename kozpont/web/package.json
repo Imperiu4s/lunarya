@@ -17,7 +17,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
-    "skinview3d": "^3.4.2"
+    "skinview3d": "^3.4.2",
+    "uqr": "^0.1.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",

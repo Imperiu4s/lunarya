@@ -149,7 +149,7 @@ export function audit(req, action, target, data, actorId = req?.user?.id) {
 
 export function parseJson(s, fallback = {}) {
   try {
-    return JSON.parse(s);
+    return JSON.parse(s) ?? fallback;
   } catch {
     return fallback;
   }

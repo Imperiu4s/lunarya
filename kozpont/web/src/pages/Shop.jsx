@@ -4,6 +4,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   BadgeCheck,
+  BadgePercent,
+  CalendarClock,
   Clock,
   CreditCard,
   Crown,
@@ -62,8 +64,15 @@ export function Shop() {
 
   useEffect(() => {
     get('/shop/products')
-      .then(setData)
+      .then((d) => {
+        setData(d);
+        // a Rangok oldalról érkezve egyből a vásárlás nyílik meg
+        const want = Number(params.get('termek'));
+        const p = want && d.products.find((x) => x.id === want);
+        if (p && user) setBuying(p);
+      })
       .catch(() => setData({ categories: {}, products: [] }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const cats = data ? Object.entries(data.categories).filter(([k]) => data.products.some((p) => p.category === k)) : [];
@@ -104,6 +113,20 @@ export function Shop() {
         )}
       </div>
 
+      {data?.shopLock && (
+        <div className="mb">
+          <Alert kind="warn" title="A vásárlás most szünetel">
+            {data.shopLock.message}
+          </Alert>
+        </div>
+      )}
+      {user?.discount > 0 && (
+        <div className="mb">
+          <Alert kind="info" title={`${user.discount}% egyéni kedvezményed van`}>
+            Az árak már a kedvezménnyel együtt látszanak{user.discountExpiresAt ? `, ${new Date(user.discountExpiresAt).toLocaleDateString('hu-HU')}-ig` : ''}.
+          </Alert>
+        </div>
+      )}
       {cats.length > 1 && (
         <div className="mb">
           <Seg
@@ -134,11 +157,18 @@ export function Shop() {
             return (
               <article key={p.id} className={`card hover product cat-${p.category}`}>
                 <div className="product-art">
-                  {p.featured && (
-                    <span className="ribbon">
-                      <Pill tone="gold" icon={Flame}>
-                        Népszerű
-                      </Pill>
+                  {(p.featured || p.discount > 0) && (
+                    <span className="ribbon row tight">
+                      {p.discount > 0 && (
+                        <Pill tone="ok" icon={BadgePercent}>
+                          −{p.discount}%
+                        </Pill>
+                      )}
+                      {p.featured && (
+                        <Pill tone="gold" icon={Flame}>
+                          Népszerű
+                        </Pill>
+                      )}
                     </span>
                   )}
                   {p.image ? (
@@ -157,14 +187,20 @@ export function Shop() {
                         {p.days} nap
                       </Pill>
                     )}
+                    {p.until && (
+                      <Pill tone="warn" icon={CalendarClock}>
+                        {new Date(p.until).toLocaleDateString('hu-HU')}-ig kapható
+                      </Pill>
+                    )}
                   </div>
                   <h3>{p.name}</h3>
                   <div className="desc">{p.description}</div>
                   <div className="spread">
                     <span className="price">
                       <Gem /> {num(p.price)} <small>kredit</small>
+                      {p.originalPrice && <s className="old-price">{num(p.originalPrice)}</s>}
                     </span>
-                    <button className="btn sm" onClick={() => (user ? setBuying(p) : nav('/belepes?vissza=/bolt'))}>
+                    <button className="btn sm" disabled={Boolean(data.shopLock)} onClick={() => (user ? setBuying(p) : nav('/belepes?vissza=/bolt'))}>
                       <ShoppingCart /> Megveszem
                     </button>
                   </div>
@@ -245,8 +281,14 @@ function BuyModal({ product, categories, user, onClose, onDone }) {
           </div>
           <span className="price">
             <Gem /> {num(product.price)}
+            {product.originalPrice && <s className="old-price">{num(product.originalPrice)}</s>}
           </span>
         </div>
+        {product.discount > 0 && (
+          <Pill tone="ok" icon={BadgePercent}>
+            {product.discount}% kedvezménnyel
+          </Pill>
+        )}
         {rename && (
           <Field label="Új játékosnév" hint="A tárgyaid, a rangod és a telkeid megmaradnak. A launcherbe ezután az új névvel lépsz be.">
             <IconInput icon={UserCog} value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={16} autoFocus placeholder="pl. UjNevem" />

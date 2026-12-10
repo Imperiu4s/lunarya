@@ -6,13 +6,18 @@ import {
   clearSessionCookie,
   createSession,
   endUserSessions,
+  liftExpiredBan,
   publicUser,
   requireUser,
   setSessionCookie,
 } from '../auth.js';
 import { sendReset, sendVerify } from '../mail.js';
+import { nameVerdict } from '../names.js';
+import { normalizeRecovery, verifyTotp } from '../totp.js';
+import { rewardCreatorCode } from './community.js';
 import {
   audit,
+  parseJson,
   checkEmail,
   checkPassword,
   checkUsername,
@@ -50,6 +55,18 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
   const email = checkEmail(req.body?.email);
   const password = checkPassword(req.body?.password);
   if (req.body?.terms !== true) fail(400, 'A regisztrációhoz el kell fogadnod a szabályzatot.', { field: 'terms' });
+  const verdict = nameVerdict(username);
+  if (!verdict.ok) fail(400, verdict.reason, { field: 'username' });
+  const creatorCode = String(req.body?.creatorCode || '').trim().toUpperCase();
+  let creator = null;
+  if (creatorCode) {
+    const t = now();
+    creator = q.get("SELECT * FROM coupons WHERE code_upper = ? AND kind = 'creator'", creatorCode);
+    if (!creator || !creator.active || (creator.starts_at && creator.starts_at > t) || (creator.ends_at && creator.ends_at <= t)) {
+      fail(400, 'Nincs ilyen érvényes creator kód.', { field: 'creatorCode' });
+    }
+    if (creator.max_uses && creator.uses >= creator.max_uses) fail(400, 'Ezt a creator kódot már nem lehet használni.', { field: 'creatorCode' });
+  }
   if (q.get('SELECT 1 FROM users WHERE username_lower = ?', username.toLowerCase())) {
     fail(409, 'Ez a játékosnév már foglalt.', { field: 'username' });
   }
@@ -63,8 +80,8 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
       fail(409, 'Ez a játékosnév vagy e-mail-cím már foglalt.');
     }
     const r = q.run(
-      `INSERT INTO users (username, username_lower, uuid, email, email_lower, password_hash, email_verified, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO users (username, username_lower, uuid, email, email_lower, password_hash, email_verified, created_at, newsletter, creator_code)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       username,
       username.toLowerCase(),
       offlineUuid(username),
@@ -73,10 +90,18 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
       hash,
       config.requireEmailVerification ? 0 : 1,
       now(),
+      req.body?.newsletter === true ? 1 : 0,
+      creator ? creator.code : null,
     );
+    if (creator) {
+      q.run('UPDATE coupons SET uses = uses + 1 WHERE id = ?', creator.id);
+      q.run('INSERT OR IGNORE INTO coupon_uses (coupon_id, user_id, created_at) VALUES (?, ?, ?)', creator.id, r.lastInsertRowid, now());
+    }
     return q.get('SELECT * FROM users WHERE id = ?', r.lastInsertRowid);
   });
-  audit(req, 'register', user.username, null, user.id);
+  audit(req, 'register', user.username, creator ? { creatorCode: creator.code } : null, user.id);
+  // megerősítés nélkül a creator kód jutalma azonnal jár
+  if (creator && !config.requireEmailVerification) rewardCreatorCode(user.id);
   if (config.requireEmailVerification) {
     await sendVerify(user, issueEmailToken(user, 'verify', 48 * HOUR));
   }
@@ -96,13 +121,37 @@ async function login(req) {
     : q.get('SELECT * FROM users WHERE username_lower = ?', login.toLowerCase());
   const ok = user ? await verifyPassword(password, user.password_hash) : await dummyVerify(password);
   if (!user || !ok) fail(401, 'Hibás játékosnév/e-mail vagy jelszó.');
-  q.run('UPDATE users SET last_login_at = ? WHERE id = ?', now(), user.id);
-  return user;
+  return liftExpiredBan(user);
+}
+
+/**
+ * Kétlépcsős azonosítás: ha be van kapcsolva, a jelszó után a hitelesítő alkalmazás kódja
+ * (vagy egy helyreállítási kód) is kell. Igazat ad, ha a belépés mehet tovább.
+ */
+function secondFactor(req, user) {
+  if (!user.totp_enabled) return true;
+  const code = String(req.body?.code || '').trim();
+  if (!code) return false;
+  limit(`2fa|${user.id}`, 10, 15 * 60_000);
+  if (verifyTotp(user.totp_secret, code)) return true;
+  const rec = normalizeRecovery(code);
+  if (rec) {
+    const hashes = parseJson(user.recovery_codes, []);
+    const h = sha256(rec);
+    if (hashes.includes(h)) {
+      q.run('UPDATE users SET recovery_codes = ? WHERE id = ?', JSON.stringify(hashes.filter((x) => x !== h)), user.id);
+      audit(req, '2fa.recovery-used', user.id, { left: hashes.length - 1 }, user.id);
+      return true;
+    }
+  }
+  fail(401, 'Hibás kód. Írd be a hitelesítő alkalmazásban látható 6 jegyű kódot, vagy egy helyreállítási kódot.', { field: 'code', code: '2fa' });
 }
 
 // Weboldal: HttpOnly sütiben marad a munkamenet.
 router.post('/login', async (req, res) => {
   const user = await login(req);
+  if (!secondFactor(req, user)) return res.json({ twoFactor: true });
+  q.run('UPDATE users SET last_login_at = ? WHERE id = ?', now(), user.id);
   const token = createSession(user, 'web', req, req.headers['user-agent']);
   setSessionCookie(res, token);
   audit(req, 'login.web', user.username, null, user.id);
@@ -112,6 +161,7 @@ router.post('/login', async (req, res) => {
 // Launcher: a token a válaszban jön, a launcher titkosítva tárolja.
 router.post('/launcher-login', async (req, res) => {
   const user = await login(req);
+  q.run('UPDATE users SET last_login_at = ? WHERE id = ?', now(), user.id);
   if (config.requireEmailVerification && !user.email_verified) {
     fail(403, 'Előbb erősítsd meg az e-mail-címed (a regisztrációkor küldött levélben).', { code: 'unverified' });
   }
@@ -155,6 +205,7 @@ router.post('/verify-email', (req, res) => {
       q.run('UPDATE users SET email_verified = 1 WHERE id = ?', row.user_id);
     }
   });
+  rewardCreatorCode(row.user_id);
   res.json({ ok: true, kind: row.kind });
 });
 

@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { config } from './config.js';
 import { q, now } from './db.js';
 import { fail, randomToken, sha256 } from './util.js';
+import { hasPerm, userPerms } from './perms.js';
 
 export const COOKIE = 'lunarya_session';
 const DAY = 86_400_000;
@@ -78,7 +79,7 @@ export function loadUser(req, _res, next) {
     // A launcher tokenje csak a játékhoz kell: a weboldal többi részéhez (vásárlás, jelszó…) nem jó.
     const allowed = s && (s.kind !== 'launcher' || LAUNCHER_PATHS.some((p) => req.originalUrl.startsWith(p)));
     if (s && s.expires_at > t && allowed) {
-      const u = q.get('SELECT * FROM users WHERE id = ?', s.user_id);
+      const u = liftExpiredBan(q.get('SELECT * FROM users WHERE id = ?', s.user_id));
       if (u) {
         req.session = s;
         req.user = u;
@@ -108,8 +109,9 @@ export function sameOrigin(req, _res, next) {
 
 export function requireUser(req, _res, next) {
   if (!req.user) fail(401, 'Ehhez be kell jelentkezned.');
-  if (req.user.banned && !req.originalUrl.startsWith('/api/tickets') && !req.originalUrl.startsWith('/api/auth')) {
-    // kitiltva is írhat ticketet (fellebbezés), mást nem tehet
+  const allowed = ['/api/tickets', '/api/auth', '/api/sanction'].some((p) => req.originalUrl.startsWith(p));
+  if (req.user.banned && !allowed) {
+    // kitiltva is írhat ticketet (fellebbezés) és csökkentheti az ideiglenes kitiltását, mást nem tehet
     if (req.method !== 'GET') fail(403, 'A fiókod ki van tiltva. Ticketben fellebbezhetsz.');
   }
   next();
@@ -124,8 +126,25 @@ export function requireRole(role) {
   };
 }
 
+/** Ticketeket kezelő csapattag (a Jogok oldalon a „Ticketek kezelése” jog). */
 export function isStaff(user) {
-  return user && (user.role === 'support' || user.role === 'admin');
+  return hasPerm(user, 'tickets');
+}
+
+/** A lejárt ideiglenes kitiltást feloldja; a (frissített) felhasználót adja vissza. */
+export function liftExpiredBan(u) {
+  if (u?.banned && u.ban_expires_at && u.ban_expires_at <= now()) {
+    q.run('UPDATE users SET banned = 0, ban_reason = NULL, ban_expires_at = NULL WHERE id = ?', u.id);
+    return { ...u, banned: 0, ban_reason: null, ban_expires_at: null };
+  }
+  return u;
+}
+
+/** Az egyéni kedvezmény (%), ha még érvényes. */
+export function personalDiscount(u) {
+  if (!u?.discount) return 0;
+  if (u.discount_expires_at && u.discount_expires_at <= now()) return 0;
+  return u.discount;
 }
 
 /** A felhasználó adatai a kliensnek (jelszó és belső mezők nélkül). */
@@ -144,7 +163,14 @@ export function publicUser(u) {
     capeId: u.cape_id,
     banned: Boolean(u.banned),
     banReason: u.ban_reason,
+    banExpiresAt: u.ban_expires_at ?? null,
     createdAt: u.created_at,
+    perms: userPerms(u),
+    discount: personalDiscount(u),
+    discountExpiresAt: personalDiscount(u) ? u.discount_expires_at ?? null : null,
+    twoFactor: Boolean(u.totp_enabled),
+    newsletter: Boolean(u.newsletter),
+    casinoSpins: u.casino_spins ?? 0,
   };
 }
 

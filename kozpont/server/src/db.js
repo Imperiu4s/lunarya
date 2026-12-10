@@ -196,10 +196,251 @@ const MIGRATIONS = [
     created_at INTEGER NOT NULL
   );
   `,
+  // 2: közösség, biztonság, akciók és a bővített adminfelület
+  `
+  CREATE TABLE settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_by INTEGER,
+    updated_at INTEGER NOT NULL
+  );
+
+  ALTER TABLE users ADD COLUMN permissions TEXT;
+  ALTER TABLE users ADD COLUMN ban_expires_at INTEGER;
+  ALTER TABLE users ADD COLUMN discount INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN discount_expires_at INTEGER;
+  ALTER TABLE users ADD COLUMN totp_secret TEXT;
+  ALTER TABLE users ADD COLUMN totp_enabled INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN recovery_codes TEXT;
+  ALTER TABLE users ADD COLUMN newsletter INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN creator_code TEXT;
+  ALTER TABLE users ADD COLUMN creator_rewarded INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN last_seen_at INTEGER;
+  ALTER TABLE users ADD COLUMN last_server TEXT;
+  ALTER TABLE users ADD COLUMN casino_spins INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN casino_days INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN casino_last_day TEXT;
+  ALTER TABLE users ADD COLUMN casino_pity INTEGER NOT NULL DEFAULT 0;
+
+  CREATE TABLE playtime (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    day TEXT NOT NULL,
+    seconds INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, day)
+  );
+  CREATE INDEX playtime_day ON playtime(day);
+
+  CREATE TABLE friends (
+    from_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    to_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (from_id, to_id)
+  );
+  CREATE INDEX friends_to ON friends(to_id);
+
+  CREATE TABLE badges (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    color TEXT NOT NULL DEFAULT '#8b7bff',
+    icon TEXT NOT NULL DEFAULT 'award',
+    description TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE user_badges (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    badge_id INTEGER NOT NULL REFERENCES badges(id) ON DELETE CASCADE,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, badge_id)
+  );
+
+  CREATE TABLE coupons (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL DEFAULT 'coupon',
+    code TEXT NOT NULL,
+    code_upper TEXT NOT NULL UNIQUE,
+    creator TEXT,
+    rewards TEXT NOT NULL DEFAULT '[]',
+    max_uses INTEGER,
+    uses INTEGER NOT NULL DEFAULT 0,
+    required_rank TEXT,
+    starts_at INTEGER,
+    ends_at INTEGER,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE coupon_uses (
+    coupon_id INTEGER NOT NULL REFERENCES coupons(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (coupon_id, user_id)
+  );
+
+  CREATE TABLE discounts (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    percent INTEGER NOT NULL,
+    scope TEXT NOT NULL DEFAULT 'all',
+    target TEXT,
+    audience TEXT,
+    ends_at INTEGER,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE market_listings (
+    id INTEGER PRIMARY KEY,
+    seller_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    cosmetic_id TEXT NOT NULL REFERENCES cosmetics(id) ON DELETE CASCADE,
+    price INTEGER NOT NULL,
+    target_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    message TEXT,
+    status TEXT NOT NULL DEFAULT 'active',
+    buyer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at INTEGER NOT NULL,
+    closed_at INTEGER
+  );
+  CREATE INDEX market_status ON market_listings(status, created_at);
+
+  CREATE TABLE casino_spins (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    prize_id TEXT,
+    prize_name TEXT NOT NULL,
+    tier TEXT NOT NULL,
+    paid INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX casino_spins_user ON casino_spins(user_id, created_at);
+
+  CREATE TABLE skin_library (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL DEFAULT 'skin',
+    name TEXT NOT NULL,
+    texture_hash TEXT NOT NULL,
+    model TEXT NOT NULL DEFAULT 'classic',
+    author_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    author_name TEXT,
+    hidden INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE skin_submissions (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    texture_hash TEXT NOT NULL,
+    model TEXT NOT NULL DEFAULT 'classic',
+    status TEXT NOT NULL DEFAULT 'pending',
+    reason TEXT,
+    reviewer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at INTEGER NOT NULL,
+    reviewed_at INTEGER
+  );
+
+  CREATE TABLE banned_textures (
+    hash TEXT PRIMARY KEY,
+    actor_id INTEGER,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE name_rules (
+    id INTEGER PRIMARY KEY,
+    pattern TEXT NOT NULL,
+    match_type TEXT NOT NULL DEFAULT 'contains',
+    kind TEXT NOT NULL DEFAULT 'block',
+    note TEXT,
+    created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE staff_tasks (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL DEFAULT 'task',
+    server TEXT,
+    category TEXT,
+    urgency INTEGER NOT NULL DEFAULT 1,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'open',
+    author_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    assignee_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    closed_at INTEGER
+  );
+
+  CREATE TABLE app_rounds (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    questions TEXT NOT NULL DEFAULT '[]',
+    open INTEGER NOT NULL DEFAULT 1,
+    ends_at INTEGER,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE app_slots (
+    id INTEGER PRIMARY KEY,
+    round_id INTEGER NOT NULL REFERENCES app_rounds(id) ON DELETE CASCADE,
+    starts_at INTEGER NOT NULL,
+    capacity INTEGER NOT NULL DEFAULT 1,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE applications (
+    id INTEGER PRIMARY KEY,
+    round_id INTEGER NOT NULL REFERENCES app_rounds(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    answers TEXT NOT NULL DEFAULT '[]',
+    status TEXT NOT NULL DEFAULT 'pending',
+    note TEXT,
+    slot_id INTEGER REFERENCES app_slots(id) ON DELETE SET NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    UNIQUE (round_id, user_id)
+  );
+
+  CREATE TABLE media_events (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL DEFAULT 'live',
+    title TEXT NOT NULL,
+    url TEXT,
+    starts_at INTEGER NOT NULL,
+    ends_at INTEGER,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX media_events_start ON media_events(starts_at);
+
+  CREATE TABLE page_views (
+    day TEXT NOT NULL,
+    path TEXT NOT NULL,
+    device TEXT NOT NULL,
+    referrer TEXT NOT NULL DEFAULT '',
+    views INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, path, device, referrer)
+  );
+
+  CREATE TABLE daily_visitors (
+    day TEXT PRIMARY KEY,
+    visitors INTEGER NOT NULL DEFAULT 0
+  );
+
+  CREATE TABLE visit_hashes (
+    day TEXT NOT NULL,
+    hash TEXT NOT NULL,
+    PRIMARY KEY (day, hash)
+  );
+  `,
 ];
 
 let db;
 const cache = new Map();
+/** Más modulok gyorsítótárai, amelyeket az adatbázis megnyitásakor üríteni kell. */
+export const onOpen = [];
 
 export function openDb(file = path.join(config.dataDir, 'kozpont.db')) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -218,6 +459,7 @@ export function openDb(file = path.join(config.dataDir, 'kozpont.db')) {
     }
   }
   cache.clear();
+  for (const fn of onOpen) fn();
   return db;
 }
 

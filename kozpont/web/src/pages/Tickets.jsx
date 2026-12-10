@@ -20,7 +20,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { ago, date, get, post } from '../api.js';
-import { isStaff, useAuth } from '../auth.jsx';
+import { can, useAuth } from '../auth.jsx';
 import { Alert, Empty, Face, Field, PageHead, Pill, Skeleton, Spinner, Tile, useForm, useToast } from '../components/ui.jsx';
 
 export const TICKET_ICON = { general: CircleHelp, payment: CreditCard, bug: Bug, report: Flag, unban: Gavel, account: Gamepad2 };
@@ -197,7 +197,7 @@ export function TicketView() {
   const [error, setError] = useState(null);
   const [reply, setReply] = useState('');
   const [busy, setBusy] = useState(false);
-  const staff = isStaff(user);
+  const staff = can(user, 'tickets');
 
   const load = () =>
     get(`/tickets/${id}`)

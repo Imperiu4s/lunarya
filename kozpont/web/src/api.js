@@ -27,7 +27,7 @@ export async function api(path, { method = 'GET', body } = {}) {
 export const get = (p) => api(p);
 export const post = (p, body = {}) => api(p, { method: 'POST', body });
 export const put = (p, body = {}) => api(p, { method: 'PUT', body });
-export const del = (p) => api(p, { method: 'DELETE' });
+export const del = (p, body) => api(p, { method: 'DELETE', body });
 
 const fmt = new Intl.NumberFormat('hu-HU');
 export const num = (n) => fmt.format(n ?? 0);

@@ -4,15 +4,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
 import { q, tx, now } from '../db.js';
-import { endUserSessions, publicUser, requireRole } from '../auth.js';
+import { endUserSessions, publicUser } from '../auth.js';
+import { requireManager, requirePerm } from '../perms.js';
+import { sendNewsletter } from '../mail.js';
 import { addCredits, CATEGORIES, grantFree, productView, queueCommands } from '../store.js';
 import { checkPng, decodeImage, textureDir } from './account.js';
 import { newsView } from './content.js';
+import { badgesOf } from './community.js';
+import { totalPlaytime } from '../playtime.js';
 import { audit, fail, int, parseJson, sha256, text } from '../util.js';
 
 const router = Router();
-const admin = requireRole('admin');
-router.use(requireRole('support'));
+router.use(requireManager);
+const perm = requirePerm;
+const manage = perm('users.manage');
+const adminOnly = (req, _res, next) => {
+  if (req.user.role !== 'admin') fail(403, 'Ezt csak admin teheti meg.');
+  next();
+};
 
 router.get('/stats', (_req, res) => {
   const day = now() - 86_400_000;
@@ -20,7 +29,8 @@ router.get('/stats', (_req, res) => {
   res.json({
     users: one('SELECT COUNT(*) FROM users'),
     usersToday: one('SELECT COUNT(*) FROM users WHERE created_at > ?', day),
-    joinedToday: one('SELECT COUNT(*) FROM users WHERE last_join_at > ?', day),
+    joinedToday: one('SELECT COUNT(*) FROM users WHERE MAX(COALESCE(last_join_at, 0), COALESCE(last_seen_at, 0)) > ?', day),
+    openTasks: one("SELECT COUNT(*) FROM staff_tasks WHERE status != 'done'"),
     openTickets: one("SELECT COUNT(*) FROM tickets WHERE status IN ('open','waiting')"),
     pendingDeliveries: one("SELECT COUNT(*) FROM deliveries WHERE status IN ('pending','claimed')"),
     failedDeliveries: one("SELECT COUNT(*) FROM deliveries WHERE status = 'failed'"),
@@ -32,14 +42,33 @@ router.get('/stats', (_req, res) => {
 
 // ── Felhasználók ─────────────────────────────────────────────────────
 
-router.get('/users', (req, res) => {
+const USER_SORT = {
+  new: 'u.id DESC',
+  old: 'u.id ASC',
+  az: 'u.username_lower ASC',
+  za: 'u.username_lower DESC',
+  playtime: 'playtime DESC, u.id DESC',
+  active: 'COALESCE(u.last_seen_at, u.last_join_at, 0) DESC',
+  credits: 'u.credits DESC',
+};
+
+router.get('/users', perm('users'), (req, res) => {
   const search = String(req.query.q || '').trim().toLowerCase();
   const page = Math.max(0, Number(req.query.page) || 0);
   const like = `%${search.replace(/[%_]/g, '')}%`;
-  const rows = search
-    ? q.all('SELECT * FROM users WHERE username_lower LIKE ? OR email_lower LIKE ? ORDER BY id DESC LIMIT 50 OFFSET ?', like, like, page * 50)
-    : q.all('SELECT * FROM users ORDER BY id DESC LIMIT 50 OFFSET ?', page * 50);
-  res.json({ users: rows.map((u) => ({ ...publicUser(u), lastLoginAt: u.last_login_at, lastJoinAt: u.last_join_at })) });
+  const order = USER_SORT[req.query.sort] || USER_SORT.new;
+  const where = search ? 'WHERE u.username_lower LIKE ? OR u.email_lower LIKE ?' : '';
+  const rows = q.all(
+    `SELECT u.*, (SELECT COALESCE(SUM(seconds), 0) FROM playtime p WHERE p.user_id = u.id) AS playtime
+     FROM users u ${where} ORDER BY ${order} LIMIT 50 OFFSET ?`,
+    ...(search ? [like, like] : []),
+    page * 50,
+  );
+  const total = q.get(`SELECT COUNT(*) AS n FROM users u ${where}`, ...(search ? [like, like] : [])).n;
+  res.json({
+    total,
+    users: rows.map((u) => ({ ...publicUser(u), lastLoginAt: u.last_login_at, lastJoinAt: u.last_join_at, lastSeenAt: u.last_seen_at, playtime: u.playtime })),
+  });
 });
 
 function user(id) {
@@ -48,7 +77,7 @@ function user(id) {
   return u;
 }
 
-router.get('/users/:id', (req, res) => {
+router.get('/users/:id', perm('users'), (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   res.json({
     user: { ...publicUser(u), lastLoginAt: u.last_login_at, lastJoinAt: u.last_join_at },
@@ -57,10 +86,25 @@ router.get('/users/:id', (req, res) => {
     deliveries: q.all('SELECT * FROM deliveries WHERE user_id = ? ORDER BY id DESC LIMIT 50', u.id),
     cosmetics: q.all('SELECT cosmetic_id, source, created_at FROM user_cosmetics WHERE user_id = ?', u.id),
     sessions: q.get('SELECT COUNT(*) AS n FROM sessions WHERE user_id = ? AND expires_at > ?', u.id, now()).n,
+    sessionList: q.all(
+      'SELECT kind, device, ip, created_at, last_used_at FROM sessions WHERE user_id = ? AND expires_at > ? ORDER BY last_used_at DESC LIMIT 20',
+      u.id,
+      now(),
+    ),
+    logins: q.all(
+      "SELECT action, data, ip, created_at FROM audit_log WHERE actor_id = ? AND action IN ('login.web','login.launcher') ORDER BY id DESC LIMIT 20",
+      u.id,
+    ),
+    badges: badgesOf(u.id),
+    playtime: totalPlaytime(u.id),
+    ownPerms: parseJson(u.permissions, []),
+    creatorCode: u.creator_code,
+    lastSeenAt: u.last_seen_at,
+    lastServer: u.last_server,
   });
 });
 
-router.post('/users/:id/credits', admin, (req, res) => {
+router.post('/users/:id/credits', manage, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   const amount = int(req.body?.amount, { min: -10_000_000, max: 10_000_000, name: 'Az összeg' });
   if (!amount) fail(400, 'Az összeg nem lehet 0.');
@@ -70,7 +114,7 @@ router.post('/users/:id/credits', admin, (req, res) => {
   res.json({ ok: true, credits: balance });
 });
 
-router.post('/users/:id/role', admin, (req, res) => {
+router.post('/users/:id/role', adminOnly, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   const role = String(req.body?.role || '');
   if (!['user', 'support', 'admin'].includes(role)) fail(400, 'Érvénytelen szerep.');
@@ -80,39 +124,43 @@ router.post('/users/:id/role', admin, (req, res) => {
   res.json({ ok: true });
 });
 
-router.post('/users/:id/ban', (req, res) => {
+router.post('/users/:id/ban', perm('users'), (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   if (u.role === 'admin' && req.user.role !== 'admin') fail(403, 'Admint nem tilthatsz ki.');
+  if (u.id === req.user.id) fail(400, 'Saját magadat nem tilthatod ki.');
   const banned = Boolean(req.body?.banned);
   const reason = banned ? text(req.body?.reason || 'Szabályszegés', { max: 200, name: 'Az indok' }) : null;
-  q.run('UPDATE users SET banned = ?, ban_reason = ? WHERE id = ?', banned ? 1 : 0, reason, u.id);
+  // ideiglenes kitiltás: percben megadott időtartam (0 / üres = végleges)
+  const minutes = banned && req.body?.minutes ? int(req.body.minutes, { min: 1, max: 60 * 24 * 3650, name: 'Az időtartam' }) : 0;
+  const expires = minutes ? now() + minutes * 60_000 : null;
+  q.run('UPDATE users SET banned = ?, ban_reason = ?, ban_expires_at = ? WHERE id = ?', banned ? 1 : 0, reason, expires, u.id);
   if (banned) q.run("DELETE FROM sessions WHERE user_id = ? AND kind = 'launcher'", u.id);
-  audit(req, banned ? 'admin.ban' : 'admin.unban', u.id, { reason });
+  audit(req, banned ? 'admin.ban' : 'admin.unban', u.id, { reason, minutes: minutes || null });
   res.json({ ok: true });
 });
 
-router.post('/users/:id/verify', admin, (req, res) => {
+router.post('/users/:id/verify', manage, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   q.run('UPDATE users SET email_verified = 1 WHERE id = ?', u.id);
   audit(req, 'admin.verify', u.id);
   res.json({ ok: true });
 });
 
-router.post('/users/:id/logout-all', admin, (req, res) => {
+router.post('/users/:id/logout-all', manage, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   endUserSessions(u.id);
   audit(req, 'admin.logout', u.id);
   res.json({ ok: true });
 });
 
-router.post('/users/:id/grant', admin, (req, res) => {
+router.post('/users/:id/grant', manage, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   const orderId = grantFree(u, int(req.body?.productId, { min: 1, name: 'A termék' }), req.user.id);
   audit(req, 'admin.grant', u.id, { productId: req.body?.productId, orderId });
   res.json({ ok: true, orderId });
 });
 
-router.post('/users/:id/command', admin, (req, res) => {
+router.post('/users/:id/command', manage, (req, res) => {
   const u = user(int(req.params.id, { min: 1 }));
   const command = text(req.body?.command, { max: 300, name: 'A parancs' });
   queueCommands(u, [command], { server: String(req.body?.server || '*'), requireOnline: Boolean(req.body?.requireOnline) });
@@ -147,11 +195,11 @@ function productInput(b) {
   };
 }
 
-router.get('/products', admin, (_req, res) => {
+router.get('/products', perm('products', 'users.manage', 'coupons', 'discounts', 'casino', 'ranks'), (_req, res) => {
   res.json({ categories: CATEGORIES, products: q.all('SELECT * FROM products ORDER BY category, sort, id').map((p) => productView(p, { admin: true })) });
 });
 
-router.post('/products', admin, (req, res) => {
+router.post('/products', perm('products'), (req, res) => {
   const p = productInput(req.body);
   const r = q.run(
     'INSERT INTO products (category, name, description, price, image, data, active, featured, sort, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -170,7 +218,7 @@ router.post('/products', admin, (req, res) => {
   res.status(201).json({ id: Number(r.lastInsertRowid) });
 });
 
-router.put('/products/:id', admin, (req, res) => {
+router.put('/products/:id', perm('products'), (req, res) => {
   const id = int(req.params.id, { min: 1 });
   const p = productInput(req.body);
   const r = q.run(
@@ -191,7 +239,7 @@ router.put('/products/:id', admin, (req, res) => {
   res.json({ ok: true });
 });
 
-router.delete('/products/:id', admin, (req, res) => {
+router.delete('/products/:id', perm('products'), (req, res) => {
   const id = int(req.params.id, { min: 1 });
   // a már eladott termék csak elrejthető (a rendelések hivatkoznak rá)
   if (q.get('SELECT 1 FROM orders WHERE product_id = ?', id)) q.run('UPDATE products SET active = 0 WHERE id = ?', id);
@@ -200,11 +248,11 @@ router.delete('/products/:id', admin, (req, res) => {
   res.json({ ok: true });
 });
 
-router.get('/cosmetics', admin, (_req, res) => {
+router.get('/cosmetics', perm('cosmetics', 'users.manage', 'coupons', 'casino', 'products'), (_req, res) => {
   res.json({ cosmetics: q.all('SELECT * FROM cosmetics ORDER BY created_at DESC') });
 });
 
-router.post('/cosmetics', admin, (req, res) => {
+router.post('/cosmetics', perm('cosmetics'), (req, res) => {
   const id = String(req.body?.id || '').trim();
   if (!/^[a-z0-9_]{2,32}$/.test(id)) fail(400, 'Az azonosító 2–32 kisbetű, szám vagy aláhúzás lehet.');
   const name = text(req.body?.name, { max: 60, name: 'A név' });
@@ -227,7 +275,7 @@ router.post('/cosmetics', admin, (req, res) => {
   res.json({ ok: true });
 });
 
-router.delete('/cosmetics/:id', admin, (req, res) => {
+router.delete('/cosmetics/:id', perm('cosmetics'), (req, res) => {
   q.run('DELETE FROM cosmetics WHERE id = ?', String(req.params.id));
   q.run('UPDATE users SET cape_id = NULL WHERE cape_id = ?', String(req.params.id));
   audit(req, 'admin.cosmetic.delete', req.params.id);
@@ -236,7 +284,7 @@ router.delete('/cosmetics/:id', admin, (req, res) => {
 
 // ── Hírek ────────────────────────────────────────────────────────────
 
-router.get('/news', admin, (_req, res) => {
+router.get('/news', perm('news'), (_req, res) => {
   res.json({ news: q.all('SELECT n.*, u.username AS author FROM news n LEFT JOIN users u ON u.id = n.author_id ORDER BY published_at DESC').map(newsView) });
 });
 
@@ -249,7 +297,7 @@ function newsInput(b) {
   };
 }
 
-router.post('/news', admin, (req, res) => {
+router.post('/news', perm('news'), (req, res) => {
   const n = newsInput(req.body);
   const r = q.run(
     'INSERT INTO news (title, body, tag, pinned, author_id, published_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -262,23 +310,30 @@ router.post('/news', admin, (req, res) => {
     now(),
   );
   audit(req, 'admin.news.create', r.lastInsertRowid);
-  res.status(201).json({ id: Number(r.lastInsertRowid) });
+  let mailed = 0;
+  if (req.body?.newsletter) {
+    const users = q.all('SELECT username, email FROM users WHERE newsletter = 1 AND email_verified = 1 AND banned = 0');
+    mailed = users.length;
+    // a háttérben megy ki, hogy a mentés ne várjon a levelekre
+    sendNewsletter(users, { id: Number(r.lastInsertRowid), title: n.title, body: n.body }).catch((e) => console.error('[hírlevél]', e.message));
+  }
+  res.status(201).json({ id: Number(r.lastInsertRowid), mailed });
 });
 
-router.put('/news/:id', admin, (req, res) => {
+router.put('/news/:id', perm('news'), (req, res) => {
   const n = newsInput(req.body);
   q.run('UPDATE news SET title = ?, body = ?, tag = ?, pinned = ?, updated_at = ? WHERE id = ?', n.title, n.body, n.tag, n.pinned, now(), int(req.params.id));
   res.json({ ok: true });
 });
 
-router.delete('/news/:id', admin, (req, res) => {
+router.delete('/news/:id', perm('news'), (req, res) => {
   q.run('DELETE FROM news WHERE id = ?', int(req.params.id));
   res.json({ ok: true });
 });
 
 // ── Kiosztások, fizetések, kiadások, napló ──────────────────────────
 
-router.get('/deliveries', admin, (req, res) => {
+router.get('/deliveries', perm('deliveries'), (req, res) => {
   const status = String(req.query.status || '');
   const rows = status
     ? q.all('SELECT * FROM deliveries WHERE status = ? ORDER BY id DESC LIMIT 200', status)
@@ -286,20 +341,20 @@ router.get('/deliveries', admin, (req, res) => {
   res.json({ deliveries: rows });
 });
 
-router.post('/deliveries/:id/retry', admin, (req, res) => {
+router.post('/deliveries/:id/retry', perm('deliveries'), (req, res) => {
   q.run("UPDATE deliveries SET status = 'pending', attempts = 0 WHERE id = ?", int(req.params.id));
   res.json({ ok: true });
 });
 
-router.get('/payments', admin, (_req, res) => {
+router.get('/payments', perm('payments'), (_req, res) => {
   res.json({ payments: q.all('SELECT * FROM tebex_payments ORDER BY created_at DESC LIMIT 200') });
 });
 
-router.get('/releases', admin, (_req, res) => {
+router.get('/releases', perm('releases'), (_req, res) => {
   res.json({ releases: q.all('SELECT * FROM launcher_releases ORDER BY created_at DESC') });
 });
 
-router.post('/releases', admin, (req, res) => {
+router.post('/releases', perm('releases'), (req, res) => {
   const version = String(req.body?.version || '').trim().replace(/^v/, '');
   if (!/^\d+\.\d+\.\d+$/.test(version)) fail(400, 'A verzió formája: 1.2.3');
   const url = text(req.body?.url, { max: 500, name: 'A letöltési cím' });
@@ -322,17 +377,30 @@ router.post('/releases', admin, (req, res) => {
   res.json({ ok: true });
 });
 
-router.delete('/releases/:version', admin, (req, res) => {
+router.delete('/releases/:version', perm('releases'), (req, res) => {
   q.run('DELETE FROM launcher_releases WHERE version = ?', String(req.params.version));
   res.json({ ok: true });
 });
 
-router.get('/audit', admin, (_req, res) => {
-  res.json({
-    entries: q.all(
-      'SELECT a.*, u.username AS actor FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id ORDER BY a.id DESC LIMIT 300',
-    ),
-  });
+router.get('/audit', perm('logs'), (req, res) => {
+  // szűrés arra a játékosra, akire a művelet vonatkozott (név vagy azonosító)
+  const who = String(req.query.user || '').trim().toLowerCase();
+  let target = null;
+  if (who) {
+    const u = q.get('SELECT id, username FROM users WHERE username_lower = ? OR id = ?', who, Number(who) || -1);
+    if (!u) return res.json({ entries: [], target: null });
+    target = u;
+  }
+  const actions = String(req.query.kind || '') === 'staff' ? "AND a.action NOT IN ('login.web','login.launcher','register','skin.upload','wallet.redeem','shop.buy','tebex.checkout','skin.library','market.list','market.offer','market.buy')" : '';
+  const rows = target
+    ? q.all(
+        `SELECT a.*, u.username AS actor FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id
+         WHERE (a.target = ? OR a.target = ?) ${actions} ORDER BY a.id DESC LIMIT 300`,
+        String(target.id),
+        target.username,
+      )
+    : q.all(`SELECT a.*, u.username AS actor FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id WHERE 1 = 1 ${actions} ORDER BY a.id DESC LIMIT 300`);
+  res.json({ entries: rows, target });
 });
 
 export default router;
