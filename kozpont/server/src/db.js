@@ -214,7 +214,6 @@ const MIGRATIONS = [
   ALTER TABLE users ADD COLUMN recovery_codes TEXT;
   ALTER TABLE users ADD COLUMN newsletter INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE users ADD COLUMN creator_code TEXT;
-  ALTER TABLE users ADD COLUMN creator_rewarded INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE users ADD COLUMN last_seen_at INTEGER;
   ALTER TABLE users ADD COLUMN last_server TEXT;
   ALTER TABLE users ADD COLUMN casino_spins INTEGER NOT NULL DEFAULT 0;
@@ -403,18 +402,6 @@ const MIGRATIONS = [
     UNIQUE (round_id, user_id)
   );
 
-  CREATE TABLE media_events (
-    id INTEGER PRIMARY KEY,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    kind TEXT NOT NULL DEFAULT 'live',
-    title TEXT NOT NULL,
-    url TEXT,
-    starts_at INTEGER NOT NULL,
-    ends_at INTEGER,
-    created_at INTEGER NOT NULL
-  );
-  CREATE INDEX media_events_start ON media_events(starts_at);
-
   CREATE TABLE page_views (
     day TEXT NOT NULL,
     path TEXT NOT NULL,
@@ -434,6 +421,25 @@ const MIGRATIONS = [
     hash TEXT NOT NULL,
     PRIMARY KEY (day, hash)
   );
+  `,
+  // 3: creator kód vásárláskor – a támogatások creatoronként
+  `
+  ALTER TABLE coupons ADD COLUMN percent INTEGER NOT NULL DEFAULT 0;
+  CREATE TABLE creator_support (
+    id INTEGER PRIMARY KEY,
+    coupon_id INTEGER NOT NULL REFERENCES coupons(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    kind TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    item TEXT,
+    credits INTEGER NOT NULL DEFAULT 0,
+    amount REAL,
+    currency TEXT,
+    reversed INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX creator_support_coupon ON creator_support(coupon_id, created_at);
+  CREATE INDEX creator_support_ref ON creator_support(ref);
   `,
 ];
 

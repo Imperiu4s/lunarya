@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { date, del, get, num, post, put } from '../../api.js';
 import { ConfirmButton, fromLocalInput, pct, RewardEditor, toLocalInput, useLoad } from '../../components/extra.jsx';
-import { Alert, CardHead, Credits, Empty, Field, Modal, PageHead, Pill, Skeleton, Spinner, Stat, Switch, useForm, useToast } from '../../components/ui.jsx';
+import { Alert, CardHead, CopyButton, Credits, Empty, Field, Modal, PageHead, Pill, Skeleton, Spinner, Stat, Switch, useForm, useToast } from '../../components/ui.jsx';
 
 // ── Casino jutalmak ──────────────────────────────────────────────
 
@@ -389,28 +389,23 @@ function DiscountModal({ item, data, onClose, onDone }) {
   );
 }
 
-// ── Kuponok és creator kódok ─────────────────────────────────────
+// ── Kuponok ──────────────────────────────────────────────────────
 
-export function AdminCoupons({ kind = 'coupon' }) {
+export function AdminCoupons() {
   const toast = useToast();
-  const creator = kind === 'creator';
-  const { data, error, load } = useLoad(`/admin/coupons?kind=${kind}`, [kind]);
+  const { data, error, load } = useLoad('/admin/coupons?kind=coupon');
   const [edit, setEdit] = useState(null);
   const [uses, setUses] = useState(null);
   return (
     <>
       <PageHead
-        icon={creator ? Megaphone : TicketCheck}
-        tone={creator ? 'pink' : 'info'}
-        title={creator ? 'Creator kódok' : 'Kuponok'}
-        sub={
-          creator
-            ? 'Tartalomkészítők kódjai: a játékos regisztrációkor adja meg, és az e-mail megerősítése után megkapja a jutalmat. Így látszik, kitől érkeznek a játékosok.'
-            : 'Ajándékkódok eseményekre és nyereményjátékokra. A játékos a Kódbeváltás oldalon váltja be, fiókonként egyszer.'
-        }
+        icon={TicketCheck}
+        tone="info"
+        title="Kuponok"
+        sub="Ajándékkódok eseményekre és nyereményjátékokra. A játékos a Kódbeváltás oldalon váltja be, fiókonként egyszer."
         actions={
-          <button className="btn" onClick={() => setEdit({ code: '', creator: '', rewards: creator ? [] : [{ type: 'credits', amount: 100 }], max_uses: null, active: true })}>
-            <Plus /> {creator ? 'Új creator kód' : 'Új kupon'}
+          <button className="btn" onClick={() => setEdit({ code: '', rewards: [{ type: 'credits', amount: 100 }], max_uses: null, active: true })}>
+            <Plus /> Új kupon
           </button>
         }
       />
@@ -419,14 +414,13 @@ export function AdminCoupons({ kind = 'coupon' }) {
         {!data ? (
           <Skeleton rows={4} />
         ) : !data.coupons.length ? (
-          <Empty icon={creator ? Megaphone : TicketCheck} title={creator ? 'Még nincs creator kód' : 'Még nincs kupon'} />
+          <Empty icon={TicketCheck} title="Még nincs kupon" />
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
                   <th>Kód</th>
-                  {creator && <th>Creator</th>}
                   <th>Jutalom</th>
                   <th className="num">Felhasználva</th>
                   <th>Érvényes</th>
@@ -440,7 +434,6 @@ export function AdminCoupons({ kind = 'coupon' }) {
                     <td>
                       <code>{c.code}</code>
                     </td>
-                    {creator && <td style={{ fontWeight: 600 }}>{c.creator || '–'}</td>}
                     <td className="faint">{c.rewardText.join(', ') || '–'}</td>
                     <td className="num">
                       <button type="button" className="linklike" onClick={() => setUses(c)}>
@@ -470,7 +463,6 @@ export function AdminCoupons({ kind = 'coupon' }) {
       {edit && data && (
         <CouponModal
           item={edit}
-          kind={kind}
           data={data}
           onClose={() => setEdit(null)}
           onDone={(msg) => {
@@ -485,11 +477,9 @@ export function AdminCoupons({ kind = 'coupon' }) {
   );
 }
 
-function CouponModal({ item, kind, data, onClose, onDone }) {
-  const creator = kind === 'creator';
+function CouponModal({ item, data, onClose, onDone }) {
   const f = useForm({
     code: item.code,
-    creator: item.creator || '',
     maxUses: item.max_uses || '',
     requiredRank: item.required_rank || '',
     startsAt: toLocalInput(item.starts_at),
@@ -498,22 +488,22 @@ function CouponModal({ item, kind, data, onClose, onDone }) {
   });
   const [rewards, setRewards] = useState(item.rewards || []);
   return (
-    <Modal title={item.id ? `${item.code} szerkesztése` : creator ? 'Új creator kód' : 'Új kupon'} icon={creator ? Megaphone : TicketCheck} onClose={onClose} wide>
+    <Modal title={item.id ? `${item.code} szerkesztése` : 'Új kupon'} icon={TicketCheck} onClose={onClose} wide>
       <form
         className="stack"
         onSubmit={f.submit(async (v) => {
           const body = {
             ...v,
-            kind,
+            kind: 'coupon',
             rewards,
             maxUses: v.maxUses ? Number(v.maxUses) : null,
             requiredRank: v.requiredRank || null,
             startsAt: fromLocalInput(v.startsAt),
             endsAt: fromLocalInput(v.endsAt),
           };
-          if (item.id) await put(`/admin/coupons/${item.id}?kind=${kind}`, body);
-          else await post(`/admin/coupons?kind=${kind}`, body);
-          onDone(creator ? 'Creator kód mentve.' : 'Kupon mentve.');
+          if (item.id) await put(`/admin/coupons/${item.id}?kind=coupon`, body);
+          else await post('/admin/coupons?kind=coupon', body);
+          onDone('Kupon mentve.');
         })}
       >
         <Alert kind="error">{f.formError}</Alert>
@@ -521,22 +511,16 @@ function CouponModal({ item, kind, data, onClose, onDone }) {
           <Field label="Kód" error={f.fieldError('code')} hint="3–32 karakter; a kis- és nagybetű mindegy.">
             <input value={f.values.code} onChange={f.set('code')} maxLength={32} required style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }} />
           </Field>
-          {creator ? (
-            <Field label="Creator neve">
-              <input value={f.values.creator} onChange={f.set('creator')} maxLength={60} placeholder="Pl. Noemi" />
-            </Field>
-          ) : (
-            <Field label="Csak ennek a rangnak (nem kötelező)">
-              <select value={f.values.requiredRank} onChange={f.set('requiredRank')}>
-                <option value="">Bárki beválthatja</option>
-                {data.ranks.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          )}
+          <Field label="Csak ennek a rangnak (nem kötelező)">
+            <select value={f.values.requiredRank} onChange={f.set('requiredRank')}>
+              <option value="">Bárki beválthatja</option>
+              {data.ranks.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </Field>
         </div>
         <div className="grid g3">
           <Field label="Felhasználható (összesen)">
@@ -550,7 +534,7 @@ function CouponModal({ item, kind, data, onClose, onDone }) {
           </Field>
         </div>
         <div className="stack s">
-          <div className="field-label">{creator ? 'Jutalom az új játékosnak (nem kötelező)' : 'Jutalmak'}</div>
+          <div className="field-label">Jutalmak</div>
           <RewardEditor value={rewards} onChange={setRewards} options={data} />
         </div>
         <Switch checked={f.values.active} onChange={f.set('active')}>
@@ -587,6 +571,244 @@ function UsesModal({ coupon, onClose }) {
               <span className="faint">{date(u.created_at)}</span>
             </div>
           ))}
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+// ── Creator kódok ────────────────────────────────────────────────
+
+const moneyFmt = (amount, currency) => {
+  try {
+    return new Intl.NumberFormat('hu-HU', { style: 'currency', currency: currency || 'HUF', maximumFractionDigits: currency === 'HUF' || !currency ? 0 : 2 }).format(amount);
+  } catch {
+    return `${num(amount)} ${currency || ''}`.trim();
+  }
+};
+const moneyList = (list) => (list?.length ? list.map((m) => moneyFmt(m.amount, m.currency)).join(' + ') : '–');
+
+export function AdminCreators() {
+  const toast = useToast();
+  const { data, error, load } = useLoad('/admin/coupons?kind=creator');
+  const [edit, setEdit] = useState(null);
+  const [open, setOpen] = useState(null);
+  const list = data?.coupons || [];
+  const sum = (k) => list.reduce((s, c) => s + (c.stats?.[k] || 0), 0);
+  return (
+    <>
+      <PageHead
+        icon={Megaphone}
+        tone="pink"
+        title="Creator kódok"
+        sub="A játékosok vásárláskor – a boltban és kreditfeltöltéskor – megadhatják egy tartalomkészítő kódját, így őt támogatják. Itt látod, ki mennyi támogatást kapott, és mennyi jutalék jár neki."
+        actions={
+          <button className="btn" onClick={() => setEdit({ code: '', creator: '', percent: 10, active: true })}>
+            <Plus /> Új creator kód
+          </button>
+        }
+      />
+      <Alert kind="error">{error}</Alert>
+      {data && (
+        <div className="grid g3 mb">
+          <Stat icon={Megaphone} tone="pink" label="Támogatott vásárlás (hónap)" value={num(sum('monthPurchases'))} foot={`Összesen ${num(sum('purchases'))}`} />
+          <Stat icon={Gem} tone="gold" label="Kredit creator kóddal (hónap)" value={num(sum('monthCredits'))} />
+          <Stat icon={Users} tone="info" label="Aktív creator" value={num(list.filter((c) => c.active && !c.expired).length)} />
+        </div>
+      )}
+      <div className="card">
+        {!data ? (
+          <Skeleton rows={4} />
+        ) : !list.length ? (
+          <Empty icon={Megaphone} title="Még nincs creator kód" text="Hozz létre egyet, és add oda a tartalomkészítőnek – a linkjével a kód magától kitöltődik a vásárlásnál." />
+        ) : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Creator</th>
+                  <th className="num">Támogatók</th>
+                  <th className="num">Vásárlás</th>
+                  <th className="num">Boltban költött</th>
+                  <th className="num">Feltöltés</th>
+                  <th className="num">Jár neki</th>
+                  <th>Állapot</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((c) => (
+                  <tr key={c.id} className="click" onClick={() => setOpen(c)}>
+                    <td>
+                      <div style={{ fontWeight: 650 }}>{c.creator || '–'}</div>
+                      <code className="faint">{c.code}</code>
+                    </td>
+                    <td className="num">{num(c.stats.supporters)}</td>
+                    <td className="num">
+                      {num(c.stats.purchases)}
+                      {c.stats.monthPurchases > 0 && <div className="faint">ebben a hónapban: {num(c.stats.monthPurchases)}</div>}
+                    </td>
+                    <td className="num">
+                      <Credits value={c.stats.shopCredits} />
+                    </td>
+                    <td className="num nowrap">{moneyList(c.stats.money)}</td>
+                    <td className="num nowrap">
+                      {c.percent ? (
+                        <>
+                          {c.stats.commission.money.length > 0 && <div>{moneyList(c.stats.commission.money)}</div>}
+                          {(c.stats.commission.credits > 0 || !c.stats.commission.money.length) && (
+                            <div>
+                              {c.stats.commission.money.length ? '+ ' : ''}
+                              <Credits value={c.stats.commission.credits} />
+                            </div>
+                          )}
+                          <div className="faint">{c.percent}% jutalék</div>
+                        </>
+                      ) : (
+                        <span className="faint">Nincs jutalék</span>
+                      )}
+                    </td>
+                    <td>{c.expired ? <Pill tone="gray">Lejárt</Pill> : c.active ? <Pill tone="ok" dot>Aktív</Pill> : <Pill tone="gray" dot>Kikapcsolva</Pill>}</td>
+                    <td>
+                      <button
+                        className="btn ghost icon sm"
+                        title="Szerkesztés"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setEdit(c);
+                        }}
+                      >
+                        <Pencil />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      {edit && (
+        <CreatorModal
+          item={edit}
+          onClose={() => setEdit(null)}
+          onDone={(msg) => {
+            setEdit(null);
+            toast(msg);
+            load();
+          }}
+        />
+      )}
+      {open && <SupportsModal coupon={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
+
+function CreatorModal({ item, onClose, onDone }) {
+  const f = useForm({
+    code: item.code,
+    creator: item.creator || '',
+    percent: item.percent ?? 0,
+    startsAt: toLocalInput(item.starts_at),
+    endsAt: toLocalInput(item.ends_at),
+    active: item.active,
+  });
+  const link = `${window.location.origin}/bolt?creator=${encodeURIComponent((f.values.code || '').toUpperCase())}`;
+  return (
+    <Modal title={item.id ? `${item.code} szerkesztése` : 'Új creator kód'} icon={Megaphone} tone="pink" onClose={onClose}>
+      <form
+        className="stack"
+        onSubmit={f.submit(async (v) => {
+          const body = { ...v, kind: 'creator', percent: Number(v.percent) || 0, startsAt: fromLocalInput(v.startsAt), endsAt: fromLocalInput(v.endsAt) };
+          if (item.id) await put(`/admin/coupons/${item.id}?kind=creator`, body);
+          else await post('/admin/coupons?kind=creator', body);
+          onDone('Creator kód mentve.');
+        })}
+      >
+        <Alert kind="error">{f.formError}</Alert>
+        <div className="grid g2">
+          <Field label="Creator neve" error={f.fieldError('creator')}>
+            <input value={f.values.creator} onChange={f.set('creator')} maxLength={60} required placeholder="Pl. Noemi" />
+          </Field>
+          <Field label="Kód" error={f.fieldError('code')} hint="Ezt írják be a játékosok vásárláskor.">
+            <input value={f.values.code} onChange={f.set('code')} maxLength={32} required style={{ textTransform: 'uppercase', letterSpacing: '0.05em' }} />
+          </Field>
+        </div>
+        <Field label="Jutalék (%)" hint="A támogatott vásárlások ennyi százaléka jár a creatornak. Csak kimutatás: a kifizetést ti intézitek.">
+          <input type="number" min="0" max="100" value={f.values.percent} onChange={f.set('percent')} />
+        </Field>
+        <div className="grid g2">
+          <Field label="Kezdete (nem kötelező)">
+            <input type="datetime-local" value={f.values.startsAt} onChange={f.set('startsAt')} />
+          </Field>
+          <Field label="Vége (nem kötelező)">
+            <input type="datetime-local" value={f.values.endsAt} onChange={f.set('endsAt')} />
+          </Field>
+        </div>
+        {f.values.code.length >= 3 && (
+          <div className="summary">
+            <div className="grow">
+              <div className="faint">A creator linkje – ezzel a kód magától kitöltődik:</div>
+              <code className="ellipsis" style={{ display: 'block' }}>
+                {link}
+              </code>
+            </div>
+            <CopyButton text={link} />
+          </div>
+        )}
+        <Switch checked={f.values.active} onChange={f.set('active')}>
+          Aktív
+        </Switch>
+        <div className="row">
+          <button className="btn" disabled={f.busy}>
+            {f.busy && <Spinner inline />} Mentés
+          </button>
+          {item.id && (
+            <ConfirmButton className="btn danger" onConfirm={() => del(`/admin/coupons/${item.id}`).then(() => onDone('Creator kód törölve.'))}>
+              <Trash2 /> Törlés a statisztikával
+            </ConfirmButton>
+          )}
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function SupportsModal({ coupon, onClose }) {
+  const { data } = useLoad(`/admin/coupons/${coupon.id}/supports`, [coupon.id]);
+  return (
+    <Modal title={`${coupon.creator || coupon.code} támogatásai`} sub={`Kód: ${coupon.code}`} icon={Megaphone} tone="pink" onClose={onClose} wide>
+      {!data ? (
+        <Spinner />
+      ) : !data.supports.length ? (
+        <Empty icon={Megaphone} title="Még senki sem vásárolt ezzel a kóddal" />
+      ) : (
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Játékos</th>
+                <th>Hol</th>
+                <th>Mit</th>
+                <th className="num">Összeg</th>
+                <th>Mikor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.supports.map((s) => (
+                <tr key={s.id} style={s.reversed ? { opacity: 0.5 } : null}>
+                  <td style={{ fontWeight: 600 }}>{s.username || 'Törölt fiók'}</td>
+                  <td>{s.kind === 'topup' ? <Pill tone="gold">Kreditfeltöltés</Pill> : <Pill tone="info">Bolt</Pill>}</td>
+                  <td className="faint">
+                    {s.item || '–'}
+                    {s.reversed ? ' · visszatérítve' : ''}
+                  </td>
+                  <td className="num nowrap">{s.kind === 'topup' && s.amount != null ? moneyFmt(s.amount, s.currency) : <Credits value={s.credits} />}</td>
+                  <td className="faint nowrap">{date(s.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </Modal>
@@ -742,7 +964,7 @@ export function AdminEconomy() {
       <PageHead
         icon={Scale}
         title="Gazdaság"
-        sub="Az átutalás, a piac és a kitiltáscsökkentés szabályai."
+        sub="Az átutalás (díjmentes), a piac és a kitiltáscsökkentés szabályai."
         actions={
           <button className="btn" disabled={!draft} onClick={save}>
             Mentés
@@ -761,9 +983,6 @@ export function AdminEconomy() {
             <Switch checked={cur.transfer.enabled} onChange={(e) => set('transfer', { enabled: e.target.checked })}>
               Engedélyezve
             </Switch>
-            <Field label="Díj (%)" hint="A küldőtől vonódik le, felfelé kerekítve.">
-              <input type="number" min="0" max="50" value={cur.transfer.feePercent} onChange={n('transfer', 'feePercent')} />
-            </Field>
             <Field label="Legkisebb összeg">
               <input type="number" min="1" value={cur.transfer.min} onChange={n('transfer', 'min')} />
             </Field>

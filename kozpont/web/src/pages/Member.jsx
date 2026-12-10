@@ -1,28 +1,19 @@
 // Tagfelvétel (jelentkezés a csapatba), média naptár (médiásoknak), GYIK.
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CalendarClock,
-  CalendarDays,
   Check,
-  ChevronLeft,
   ChevronRight,
   CircleHelp,
   ClipboardList,
-  ExternalLink,
   LifeBuoy,
-  Pencil,
-  Plus,
-  Radio,
   Send,
-  Trash2,
   UserPlus,
-  Video,
   X,
 } from 'lucide-react';
-import { date, del, post, put } from '../api.js';
+import { date, del, post } from '../api.js';
 import { useAuth } from '../auth.jsx';
-import { ConfirmButton, fromLocalInput, toLocalInput, useLoad } from '../components/extra.jsx';
+import { ConfirmButton, useLoad } from '../components/extra.jsx';
 import { Alert, CardHead, Empty, Field, Modal, PageHead, Pill, Skeleton, Spinner, Tile, useForm, useToast } from '../components/ui.jsx';
 
 // ── Tagfelvétel ──────────────────────────────────────────────────
@@ -176,218 +167,6 @@ function ApplyModal({ round, onClose, onDone }) {
   );
 }
 
-// ── Média naptár ─────────────────────────────────────────────────
-
-const WEEKDAYS = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
-const MONTH_FMT = new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long' });
-const TIME_FMT = new Intl.DateTimeFormat('hu-HU', { hour: '2-digit', minute: '2-digit' });
-const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-
-export function MediaCalendar() {
-  const toast = useToast();
-  const [month, setMonth] = useState(() => {
-    const d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), 1);
-  });
-  const from = month.getTime() - 7 * 86_400_000;
-  const to = new Date(month.getFullYear(), month.getMonth() + 1, 8).getTime();
-  const { data, error, load } = useLoad(`/media?from=${from}&to=${to}`, [from]);
-  const [edit, setEdit] = useState(null);
-
-  const cells = useMemo(() => {
-    const first = new Date(month);
-    const shift = (first.getDay() + 6) % 7; // hétfővel kezdődik
-    const start = new Date(first.getFullYear(), first.getMonth(), 1 - shift);
-    return Array.from({ length: 42 }, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
-  }, [month]);
-  const today = new Date();
-  const upcoming = (data?.events || []).filter((e) => (e.endsAt || e.startsAt) >= Date.now()).slice(0, 8);
-
-  if (error)
-    return (
-      <div className="card">
-        <Empty icon={CalendarDays} title="A média naptár nem elérhető" text={error} />
-      </div>
-    );
-  return (
-    <>
-      <PageHead
-        icon={CalendarDays}
-        tone="pink"
-        title="Média naptár"
-        sub="Jelöld be, mikor tartasz élő adást vagy mikor jelenik meg videód a Lunaryáról, így a csapat tudja hirdetni, és nem ütköznek a tartalmak."
-        actions={
-          <button className="btn" onClick={() => setEdit({})}>
-            <Plus /> Új bejegyzés
-          </button>
-        }
-      />
-      <div className="grid g-21" style={{ alignItems: 'start' }}>
-        <div className="card">
-          <div className="card-head">
-            <h2 style={{ textTransform: 'capitalize' }}>
-              <CalendarDays /> {MONTH_FMT.format(month)}
-            </h2>
-            <div className="row tight">
-              <button className="btn ghost icon sm" aria-label="Előző hónap" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
-                <ChevronLeft />
-              </button>
-              <button className="btn ghost sm" onClick={() => setMonth(new Date(today.getFullYear(), today.getMonth(), 1))}>
-                Ma
-              </button>
-              <button className="btn ghost icon sm" aria-label="Következő hónap" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
-                <ChevronRight />
-              </button>
-            </div>
-          </div>
-          <div className="cal">
-            {WEEKDAYS.map((d) => (
-              <div key={d} className="cal-wd">
-                {d}
-              </div>
-            ))}
-            {cells.map((d) => {
-              const evs = (data?.events || []).filter((e) => sameDay(new Date(e.startsAt), d));
-              return (
-                <div key={d.getTime()} className={`cal-day${d.getMonth() !== month.getMonth() ? ' out' : ''}${sameDay(d, today) ? ' today' : ''}`}>
-                  <span className="cal-n">{d.getDate()}</span>
-                  {evs.map((e) => (
-                    <button key={e.id} className={`cal-ev ${e.kind}`} title={`${e.username}: ${e.title}`} onClick={() => setEdit(e)}>
-                      {TIME_FMT.format(e.startsAt)} {e.username}
-                    </button>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="card">
-          <CardHead icon={CalendarClock} title="Közelgő tartalmak" />
-          {!data ? (
-            <Skeleton rows={3} />
-          ) : !upcoming.length ? (
-            <Empty icon={CalendarClock} title="Nincs közelgő bejegyzés" />
-          ) : (
-            <div className="list">
-              {upcoming.map((e) => (
-                <button key={e.id} className="list-item hover" style={{ textAlign: 'left', width: '100%', background: 'none', border: 0, font: 'inherit', color: 'inherit', cursor: 'pointer' }} onClick={() => setEdit(e)}>
-                  <Tile icon={e.kind === 'live' ? Radio : Video} size="sm" tone={e.kind === 'live' ? 'err' : 'info'} />
-                  <div className="grow">
-                    <div className="title">{e.title}</div>
-                    <div className="meta">
-                      {e.username} · {date(e.startsAt)}
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-      {edit && (
-        <MediaModal
-          event={edit}
-          canEdit={!edit.id || edit.mine || data?.canManage}
-          onClose={() => setEdit(null)}
-          onDone={(msg) => {
-            setEdit(null);
-            toast(msg);
-            load();
-          }}
-        />
-      )}
-    </>
-  );
-}
-
-function MediaModal({ event, canEdit, onClose, onDone }) {
-  const f = useForm({
-    kind: event.kind || 'live',
-    title: event.title || '',
-    url: event.url || '',
-    startsAt: toLocalInput(event.startsAt || Date.now() + 3_600_000),
-    endsAt: toLocalInput(event.endsAt),
-  });
-  const body = (v) => ({ kind: v.kind, title: v.title, url: v.url || null, startsAt: fromLocalInput(v.startsAt), endsAt: fromLocalInput(v.endsAt) });
-  if (!canEdit)
-    return (
-      <Modal title={event.title} icon={event.kind === 'live' ? Radio : Video} onClose={onClose}>
-        <div className="stack s">
-          <div>
-            <strong>{event.username}</strong> · {event.kind === 'live' ? 'Élő adás' : 'Videó'}
-          </div>
-          <div className="faint">
-            {date(event.startsAt)}
-            {event.endsAt ? ` – ${date(event.endsAt)}` : ''}
-          </div>
-          {event.url && (
-            <a className="btn outline sm" href={event.url} target="_blank" rel="noreferrer" style={{ alignSelf: 'flex-start' }}>
-              <ExternalLink /> Megnyitás
-            </a>
-          )}
-        </div>
-      </Modal>
-    );
-  return (
-    <Modal title={event.id ? 'Bejegyzés szerkesztése' : 'Új bejegyzés'} icon={CalendarDays} onClose={onClose}>
-      <form
-        className="stack"
-        onSubmit={f.submit(async (v) => {
-          if (event.id) await put(`/media/${event.id}`, body(v));
-          else await post('/media', body(v));
-          onDone(event.id ? 'Mentve.' : 'Bejegyzés hozzáadva.');
-        })}
-      >
-        <Alert kind="error">{f.formError}</Alert>
-        <div className="choice-grid">
-          {[
-            ['live', 'Élő adás', Radio],
-            ['video', 'Videó', Video],
-          ].map(([v, l, Icon]) => (
-            <button key={v} type="button" className={`choice${f.values.kind === v ? ' on' : ''}`} onClick={() => f.setValues((x) => ({ ...x, kind: v }))}>
-              <Tile icon={Icon} size="sm" />
-              <div>
-                <strong>{l}</strong>
-              </div>
-            </button>
-          ))}
-        </div>
-        <Field label="Cím" error={f.fieldError('title')}>
-          <input value={f.values.title} onChange={f.set('title')} maxLength={100} required placeholder="Pl. Esti bedwars a Lunaryán" />
-        </Field>
-        <div className="grid g2">
-          <Field label="Kezdés" error={f.fieldError('startsAt')}>
-            <input type="datetime-local" value={f.values.startsAt} onChange={f.set('startsAt')} required />
-          </Field>
-          <Field label="Vége (nem kötelező)" error={f.fieldError('endsAt')}>
-            <input type="datetime-local" value={f.values.endsAt} onChange={f.set('endsAt')} />
-          </Field>
-        </div>
-        <Field label="Link (nem kötelező)" error={f.fieldError('url')}>
-          <input value={f.values.url} onChange={f.set('url')} placeholder="https://twitch.tv/…" maxLength={300} />
-        </Field>
-        <div className="row">
-          <button className="btn" disabled={f.busy}>
-            {f.busy ? <Spinner inline /> : event.id ? <Pencil /> : <Plus />} {event.id ? 'Mentés' : 'Hozzáadás'}
-          </button>
-          {event.id && (
-            <ConfirmButton
-              className="btn danger"
-              onConfirm={() =>
-                del(`/media/${event.id}`)
-                  .then(() => onDone('Bejegyzés törölve.'))
-                  .catch((e) => f.setError({ message: e.message }))
-              }
-            >
-              <Trash2 /> Törlés
-            </ConfirmButton>
-          )}
-        </div>
-      </form>
-    </Modal>
-  );
-}
-
 // ── GYIK ─────────────────────────────────────────────────────────
 
 const FAQ = [
@@ -400,7 +179,8 @@ const FAQ = [
   ['Kredit és bolt', [
     ['Hogyan tölthetek fel kreditet?', 'A Kreditfeltöltés oldalon válassz csomagot, a fizetés a Tebexen keresztül történik. A kredit pár másodpercen belül megérkezik.'],
     ['Mit vehetek kreditből?', 'Rangokat, kozmetikumokat (köpenyeket), csomagokat és szolgáltatásokat. A Rangok oldalon össze is hasonlíthatod a rangokat.'],
-    ['Küldhetek kreditet másnak?', 'Igen, az Átutalás oldalon. Az átutalásra kis díj kerül felszámításra, és nem vonható vissza.'],
+    ['Küldhetek kreditet másnak?', 'Igen, az Átutalás oldalon, díjmentesen. Az átutalás azonnali, és nem vonható vissza.'],
+    ['Mi az a creator kód?', 'Vásárláskor – a boltban és kreditfeltöltéskor – beírhatod egy tartalomkészítő kódját, így őt támogatod. Neked ez semmibe sem kerül, és a következő vásárlásnál már előre kitöltve várja a kód.'],
     ['Mi a Piac?', 'A Piacon eladhatod a felesleges kozmetikumaidat más játékosoknak kreditért, vagy közvetlen ajánlatot küldhetsz egy játékosnak.'],
     ['Hol váltom be az ajándékkódomat?', 'A Kódbeváltás oldalon. Minden kódot fiókonként egyszer lehet beváltani.'],
   ]],

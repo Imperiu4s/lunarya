@@ -1,5 +1,5 @@
 // A bővített Központ közös elemei: adatbetöltés, oszlopdiagram, jelvény, játékidő, dátummezők,
-// jutalomszerkesztő (kupon, creator kód), megerősítő gomb.
+// jutalomszerkesztő (kupon), creator kód mező, megerősítő gomb.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -12,6 +12,7 @@ import {
   Hammer,
   Heart,
   Leaf,
+  Megaphone,
   Medal,
   Moon,
   Music,
@@ -27,7 +28,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { get } from '../api.js';
-import { Face } from './ui.jsx';
+import { Face, Field, IconInput, Pill } from './ui.jsx';
 
 /** GET-kérés betöltése állapottal; a deps változásakor újratölt. */
 export function useLoad(path, deps = []) {
@@ -182,7 +183,7 @@ export function ConfirmButton({ onConfirm, children, confirmText = 'Biztos? Katt
   );
 }
 
-// ── Jutalomszerkesztő (kupon, creator kód) ────────────────────────
+// ── Jutalomszerkesztő (kupon) ────────────────────────
 
 export function RewardEditor({ value, onChange, options }) {
   const set = (i, patch) => onChange(value.map((r, j) => (j === i ? { ...r, ...patch } : r)));
@@ -257,3 +258,96 @@ export function RewardEditor({ value, onChange, options }) {
 
 /** Ugyanaz a csillagszám-formázás mindenhol. */
 export const pct = (v) => `${new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 2 }).format(v)}%`;
+
+// ── Creator kód a vásárlásnál ────────────────────────────────────
+
+const CREATOR_KEY = 'lunarya-creator';
+const CODE_RE = /^[A-Za-z0-9_-]{3,32}$/;
+
+/** A creator linkből (pl. /bolt?creator=NOEMI) érkező kódot megjegyezzük a következő vásárlásig. */
+export function rememberCreatorLink(search) {
+  const c = new URLSearchParams(search).get('creator');
+  if (!c || !CODE_RE.test(c)) return;
+  try {
+    localStorage.setItem(CREATOR_KEY, c.toUpperCase());
+  } catch {
+    /* privát mód */
+  }
+}
+
+/** Az előre kitöltött kód: a linkből érkezett, vagy amit a játékos legutóbb használt. */
+export function initialCreator(user) {
+  let saved = '';
+  try {
+    saved = localStorage.getItem(CREATOR_KEY) || '';
+  } catch {
+    /* privát mód */
+  }
+  return saved || user?.creatorCode || '';
+}
+
+/** Sikeres vásárlás után a használt kód lesz a következő alapértelmezés. */
+export function storeCreator(code) {
+  try {
+    if (code) localStorage.setItem(CREATOR_KEY, code.toUpperCase());
+    else localStorage.removeItem(CREATOR_KEY);
+  } catch {
+    /* privát mód */
+  }
+}
+
+/** Creator kód mező: gépelés közben ellenőrzi a kódot, és kiírja, kit támogat a játékos. */
+export function CreatorCodeField({ value, onChange, onValid }) {
+  const [check, setCheck] = useState({ status: 'idle' });
+  useEffect(() => {
+    const code = value.trim();
+    if (!code) {
+      setCheck({ status: 'idle' });
+      onValid?.(true);
+      return undefined;
+    }
+    if (!CODE_RE.test(code)) {
+      setCheck({ status: 'bad', message: 'A kód 3–32 betű, szám, kötőjel vagy aláhúzás.' });
+      onValid?.(false);
+      return undefined;
+    }
+    setCheck({ status: 'checking' });
+    onValid?.(false);
+    let live = true;
+    const t = setTimeout(() => {
+      get(`/shop/creator?code=${encodeURIComponent(code)}`)
+        .then((r) => {
+          if (!live) return;
+          setCheck({ status: 'ok', creator: r.creator });
+          onValid?.(true);
+        })
+        .catch((e) => {
+          if (!live) return;
+          setCheck({ status: 'bad', message: e.message });
+          onValid?.(false);
+        });
+    }, 350);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+    // az onValid a szülő állapotbeállítója, nem kell figyelni
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return (
+    <div className="creator-field">
+      <Field
+        label="Creator kód (nem kötelező)"
+        error={check.status === 'bad' ? check.message : null}
+        hint={check.status === 'ok' ? null : 'Ha egy tartalomkészítőt szeretnél támogatni, írd be a kódját. Neked ez semmibe sem kerül.'}
+      >
+        <IconInput icon={Megaphone} value={value} onChange={(e) => onChange(e.target.value.toUpperCase())} placeholder="pl. NOEMI" maxLength={32} autoComplete="off" />
+      </Field>
+      {check.status === 'ok' && (
+        <Pill tone="pink" icon={Heart}>
+          Ezzel a vásárlással őt támogatod: {check.creator}
+        </Pill>
+      )}
+    </div>
+  );
+}

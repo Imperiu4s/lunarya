@@ -16,6 +16,7 @@ import { dayKey, lastDays } from '../playtime.js';
 import { checkPng, decodeImage, expireSubmissions, libView, textureDir } from './account.js';
 import { APP_STATUS, monthRange, prizeList, roundView, staffMonth, TIER_LABELS } from './community.js';
 import { audit, checkEmail, fail, int, parseJson, sha256, text } from '../util.js';
+import { creatorStats, creatorSupports } from '../creators.js';
 
 const router = Router();
 router.use(requireManager);
@@ -207,7 +208,7 @@ router.get('/logs/credits', perm('logs'), (req, res) => {
 
 router.get('/staff-stats', perm('staffstats'), (req, res) => {
   const r = monthRange(req.query.month);
-  const staff = q.all("SELECT * FROM users WHERE role != 'user' OR permissions IS NOT NULL").filter((u) => userPerms(u).some((k) => k !== 'media'));
+  const staff = q.all("SELECT * FROM users WHERE role != 'user' OR permissions IS NOT NULL").filter((u) => userPerms(u).length > 0);
   const months = [];
   const d = new Date();
   for (let i = 0; i < 12; i++) {
@@ -791,9 +792,10 @@ function couponInput(b, kind) {
   if (!/^[A-Za-z0-9_-]{3,32}$/.test(code)) fail(400, 'A kód 3–32 betű, szám, kötőjel vagy aláhúzás lehet.', { field: 'code' });
   return {
     code,
-    creator: kind === 'creator' && b?.creator ? text(b.creator, { max: 60, name: 'A creator neve' }) : null,
-    rewards: JSON.stringify(cleanRewards(b?.rewards || [], { allowEmpty: kind === 'creator' })),
-    maxUses: b?.maxUses ? int(b.maxUses, { min: 1, max: 10_000_000, name: 'A felhasználhatóság' }) : null,
+    creator: kind === 'creator' ? text(b?.creator, { max: 60, name: 'A creator neve', field: 'creator' }) : null,
+    rewards: kind === 'creator' ? '[]' : JSON.stringify(cleanRewards(b?.rewards || [])),
+    maxUses: kind === 'coupon' && b?.maxUses ? int(b.maxUses, { min: 1, max: 10_000_000, name: 'A felhasználhatóság' }) : null,
+    percent: kind === 'creator' && b?.percent ? int(b.percent, { min: 0, max: 100, name: 'A jutalék' }) : 0,
     requiredRank: kind === 'coupon' && b?.requiredRank ? String(b.requiredRank).trim().slice(0, 30) : null,
     startsAt: optTime(b?.startsAt),
     endsAt: optTime(b?.endsAt),
@@ -803,7 +805,14 @@ function couponInput(b, kind) {
 
 const couponView = (c) => {
   const rewards = parseJson(c.rewards, []);
-  return { ...c, active: Boolean(c.active), rewards, rewardText: rewards.map(describeReward), expired: Boolean(c.ends_at && c.ends_at <= now()) };
+  return {
+    ...c,
+    active: Boolean(c.active),
+    rewards,
+    rewardText: rewards.map(describeReward),
+    expired: Boolean(c.ends_at && c.ends_at <= now()),
+    ...(c.kind === 'creator' ? { stats: creatorStats(c) } : {}),
+  };
 };
 
 router.get('/coupons', perm('coupons'), (req, res) => {
@@ -825,12 +834,13 @@ function saveCoupon(req, res, id) {
   if (dupe && dupe.id !== id) fail(409, 'Ilyen kód már létezik.', { field: 'code' });
   if (id) {
     q.run(
-      'UPDATE coupons SET code = ?, code_upper = ?, creator = ?, rewards = ?, max_uses = ?, required_rank = ?, starts_at = ?, ends_at = ?, active = ? WHERE id = ?',
+      'UPDATE coupons SET code = ?, code_upper = ?, creator = ?, rewards = ?, max_uses = ?, percent = ?, required_rank = ?, starts_at = ?, ends_at = ?, active = ? WHERE id = ?',
       c.code,
       c.code.toUpperCase(),
       c.creator,
       c.rewards,
       c.maxUses,
+      c.percent,
       c.requiredRank,
       c.startsAt,
       c.endsAt,
@@ -840,13 +850,14 @@ function saveCoupon(req, res, id) {
   } else {
     id = Number(
       q.run(
-        'INSERT INTO coupons (kind, code, code_upper, creator, rewards, max_uses, required_rank, starts_at, ends_at, active, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO coupons (kind, code, code_upper, creator, rewards, max_uses, percent, required_rank, starts_at, ends_at, active, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         kind,
         c.code,
         c.code.toUpperCase(),
         c.creator,
         c.rewards,
         c.maxUses,
+        c.percent,
         c.requiredRank,
         c.startsAt,
         c.endsAt,
@@ -866,6 +877,10 @@ router.delete('/coupons/:id', perm('coupons'), (req, res) => {
   q.run('DELETE FROM coupons WHERE id = ?', int(req.params.id));
   audit(req, 'admin.coupon.delete', req.params.id);
   res.json({ ok: true });
+});
+
+router.get('/coupons/:id/supports', perm('coupons'), (req, res) => {
+  res.json({ supports: creatorSupports(int(req.params.id, { min: 1 })) });
 });
 
 router.get('/coupons/:id/uses', perm('coupons'), (req, res) => {
@@ -921,7 +936,7 @@ router.put('/economy', perm('economy'), (req, res) => {
   const pct = (v, name) => int(v ?? 0, { min: 0, max: 50, name });
   const transfer = setSetting(
     'transfer',
-    { enabled: Boolean(b.transfer?.enabled), feePercent: pct(b.transfer?.feePercent, 'Az átutalási díj'), min: int(b.transfer?.min ?? 1, { min: 1, max: 100000, name: 'A minimum' }) },
+    { enabled: Boolean(b.transfer?.enabled), min: int(b.transfer?.min ?? 1, { min: 1, max: 100000, name: 'A minimum' }) },
     req.user.id,
   );
   const market = setSetting(

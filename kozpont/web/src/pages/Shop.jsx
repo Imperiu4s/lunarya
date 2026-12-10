@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { get, num, post } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import { CreatorCodeField, initialCreator, storeCreator } from '../components/extra.jsx';
 import { Alert, Credits, Empty, Field, IconInput, Modal, PageHead, Pill, Seg, Spinner, Tile, useToast } from '../components/ui.jsx';
 
 function money(v, currency) {
@@ -230,6 +231,8 @@ export function Shop() {
 
 function BuyModal({ product, categories, user, onClose, onDone }) {
   const [newName, setNewName] = useState('');
+  const [creator, setCreator] = useState(() => initialCreator(user));
+  const [creatorOk, setCreatorOk] = useState(true);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const missing = product.price - user.credits;
@@ -240,7 +243,9 @@ function BuyModal({ product, categories, user, onClose, onDone }) {
     setBusy(true);
     setError(null);
     try {
-      await post('/shop/buy', { productId: product.id, params: rename ? { newName } : {} });
+      const code = product.price > 0 ? creator.trim() : undefined;
+      await post('/shop/buy', { productId: product.id, params: rename ? { newName } : {}, ...(code !== undefined ? { creatorCode: code } : {}) });
+      if (code !== undefined) storeCreator(code);
       await onDone();
     } catch (e) {
       setError(e.message);
@@ -264,7 +269,7 @@ function BuyModal({ product, categories, user, onClose, onDone }) {
             <button className="btn outline" onClick={onClose}>
               Mégse
             </button>
-            <button className="btn" onClick={buy} disabled={busy || (rename && !newName)}>
+            <button className="btn" onClick={buy} disabled={busy || (rename && !newName) || !creatorOk}>
               {busy ? <Spinner inline /> : <BadgeCheck />}
               {busy ? 'Vásárlás…' : 'Megveszem'}
             </button>
@@ -308,6 +313,7 @@ function BuyModal({ product, categories, user, onClose, onDone }) {
             <Credits value={Math.max(0, user.credits - product.price)} />
           </div>
         </div>
+        {product.price > 0 && missing <= 0 && <CreatorCodeField value={creator} onChange={setCreator} onValid={setCreatorOk} />}
         {product.category !== 'cosmetic' && product.category !== 'service' && (
           <p className="faint" style={{ margin: 0 }}>
             Ha a csomaghoz online kell lenned a szerveren, a következő belépésedkor kapod meg.
@@ -330,6 +336,8 @@ export function TopUp() {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
+  const [creator, setCreator] = useState(() => initialCreator(user));
+  const [creatorOk, setCreatorOk] = useState(true);
 
   useEffect(() => {
     get('/shop/credit-packages')
@@ -350,7 +358,8 @@ export function TopUp() {
     setBusy(id);
     setError(null);
     try {
-      const r = await post('/shop/checkout', { packageId: id });
+      const r = await post('/shop/checkout', { packageId: id, creatorCode: creator.trim() });
+      storeCreator(creator.trim());
       window.location.href = r.url;
     } catch (e) {
       setError(e.message);
@@ -384,6 +393,11 @@ export function TopUp() {
         )}
         {params.get('megszakitva') && <Alert kind="warn">A fizetés megszakadt, nem terheltünk meg semmit.</Alert>}
         <Alert kind="error">{error}</Alert>
+        {user && data?.enabled && packs.length > 0 && (
+          <div className="card pad creator-card">
+            <CreatorCodeField value={creator} onChange={setCreator} onValid={setCreatorOk} />
+          </div>
+        )}
       </div>
 
       {!data ? (
@@ -412,7 +426,7 @@ export function TopUp() {
                 {money(p.price, p.currency)}
               </div>
               {user ? (
-                <button className={`btn block ${p.id === best ? '' : 'outline'}`} onClick={() => checkout(p.id)} disabled={busy !== null}>
+                <button className={`btn block ${p.id === best ? '' : 'outline'}`} onClick={() => checkout(p.id)} disabled={busy !== null || !creatorOk}>
                   {busy === p.id ? <Spinner inline /> : <CreditCard />}
                   {busy === p.id ? 'Átirányítás…' : 'Feltöltöm'}
                 </button>

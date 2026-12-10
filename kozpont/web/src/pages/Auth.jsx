@@ -1,7 +1,7 @@
 // Belépés, regisztráció, elfelejtett jelszó, új jelszó, e-mail-megerősítés.
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, AtSign, CircleCheck, CircleX, KeyRound, Lock, Mail, MailCheck, ShieldCheck, Ticket, User } from 'lucide-react';
+import { ArrowLeft, ArrowRight, AtSign, CircleCheck, CircleX, KeyRound, Lock, Mail, MailCheck, ShieldCheck, User } from 'lucide-react';
 import { post } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { Alert, Field, IconInput, PasswordInput, Spinner, Strength, fieldFail, useForm } from '../components/ui.jsx';
@@ -122,9 +122,7 @@ export function Register() {
   const { setUser, site } = useAuth();
   const nav = useNavigate();
   const [done, setDone] = useState(null);
-  const [params] = useSearchParams();
-  const [showCode, setShowCode] = useState(Boolean(params.get('kod')));
-  const f = useForm({ username: '', email: '', password: '', password2: '', terms: false, newsletter: false, creatorCode: params.get('kod') || '' });
+  const f = useForm({ username: '', email: '', password: '', password2: '', terms: false, newsletter: false });
   const onSubmit = f.submit(async (v) => {
     if (v.password !== v.password2) throw fieldFail('A két jelszó nem egyezik.', 'password2');
     const r = await post('/auth/register', {
@@ -133,7 +131,6 @@ export function Register() {
       password: v.password,
       terms: v.terms,
       newsletter: v.newsletter,
-      ...(v.creatorCode.trim() ? { creatorCode: v.creatorCode.trim() } : {}),
     });
     setUser(r.user);
     if (r.needsVerification) setDone(r.user);
@@ -190,15 +187,6 @@ export function Register() {
         <Field label="Jelszó még egyszer" error={f.fieldError('password2')}>
           <PasswordInput icon={KeyRound} autoComplete="new-password" value={f.values.password2} onChange={f.set('password2')} required />
         </Field>
-        {showCode ? (
-          <Field label="Creator kód (nem kötelező)" error={f.fieldError('creatorCode')} hint="Ha egy tartalomkészítő ajánlott minket, írd be a kódját – jutalmat kapsz érte.">
-            <IconInput icon={Ticket} maxLength={32} value={f.values.creatorCode} onChange={f.set('creatorCode')} placeholder="pl. NOEMI" style={{ textTransform: 'uppercase' }} />
-          </Field>
-        ) : (
-          <button type="button" className="linklike" style={{ alignSelf: 'flex-start' }} onClick={() => setShowCode(true)}>
-            <Ticket size={15} /> Van creator kódom
-          </button>
-        )}
         <label className="check">
           <input type="checkbox" checked={f.values.newsletter} onChange={f.set('newsletter')} />
           <span>Kérek e-mailt a fontos hírekről és eseményekről (bármikor leiratkozhatsz).</span>

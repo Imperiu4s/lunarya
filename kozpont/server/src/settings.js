@@ -6,7 +6,7 @@ export const DEFAULTS = {
   // Vásárlások leállítása: a bolt, a feltöltés, az átutalás, a piac és a casino pörgetésvásárlás is áll.
   shopLock: { locked: false, message: 'A vásárlás most karbantartás miatt szünetel. Hamarosan újra elérhető.' },
   // Kreditátutalás játékosok között
-  transfer: { enabled: true, feePercent: 10, min: 10 },
+  transfer: { enabled: true, min: 10 },
   // Piac és csere: ennyi százalék adó vonódik le az eladó bevételéből
   market: { enabled: true, feePercent: 10, offerDays: 7 },
   // Casino: ennyi aktív nap (legalább minMinutes perc játék egy napon) után jár egy ingyenes pörgetés

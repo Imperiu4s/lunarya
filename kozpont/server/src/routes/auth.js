@@ -14,7 +14,6 @@ import {
 import { sendReset, sendVerify } from '../mail.js';
 import { nameVerdict } from '../names.js';
 import { normalizeRecovery, verifyTotp } from '../totp.js';
-import { rewardCreatorCode } from './community.js';
 import {
   audit,
   parseJson,
@@ -57,16 +56,6 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
   if (req.body?.terms !== true) fail(400, 'A regisztrációhoz el kell fogadnod a szabályzatot.', { field: 'terms' });
   const verdict = nameVerdict(username);
   if (!verdict.ok) fail(400, verdict.reason, { field: 'username' });
-  const creatorCode = String(req.body?.creatorCode || '').trim().toUpperCase();
-  let creator = null;
-  if (creatorCode) {
-    const t = now();
-    creator = q.get("SELECT * FROM coupons WHERE code_upper = ? AND kind = 'creator'", creatorCode);
-    if (!creator || !creator.active || (creator.starts_at && creator.starts_at > t) || (creator.ends_at && creator.ends_at <= t)) {
-      fail(400, 'Nincs ilyen érvényes creator kód.', { field: 'creatorCode' });
-    }
-    if (creator.max_uses && creator.uses >= creator.max_uses) fail(400, 'Ezt a creator kódot már nem lehet használni.', { field: 'creatorCode' });
-  }
   if (q.get('SELECT 1 FROM users WHERE username_lower = ?', username.toLowerCase())) {
     fail(409, 'Ez a játékosnév már foglalt.', { field: 'username' });
   }
@@ -80,8 +69,8 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
       fail(409, 'Ez a játékosnév vagy e-mail-cím már foglalt.');
     }
     const r = q.run(
-      `INSERT INTO users (username, username_lower, uuid, email, email_lower, password_hash, email_verified, created_at, newsletter, creator_code)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO users (username, username_lower, uuid, email, email_lower, password_hash, email_verified, created_at, newsletter)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       username,
       username.toLowerCase(),
       offlineUuid(username),
@@ -91,17 +80,10 @@ router.post('/register', rateLimit('register', 8, HOUR), async (req, res) => {
       config.requireEmailVerification ? 0 : 1,
       now(),
       req.body?.newsletter === true ? 1 : 0,
-      creator ? creator.code : null,
     );
-    if (creator) {
-      q.run('UPDATE coupons SET uses = uses + 1 WHERE id = ?', creator.id);
-      q.run('INSERT OR IGNORE INTO coupon_uses (coupon_id, user_id, created_at) VALUES (?, ?, ?)', creator.id, r.lastInsertRowid, now());
-    }
     return q.get('SELECT * FROM users WHERE id = ?', r.lastInsertRowid);
   });
-  audit(req, 'register', user.username, creator ? { creatorCode: creator.code } : null, user.id);
-  // megerősítés nélkül a creator kód jutalma azonnal jár
-  if (creator && !config.requireEmailVerification) rewardCreatorCode(user.id);
+  audit(req, 'register', user.username, null, user.id);
   if (config.requireEmailVerification) {
     await sendVerify(user, issueEmailToken(user, 'verify', 48 * HOUR));
   }
@@ -205,7 +187,6 @@ router.post('/verify-email', (req, res) => {
       q.run('UPDATE users SET email_verified = 1 WHERE id = ?', row.user_id);
     }
   });
-  rewardCreatorCode(row.user_id);
   res.json({ ok: true, kind: row.kind });
 });
 

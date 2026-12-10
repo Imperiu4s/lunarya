@@ -4,6 +4,7 @@ import { q, tx, now } from './db.js';
 import { personalDiscount } from './auth.js';
 import { getSetting } from './settings.js';
 import { checkUsername, fail, parseJson } from './util.js';
+import { recordSupport, rememberCreator } from './creators.js';
 
 export const CATEGORIES = {
   rank: 'Rangok',
@@ -149,7 +150,7 @@ function checkService(user, data, params) {
 }
 
 /** Egy termék megvásárlása kreditből. Minden egy tranzakcióban: vagy minden megtörténik, vagy semmi. */
-export function purchase(user, productId, params = {}) {
+export function purchase(user, productId, params = {}, { creator } = {}) {
   return tx(() => {
     assertShopOpen();
     const p = q.get('SELECT * FROM products WHERE id = ? AND active = 1', productId);
@@ -177,6 +178,8 @@ export function purchase(user, productId, params = {}) {
       notes.length ? notes.join(' · ') : null,
     );
     const orderId = Number(order.lastInsertRowid);
+    if (creator && price > 0) recordSupport(creator, fresh.id, { kind: 'shop', ref: `order:${orderId}`, item: p.name, credits: price });
+    if (creator !== undefined) rememberCreator(fresh.id, creator);
     grant(fresh, p, data, orderId, svc);
     return { orderId, credits: q.get('SELECT credits FROM users WHERE id = ?', fresh.id).credits };
   });

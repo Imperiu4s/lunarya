@@ -29,7 +29,6 @@ export const PERMISSIONS = {
   applications: 'Tagfelvételek',
   themes: 'Szezonális témák',
   releases: 'Launcher-kiadások',
-  media: 'Média naptár (médiásoknak)',
 };
 
 const KEYS = Object.keys(PERMISSIONS);
@@ -46,9 +45,9 @@ export function hasPerm(u, key) {
   return Boolean(u) && (u.role === 'admin' || userPerms(u).includes(key));
 }
 
-/** Van-e joga bármelyik adminoldalhoz (a médiás jog önmagában nem az). */
+/** Van-e joga bármelyik adminoldalhoz. */
 export function isManager(u) {
-  return userPerms(u).some((k) => k !== 'media');
+  return userPerms(u).length > 0;
 }
 
 export function cleanPerms(list) {

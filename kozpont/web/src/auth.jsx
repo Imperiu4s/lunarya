@@ -34,6 +34,6 @@ export function AuthProvider({ children }) {
 export const useAuth = () => useContext(AuthContext);
 
 /** Van-e joga bármelyik adminoldalhoz (a médiás jog önmagában nem az). */
-export const isStaff = (u) => Boolean(u?.perms?.some((k) => k !== 'media'));
+export const isStaff = (u) => Boolean(u?.perms?.length);
 /** Konkrét jog (az admin mindent megkap a szervertől). */
 export const can = (u, key) => Boolean(u?.perms?.includes(key));

@@ -50,7 +50,6 @@ export function Transfer() {
   const { data: cfg } = useLoad('/wallet/transfer');
   const f = useForm({ username: '', amount: '', note: '' });
   const amount = Number(f.values.amount) || 0;
-  const fee = cfg ? Math.ceil((amount * cfg.feePercent) / 100) : 0;
   const send = f.submit(async (v) => {
     const r = await post('/wallet/transfer', { username: v.username.trim(), amount: Number(v.amount), note: v.note });
     toast(`Elküldve ${r.to} részére: ${num(Number(v.amount))} kredit.`);
@@ -62,7 +61,7 @@ export function Transfer() {
       <PageHead
         icon={ArrowRightLeft}
         title="Átutalás"
-        sub={cfg ? `Küldj kreditet más játékosoknak. Minden átutalásra ${cfg.feePercent}% díj kerül felszámításra.` : 'Küldj kreditet más játékosoknak.'}
+        sub="Küldj kreditet más játékosoknak – díjmentesen, azonnal."
       />
       <div className="grid g-side" style={{ alignItems: 'start' }}>
         <form className="card pad-l stack" onSubmit={send}>
@@ -81,13 +80,10 @@ export function Transfer() {
             <div className="grow">
               {amount > 0 ? (
                 <>
-                  Levonás: <strong>{num(amount + fee)} kredit</strong>{' '}
-                  <span className="faint">
-                    ({num(amount)} + {num(fee)} díj)
-                  </span>
+                  Levonás: <strong>{num(amount)} kredit</strong> <span className="faint">(nincs díj)</span>
                 </>
               ) : (
-                <span className="faint">Add meg az összeget a díj kiszámításához.</span>
+                <span className="faint">Add meg az elküldendő összeget.</span>
               )}
             </div>
             <Credits value={user.credits} />

@@ -1,5 +1,5 @@
 // Játékos-funkciók: játékoskereső és profil, barátok, átutalás, kódbeváltás, piac és csere, casino,
-// tagfelvétel, média naptár, kitiltáscsökkentés, játékidő, látogatottság-mérés.
+// tagfelvétel, kitiltáscsökkentés, játékidő, látogatottság-mérés.
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import { config } from '../config.js';
@@ -262,14 +262,13 @@ router.post('/wallet/transfer', requireUser, (req, res) => {
   if (to.banned) fail(400, 'Kitiltott játékosnak nem utalhatsz.', { field: 'username' });
   const amount = int(req.body?.amount, { min: Math.max(1, cfg.min || 1), max: 1_000_000, name: 'Az összeg' });
   const note = req.body?.note ? text(req.body.note, { max: 100, name: 'A megjegyzés' }) : '';
-  const fee = Math.ceil((amount * (cfg.feePercent || 0)) / 100);
   const balance = tx(() => {
-    const b = addCredits(req.user.id, -(amount + fee), `Átutalás: ${to.username}${fee ? ` (díj: ${fee})` : ''}`, { ref: `transfer:${to.id}` });
+    const b = addCredits(req.user.id, -amount, `Átutalás: ${to.username}`, { ref: `transfer:${to.id}` });
     addCredits(to.id, amount, `Átutalás tőle: ${req.user.username}${note ? ` – „${note}”` : ''}`, { ref: `transfer:${req.user.id}` });
     return b;
   });
-  audit(req, 'wallet.transfer', to.id, { amount, fee, note });
-  res.json({ ok: true, credits: balance, fee, to: to.username });
+  audit(req, 'wallet.transfer', to.id, { amount, note });
+  res.json({ ok: true, credits: balance, to: to.username });
 });
 
 // ── Kódbeváltás (kupon) ──────────────────────────────────────────
@@ -295,19 +294,6 @@ router.post('/wallet/redeem', requireUser, (req, res) => {
   audit(req, 'wallet.redeem', req.user.id, { code });
   res.json({ ok: true, rewards: done, user: { credits: fresh(req.user.id).credits } });
 });
-
-/** A creator kód jutalma: a regisztrációkor megadott kódért, az e-mail megerősítése után. */
-export function rewardCreatorCode(userId) {
-  const u = fresh(userId);
-  if (!u?.creator_code || u.creator_rewarded || !u.email_verified) return;
-  tx(() => {
-    const c = q.get("SELECT * FROM coupons WHERE code_upper = ? AND kind = 'creator'", u.creator_code.toUpperCase());
-    q.run('UPDATE users SET creator_rewarded = 1 WHERE id = ?', u.id);
-    if (!c) return;
-    const rewards = parseJson(c.rewards, []);
-    if (rewards.length) applyRewards(u, rewards, `Creator kód: ${c.code}`);
-  });
-}
 
 // ── Piac és csere ────────────────────────────────────────────────
 
@@ -447,6 +433,7 @@ export function prizeList(cfg) {
     tier: p.tier,
     tierLabel: TIER_LABELS[p.tier] || p.tier,
     kind: p.kind,
+    ...(p.kind === 'credits' || p.kind === 'spins' ? { amount: Number(p.amount) || 1 } : {}),
     chance: Math.round((p.weight / total) * 10000) / 100,
   }));
 }
@@ -632,76 +619,6 @@ router.post('/apply/app/:id/slot', requireUser, (req, res) => {
 
 router.delete('/apply/app/:id', requireUser, (req, res) => {
   q.run("DELETE FROM applications WHERE id = ? AND user_id = ? AND status IN ('pending','interview')", int(req.params.id, { min: 1 }), req.user.id);
-  res.json({ ok: true });
-});
-
-// ── Média naptár (médiásoknak és a csapatnak) ────────────────────
-
-const mediaOk = (u) => hasPerm(u, 'media') || isManager(u);
-
-router.get('/media', requireUser, (req, res) => {
-  if (!mediaOk(req.user)) fail(403, 'A média naptárt csak a médiások és a csapat látja.');
-  const from = Number(req.query.from) || now() - 31 * DAY;
-  const to = Number(req.query.to) || now() + 62 * DAY;
-  const rows = q.all(
-    'SELECT e.*, u.username FROM media_events e JOIN users u ON u.id = e.user_id WHERE e.starts_at >= ? AND e.starts_at < ? ORDER BY e.starts_at',
-    from,
-    to,
-  );
-  res.json({
-    events: rows.map((e) => ({
-      id: e.id,
-      kind: e.kind,
-      title: e.title,
-      url: e.url,
-      startsAt: e.starts_at,
-      endsAt: e.ends_at,
-      username: e.username,
-      mine: e.user_id === req.user.id,
-    })),
-    canManage: isManager(req.user),
-  });
-});
-
-function mediaInput(b) {
-  const kind = b?.kind === 'video' ? 'video' : 'live';
-  const startsAt = Number(b?.startsAt);
-  if (!Number.isFinite(startsAt) || startsAt <= 0) fail(400, 'Add meg az időpontot.', { field: 'startsAt' });
-  const endsAt = b?.endsAt ? Number(b.endsAt) : null;
-  if (endsAt && endsAt <= startsAt) fail(400, 'A vége legyen a kezdés után.', { field: 'endsAt' });
-  const url = b?.url ? text(b.url, { max: 300, name: 'A link' }) : null;
-  if (url && !/^https?:\/\//.test(url)) fail(400, 'A link http(s):// kezdetű legyen.', { field: 'url' });
-  return { kind, title: text(b?.title, { max: 100, name: 'A cím', field: 'title' }), url, startsAt, endsAt };
-}
-
-router.post('/media', requireUser, (req, res) => {
-  if (!mediaOk(req.user)) fail(403, 'Ehhez nincs jogosultságod.');
-  const e = mediaInput(req.body);
-  const r = q.run(
-    'INSERT INTO media_events (user_id, kind, title, url, starts_at, ends_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    req.user.id,
-    e.kind,
-    e.title,
-    e.url,
-    e.startsAt,
-    e.endsAt,
-    now(),
-  );
-  res.status(201).json({ id: Number(r.lastInsertRowid) });
-});
-
-router.put('/media/:id', requireUser, (req, res) => {
-  const ev = q.get('SELECT * FROM media_events WHERE id = ?', int(req.params.id, { min: 1 }));
-  if (!ev || (ev.user_id !== req.user.id && !isManager(req.user))) fail(404, 'Nincs ilyen bejegyzés.');
-  const e = mediaInput(req.body);
-  q.run('UPDATE media_events SET kind = ?, title = ?, url = ?, starts_at = ?, ends_at = ? WHERE id = ?', e.kind, e.title, e.url, e.startsAt, e.endsAt, ev.id);
-  res.json({ ok: true });
-});
-
-router.delete('/media/:id', requireUser, (req, res) => {
-  const ev = q.get('SELECT * FROM media_events WHERE id = ?', int(req.params.id, { min: 1 }));
-  if (!ev || (ev.user_id !== req.user.id && !isManager(req.user))) fail(404, 'Nincs ilyen bejegyzés.');
-  q.run('DELETE FROM media_events WHERE id = ?', ev.id);
   res.json({ ok: true });
 });
 

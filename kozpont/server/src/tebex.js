@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { q, tx, now } from './db.js';
 import { addCredits } from './store.js';
 import { fail } from './util.js';
+import { creatorByCode, recordSupport, reverseSupport } from './creators.js';
 
 let cache = { at: 0, packages: [] };
 
@@ -49,7 +50,7 @@ export async function creditPackages() {
 }
 
 /** Kosár a játékosnak egy kreditcsomaggal; a fizetőoldal címét adja vissza. */
-export async function createCheckout(user, packageId) {
+export async function createCheckout(user, packageId, creator = null) {
   const { publicToken, packages } = config.tebex;
   if (!publicToken) fail(503, 'A kreditfeltöltés még nincs beállítva.');
   if (!packages.has(packageId)) fail(400, 'Nincs ilyen kreditcsomag.');
@@ -60,7 +61,7 @@ export async function createCheckout(user, packageId) {
       cancel_url: `${config.publicUrl}/kredit?megszakitva=1`,
       complete_auto_redirect: true,
       username: user.username,
-      custom: { user_id: user.id, username: user.username },
+      custom: { user_id: user.id, username: user.username, ...(creator ? { creator: creator.code } : {}) },
     },
   });
   const ident = basket.data?.ident;
@@ -129,6 +130,18 @@ export function handleWebhook(event) {
         now(),
         now(),
       );
+      const creator = creatorByCode(subject.custom?.creator);
+      if (creator) {
+        const amount = Number(subject.price?.amount);
+        recordSupport(creator, user?.id, {
+          kind: 'topup',
+          ref: `tebex:${txn}`,
+          item: `${credits} kredit`,
+          credits,
+          amount: Number.isFinite(amount) ? amount : null,
+          currency: subject.price?.currency ?? null,
+        });
+      }
       if (user && credits > 0) {
         addCredits(user.id, credits, 'Kreditfeltöltés (Tebex)', { ref: `tebex:${txn}` });
       } else {
@@ -141,6 +154,7 @@ export function handleWebhook(event) {
   if (type === 'payment.refunded' || type === 'payment.dispute.opened' || type === 'payment.dispute.lost') {
     return tx(() => {
       const pay = q.get('SELECT * FROM tebex_payments WHERE transaction_id = ?', txn);
+      reverseSupport(`tebex:${txn}`);
       if (!pay || pay.status !== 'credited' || !pay.user_id) return { ok: true };
       addCredits(pay.user_id, -pay.credits, type === 'payment.refunded' ? 'Visszatérítés (Tebex)' : 'Vitatott fizetés (Tebex)', {
         ref: `tebex:${txn}`,

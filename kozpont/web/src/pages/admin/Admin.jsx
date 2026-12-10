@@ -444,7 +444,7 @@ function UserModal({ id, onClose }) {
                 <dd>{u.discount ? `${u.discount}%${u.discountExpiresAt ? ` · ${date(u.discountExpiresAt, false)}-ig` : ''}` : '–'}</dd>
               </div>
               <div>
-                <dt>Creator kód</dt>
+                <dt>Támogatott creator</dt>
                 <dd>{data.creatorCode || '–'}</dd>
               </div>
             </dl>
@@ -772,7 +772,7 @@ function UserModal({ id, onClose }) {
                   <KeyRound /> Egyedi jogok
                 </div>
                 <p className="faint" style={{ margin: 0 }}>
-                  A szerepe ({ROLE_LABEL[u.role]}) alapjogai mellé adhatók. Az admin mindent elér. A „Média naptár” jog önmagában nem ad adminfelületet.
+                  A szerepe ({ROLE_LABEL[u.role]}) alapjogai mellé adhatók. Az admin mindent elér.
                 </p>
                 <div className="perm-grid">
                   {Object.entries(lists.perms.labels).map(([k, l]) => (

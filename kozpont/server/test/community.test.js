@@ -60,7 +60,7 @@ const ok = (r, status = 200) => assert.equal(r.status, status, JSON.stringify(r.
 const credits = (name) => q.get('SELECT credits FROM users WHERE username = ?', name).credits;
 const give = (name, n) => q.run('UPDATE users SET credits = credits + ? WHERE username = ?', n, name);
 
-test('regisztráció: névszűrő, creator kód jutalma, hírlevél', async () => {
+test('regisztráció: névszűrő, hírlevél', async () => {
   ok(await admin('POST', '/api/auth/register', { username: 'Gazda', email: 'gazda@example.com', password: 'jelszo123', terms: true }), 201);
   q.run("UPDATE users SET role = 'admin' WHERE username = 'Gazda'");
 
@@ -74,13 +74,10 @@ test('regisztráció: névszűrő, creator kód jutalma, hírlevél', async () =
   r = await admin('GET', '/api/admin/names/check?name=Fassz');
   assert.equal(r.json.ok, false);
 
-  ok(await admin('POST', '/api/admin/coupons', { kind: 'creator', code: 'NOEMI', creator: 'Noemi', rewards: [{ type: 'credits', amount: 200 }] }));
-  r = await anna('POST', '/api/auth/register', { username: 'Anna', email: 'anna@example.com', password: 'jelszo123', terms: true, creatorCode: 'rossz' });
-  assert.equal(r.json.field, 'creatorCode');
-  r = await anna('POST', '/api/auth/register', { username: 'Anna', email: 'anna@example.com', password: 'jelszo123', terms: true, creatorCode: 'noemi', newsletter: true });
+  r = await anna('POST', '/api/auth/register', { username: 'Anna', email: 'anna@example.com', password: 'jelszo123', terms: true, newsletter: true });
   ok(r, 201);
   assert.equal(r.json.user.newsletter, true);
-  assert.equal(credits('Anna'), 200);
+  give('Anna', 200);
   ok(await bence('POST', '/api/auth/register', { username: 'Bence', email: 'bence@example.com', password: 'jelszo123', terms: true }), 201);
   ok(await support('POST', '/api/auth/register', { username: 'Segito', email: 'segito@example.com', password: 'jelszo123', terms: true }), 201);
   q.run("UPDATE users SET role = 'support' WHERE username = 'Segito'");
@@ -104,12 +101,11 @@ test('jogok: a support csak az alapjogait éri el, egyedi jog adható', async ()
   assert.equal(r.status, 403);
 });
 
-test('átutalás díjjal, kódbeváltás', async () => {
+test('díjmentes átutalás, kódbeváltás', async () => {
   give('Bence', 1000);
   let r = await bence('POST', '/api/wallet/transfer', { username: 'Anna', amount: 100, note: 'Köszi!' });
   ok(r);
-  assert.equal(r.json.fee, 10);
-  assert.equal(credits('Bence'), 890);
+  assert.equal(credits('Bence'), 900);
   assert.equal(credits('Anna'), 300);
   r = await bence('POST', '/api/wallet/transfer', { username: 'Bence', amount: 100 });
   assert.equal(r.status, 400);
@@ -206,6 +202,46 @@ test('akció és egyéni kedvezmény a vásárlásnál, vásárlások leállít�
   assert.equal(credits('Bence'), c0 - 700);
 });
 
+test('creator kód vásárláskor: ellenőrzés, megjegyzés, támogatás az adminban', async () => {
+  ok(await admin('POST', '/api/admin/coupons', { kind: 'creator', code: 'NOEMI', creator: 'Noemi', percent: 10 }));
+  let r = await anon('GET', '/api/shop/creator?code=noemi');
+  ok(r);
+  assert.equal(r.json.creator, 'Noemi');
+  r = await anon('GET', '/api/shop/creator?code=rossz');
+  assert.equal(r.status, 400);
+
+  ok(await admin('POST', '/api/admin/products', { category: 'command', name: 'Kezdőcsomag', price: 500, data: {} }), 201);
+  const pid = q.get("SELECT id FROM products WHERE name = 'Kezdőcsomag'").id;
+  give('Bence', 2000);
+  const c0 = credits('Bence');
+  r = await bence('POST', '/api/shop/buy', { productId: pid, creatorCode: 'rossz' });
+  assert.equal(r.status, 400);
+  assert.equal(r.json.field, 'creatorCode');
+  assert.equal(credits('Bence'), c0); // hibás kódnál nincs levonás
+  ok(await bence('POST', '/api/shop/buy', { productId: pid, creatorCode: 'noemi' }));
+  const paid = c0 - credits('Bence'); // a támogatás a ténylegesen fizetett (kedvezményes) ár
+  r = await bence('GET', '/api/auth/me');
+  assert.equal(r.json.user.creatorCode, 'NOEMI');
+  // a regisztrációnál már nem kell creator kód
+  r = await anon('POST', '/api/auth/register', { username: 'Csaba', email: 'csaba@example.com', password: 'jelszo123', terms: true, creatorCode: 'akarmi' });
+  ok(r, 201);
+
+  r = await admin('GET', '/api/admin/coupons?kind=creator');
+  const noemi = r.json.coupons.find((c) => c.code === 'NOEMI');
+  assert.equal(noemi.stats.purchases, 1);
+  assert.equal(noemi.stats.shopCredits, paid);
+  assert.equal(noemi.stats.commission.credits, Math.floor(paid / 10));
+  r = await admin('GET', `/api/admin/coupons/${noemi.id}/supports`);
+  assert.equal(r.json.supports[0].username, 'Bence');
+  // a kód nem váltható be kuponként
+  r = await bence('POST', '/api/wallet/redeem', { code: 'NOEMI' });
+  assert.equal(r.status, 404);
+  // üres kóddal a játékos már nem támogat senkit
+  ok(await bence('POST', '/api/shop/buy', { productId: pid, creatorCode: '' }));
+  r = await bence('GET', '/api/auth/me');
+  assert.equal(r.json.user.creatorCode, null);
+});
+
 test('kétlépcsős azonosítás: bekapcsolás, belépés kóddal és helyreállítási kóddal', async () => {
   let r = await bence('POST', '/api/me/2fa/setup', { password: 'rossz' });
   assert.equal(r.status, 400);
@@ -261,7 +297,7 @@ test('ideiglenes kitiltás, csökkentés kreditért, automatikus feloldás', asy
   assert.equal(r.json.user.banned, false);
 });
 
-test('tagfelvétel, média naptár, teendők, látogatottság', async () => {
+test('tagfelvétel, teendők, látogatottság', async () => {
   let r = await admin('POST', '/api/admin/applications/rounds', { title: 'Staff', questions: [{ text: 'Miért?' }, { text: 'Hány éves vagy?' }] });
   ok(r, 201);
   const round = r.json.id;
@@ -276,15 +312,8 @@ test('tagfelvétel, média naptár, teendők, látogatottság', async () => {
   assert.equal(r.json.mine[0].status, 'interview');
   ok(await anna('POST', `/api/apply/app/${app.id}/slot`, { slotId: r.json.mine[0].slots[0].id }));
 
-  r = await anna('GET', '/api/media');
-  assert.equal(r.status, 403);
-  const aid = q.get("SELECT id FROM users WHERE username = 'Anna'").id;
-  ok(await admin('PUT', `/api/admin/users/${aid}/perms`, { perms: ['media'] }));
-  ok(await anna('POST', '/api/media', { kind: 'live', title: 'Esti live', startsAt: Date.now() + 3_600_000 }), 201);
-  r = await admin('GET', '/api/media');
-  assert.equal(r.json.events.length, 1);
   r = await anna('GET', '/api/admin/users');
-  assert.equal(r.status, 403); // a médiás jog nem adminjog
+  assert.equal(r.status, 403);
 
   ok(await support('POST', '/api/admin/tasks', { kind: 'bug', title: 'A lobby portál nem működik', urgency: 3 }), 201);
   r = await admin('GET', '/api/admin/tasks');

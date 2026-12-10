@@ -263,6 +263,20 @@ test('Tebex: aláírt webhook jóváír, ismétlés nem duplikál, hamis aláír
 
   res = await fetch(`${base}/api/tebex/webhook`, { method: 'POST', headers: { 'X-Signature': 'abc' }, body: JSON.stringify(event) });
   assert.equal(res.status, 403);
+
+  // creator kóddal indított feltöltés: a támogatás rögzül, visszatérítéskor visszavonódik
+  q.run("INSERT INTO coupons (kind, code, code_upper, creator, rewards, percent, active, created_at) VALUES ('creator', 'Noemi', 'NOEMI', 'Noemi', '[]', 10, 1, ?)", Date.now());
+  res = await signedWebhook({ id: 'e2', type: 'payment.completed', subject: { ...event.subject, transaction_id: 'tbx-2', custom: { user_id: alice_.id, creator: 'NOEMI' } } });
+  assert.equal(res.status, 200);
+  const sup = q.get("SELECT * FROM creator_support WHERE ref = 'tebex:tbx-2'");
+  assert.equal(sup.amount, 1990);
+  assert.equal(sup.currency, 'HUF');
+  assert.equal(sup.credits, 5000);
+  res = await signedWebhook({ id: 'e3', type: 'payment.refunded', subject: { transaction_id: 'tbx-2' } });
+  assert.equal(res.status, 200);
+  assert.equal(q.get("SELECT reversed FROM creator_support WHERE ref = 'tebex:tbx-2'").reversed, 1);
+  r = await alice('GET', '/api/me');
+  assert.equal(r.json.user.credits, 5000);
 });
 
 test('vásárlás kreditből, kiosztás a szerveren, névváltás', async () => {

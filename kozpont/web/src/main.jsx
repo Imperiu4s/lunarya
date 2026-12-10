@@ -15,10 +15,10 @@ import { NewTicket, Tickets, TicketView } from './pages/Tickets.jsx';
 import { Friends, PlayerProfile, Players } from './pages/Community.jsx';
 import { Market, Ranks, Redeem, Sanction, Transfer } from './pages/Economy.jsx';
 import { Casino } from './pages/Casino.jsx';
-import { Apply, Faq, MediaCalendar } from './pages/Member.jsx';
+import { Apply, Faq } from './pages/Member.jsx';
 import { AdminAnalytics, AdminPerms, AdminRevenue, AdminStaffStats, AdminTasks } from './pages/admin/Staff.jsx';
 import { AdminApplications, AdminBadges, AdminNames, AdminRankPerks, AdminSkins } from './pages/admin/Content.jsx';
-import { AdminCasino, AdminCoupons, AdminDiscounts, AdminEconomy, AdminMarket, AdminShopLock, AdminThemes } from './pages/admin/Store.jsx';
+import { AdminCasino, AdminCoupons, AdminCreators, AdminDiscounts, AdminEconomy, AdminMarket, AdminShopLock, AdminThemes } from './pages/admin/Store.jsx';
 import {
   AdminAudit,
   AdminCosmetics,
@@ -94,7 +94,6 @@ createRoot(document.getElementById('root')).render(
               <Route path="piac" element={user(<Market />)} />
               <Route path="casino" element={user(<Casino />)} />
               <Route path="tagfelvetel" element={user(<Apply />)} />
-              <Route path="media" element={user(<MediaCalendar />)} />
               <Route path="kitiltas" element={user(<Sanction />)} />
               <Route path="fiok" element={user(<AccountLayout />)}>
                 <Route index element={<Dashboard />} />
@@ -124,8 +123,8 @@ createRoot(document.getElementById('root')).render(
                 <Route path="rangok" element={<AdminRankPerks />} />
                 <Route path="piac" element={<AdminMarket />} />
                 <Route path="akciok" element={<AdminDiscounts />} />
-                <Route path="kuponok" element={<AdminCoupons kind="coupon" />} />
-                <Route path="creator-kodok" element={<AdminCoupons kind="creator" />} />
+                <Route path="kuponok" element={<AdminCoupons />} />
+                <Route path="creator-kodok" element={<AdminCreators />} />
                 <Route path="casino" element={<AdminCasino />} />
                 <Route path="gazdasag" element={<AdminEconomy />} />
                 <Route path="vasarlasok" element={<AdminShopLock />} />

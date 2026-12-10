@@ -3323,51 +3323,180 @@ details.fold[open] summary svg {
   background: rgba(255, 255, 255, 0.03);
 }
 
-/* Casino */
+/* Casino: szerencsekerék */
 .casino {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
 }
-.reel {
+.wheel {
   position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: rgba(6, 4, 22, 0.45);
-  padding: 16px 0;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  filter: drop-shadow(0 26px 50px rgba(20, 10, 70, 0.65));
 }
-.reel-strip {
-  display: flex;
-  gap: 12px;
-  padding-left: 12px;
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wheel-rim {
+  fill: url(#wheel-rim);
+}
+.wheel-rotor {
+  transform-origin: 0 0;
+  transform-box: view-box;
   will-change: transform;
 }
-.reel-tile {
-  flex: none;
-  width: 120px;
-  height: 120px;
-  border-radius: 16px;
+.wheel-seg {
+  --tc: #a7a2dc;
+}
+.wheel-seg path {
+  fill: color-mix(in srgb, var(--tc) 46%, #17133a);
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 0.6;
+  transition: fill 0.3s;
+}
+.wheel-seg.alt path {
+  fill: color-mix(in srgb, var(--tc) 38%, #17133a);
+}
+.wheel-seg.tier-none path {
+  fill: #1b1742;
+}
+.wheel-seg.tier-none.alt path {
+  fill: #221d50;
+}
+.wheel-seg.tier-legendary path {
+  fill: color-mix(in srgb, var(--tc) 62%, #2a1c08);
+}
+.wheel-seg.win path {
+  fill: color-mix(in srgb, var(--tc) 78%, #fff);
+}
+.wheel-seg.tier-none.win path {
+  fill: #3a3478;
+}
+.wheel-label {
+  fill: #fff;
+  font-family: var(--display);
+  font-size: 7.4px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: rgba(10, 6, 30, 0.55);
+  stroke-width: 1.6px;
+}
+.wheel-seg.tier-legendary .wheel-label {
+  fill: #fff3d0;
+}
+.wheel-icon {
+  color: color-mix(in srgb, var(--tc) 55%, #fff);
+}
+.wheel-seg.tier-none .wheel-icon {
+  color: rgba(255, 255, 255, 0.22);
+}
+.wheel-inner-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+.wheel-light {
+  fill: #fff4cf;
+  filter: drop-shadow(0 0 2px #ffd77a);
+}
+.wheel-light.odd {
+  fill: #ffcf6a;
+}
+.wheel.spinning .wheel-light {
+  animation: wheel-blink 0.5s steps(2, jump-none) infinite;
+}
+.wheel.spinning .wheel-light.odd {
+  animation-delay: 0.25s;
+}
+@keyframes wheel-blink {
+  50% {
+    fill: #6d5a2a;
+    filter: none;
+  }
+}
+.wheel-hub {
+  stroke: #f3cf7a;
+  stroke-width: 2.4;
+}
+.wheel-hub-icon {
+  color: #fff;
+}
+.wheel-pointer {
+  fill: #fff;
+  stroke: #b98a2e;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+.casino-side {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-  padding: 10px;
-  font-size: 0.8rem;
-  font-weight: 650;
-  --tc: #9a97c4;
-  color: color-mix(in srgb, var(--tc) 70%, #fff);
-  background: linear-gradient(160deg, color-mix(in srgb, var(--tc) 22%, transparent), rgba(255, 255, 255, 0.03));
-  border: 1px solid color-mix(in srgb, var(--tc) 40%, transparent);
+  gap: 20px;
 }
-.reel-tile svg {
-  width: 30px;
-  height: 30px;
+.casino-side .btn.lg {
+  width: 100%;
+  justify-content: center;
+}
+.casino-spins {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.casino-spins strong {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.casino-result {
+  --tc: #a7a2dc;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  animation: pop-in 0.35s var(--ease);
+}
+.casino-result > svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--text-3);
+}
+.casino-result.win {
+  border-color: color-mix(in srgb, var(--tc) 55%, transparent);
+  background: color-mix(in srgb, var(--tc) 13%, transparent);
+  box-shadow: 0 0 40px -14px var(--tc);
+}
+.casino-result.win > svg {
   color: var(--tc);
+}
+.casino-result strong {
+  font-size: 1.2rem;
+}
+.casino-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 .tier-uncommon {
   --tc: #5ee0d0;
@@ -3381,92 +3510,11 @@ details.fold[open] summary svg {
 .tier-legendary {
   --tc: #f7c873;
 }
-.reel-tile.tier-legendary {
-  box-shadow: 0 0 26px -8px var(--tc);
-}
-.reel-marker {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  bottom: 6px;
-  width: 3px;
-  margin-left: -1.5px;
-  border-radius: 3px;
-  background: #fff;
-  box-shadow: 0 0 14px rgba(190, 170, 255, 0.95);
-}
-.casino-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.casino-result {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1.05rem;
-}
-.casino-result svg {
-  color: var(--tc, var(--gold));
-}
-
-/* Média naptár */
-.cal {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  padding: 0 16px 16px;
-}
-.cal-wd {
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-3);
-  padding: 4px 0;
-}
-.cal-day {
-  min-height: 86px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.cal-day.out {
-  opacity: 0.4;
-}
-.cal-day.today {
-  border-color: rgba(170, 155, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(170, 155, 255, 0.4);
-}
-.cal-n {
-  font-size: 0.78rem;
-  font-weight: 650;
-  color: var(--text-2);
-}
-.cal-ev {
-  border: 0;
-  border-radius: 6px;
-  padding: 2px 6px;
-  font: inherit;
-  font-size: 0.7rem;
-  text-align: left;
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: #fff;
-}
-.cal-ev.live {
-  background: color-mix(in srgb, var(--err) 45%, transparent);
-}
-.cal-ev.video {
-  background: color-mix(in srgb, var(--info) 45%, transparent);
+@media (max-width: 860px) {
+  .casino {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
 }
 
 /* GYIK */
@@ -3689,14 +3737,6 @@ code.secret {
   .reward-row {
     grid-template-columns: 1fr 1fr;
   }
-  .cal-day {
-    min-height: 56px;
-  }
-  .cal-ev {
-    font-size: 0;
-    height: 6px;
-    padding: 0;
-  }
   .codes {
     grid-template-columns: 1fr;
   }
@@ -3775,4 +3815,18 @@ html[data-theme='autumn'] {
   --glow-1: rgba(230, 140, 60, 0.42);
   --glow-2: rgba(200, 90, 50, 0.32);
   --glow-3: rgba(250, 200, 110, 0.24);
+}
+
+/* Creator kód a vásárlásnál */
+.creator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.creator-field .field {
+  width: 100%;
+}
+.creator-card {
+  max-width: 560px;
 }

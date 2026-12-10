@@ -6,7 +6,6 @@ import {
   ArrowRightLeft,
   Award,
   BadgePercent,
-  CalendarDays,
   ChartColumn,
   ChevronDown,
   ChevronRight,
@@ -56,6 +55,7 @@ import {
 import { api, get } from '../api.js';
 import { can, isStaff, useAuth } from '../auth.jsx';
 import { reloadThemes, useTheme } from '../theme.jsx';
+import { rememberCreatorLink } from './extra.jsx';
 import { Credits, Face, Spinner, useDismiss } from './ui.jsx';
 
 // ── Szerverállapot (egyszer kérjük le, minden komponens ezt használja) ──
@@ -168,7 +168,6 @@ const TITLES = [
   ['/piac', 'Piac és csere', Store],
   ['/casino', 'Casino', Dices],
   ['/tagfelvetel', 'Tagfelvétel', UserPlus],
-  ['/media', 'Média naptár', CalendarDays],
   ['/kitiltas', 'Kitiltáscsökkentés', Gavel],
   ['/gyik', 'Gyakori kérdések', CircleHelp],
   ...ADMIN_FLAT.slice(1).map(([p, l, i]) => [p, `Admin · ${l}`, i]),
@@ -290,11 +289,6 @@ function Sidebar({ onNavigate }) {
           <SideLink to="/tagfelvetel" icon={UserPlus}>
             Tagfelvétel
           </SideLink>
-          {(can(user, 'media') || isStaff(user)) && (
-            <SideLink to="/media" icon={CalendarDays}>
-              Média naptár
-            </SideLink>
-          )}
         </>
       )}
 
@@ -454,6 +448,7 @@ export default function Shell() {
     setNavOpen(false);
     track(loc.pathname);
   }, [loc.pathname]);
+  useEffect(() => rememberCreatorLink(loc.search), [loc.search]);
   useEffect(() => {
     document.title = `${title} · Lunarya Központ`;
   }, [title]);

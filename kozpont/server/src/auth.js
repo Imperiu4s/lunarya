@@ -171,6 +171,7 @@ export function publicUser(u) {
     twoFactor: Boolean(u.totp_enabled),
     newsletter: Boolean(u.newsletter),
     casinoSpins: u.casino_spins ?? 0,
+    creatorCode: u.creator_code || null,
   };
 }
 

@@ -7,6 +7,7 @@ import { activeDiscounts, assertShopOpen, CATEGORIES, productAvailable, productV
 import { getSetting } from '../settings.js';
 import { audit, fail, int, limit } from '../util.js';
 import { creditPackages, createCheckout } from '../tebex.js';
+import { findCreator, rememberCreator } from '../creators.js';
 
 const router = Router();
 
@@ -39,9 +40,19 @@ router.post('/buy', requireUser, (req, res) => {
   if (config.requireEmailVerification && !req.user.email_verified) {
     fail(403, 'Vásárlás előtt erősítsd meg az e-mail-címed.', { code: 'unverified' });
   }
-  const result = purchase(req.user, productId, req.body?.params || {});
-  audit(req, 'shop.buy', productId, { order: result.orderId });
+  // a creatorCode mező hiánya = nem változik a megjegyzett kód; üres = a játékos már nem támogat senkit
+  const creator = req.body && 'creatorCode' in req.body ? findCreator(req.body.creatorCode) : undefined;
+  const result = purchase(req.user, productId, req.body?.params || {}, { creator });
+  audit(req, 'shop.buy', productId, { order: result.orderId, ...(creator ? { creator: creator.code } : {}) });
   res.json({ ok: true, ...result });
+});
+
+/** Creator kód ellenőrzése a vásárlási ablakban (a creator nevét adja vissza). */
+router.get('/creator', (req, res) => {
+  limit(`creator|${req.ip}`, 60, 60_000);
+  const c = findCreator(req.query.code);
+  if (!c) fail(400, 'Add meg a creator kódot.', { field: 'creatorCode' });
+  res.json({ code: c.code, creator: c.creator || c.code });
 });
 
 router.get('/credit-packages', async (_req, res) => {
@@ -55,8 +66,10 @@ router.post('/checkout', requireUser, async (req, res) => {
   }
   assertShopOpen();
   const packageId = int(req.body?.packageId, { min: 1, name: 'A csomag' });
-  const url = await createCheckout(req.user, packageId);
-  audit(req, 'tebex.checkout', packageId);
+  const creator = findCreator(req.body?.creatorCode);
+  const url = await createCheckout(req.user, packageId, creator);
+  if (req.body && 'creatorCode' in req.body) rememberCreator(req.user.id, creator);
+  audit(req, 'tebex.checkout', packageId, creator ? { creator: creator.code } : null);
   res.json({ url });
 });
 
