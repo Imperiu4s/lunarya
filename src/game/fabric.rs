@@ -52,3 +52,14 @@ pub async fn profile(mc: &str, loader: &str, force: bool) -> Result<VersionJson>
     let url = format!("{META}/versions/loader/{mc}/{loader}/profile/json");
     net::cached_json(&url, &path, None, Cache::PreferLocal, force).await
 }
+
+#[derive(Deserialize)]
+struct GameEntry {
+    version: String,
+}
+
+/// A Fabric által támogatott Minecraft-verziók.
+pub async fn game_versions() -> Result<Vec<String>> {
+    let list: Vec<GameEntry> = net::get_json(&format!("{META}/versions/game")).await?;
+    Ok(list.into_iter().map(|g| g.version).collect())
+}

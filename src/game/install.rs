@@ -3,6 +3,7 @@
 
 use super::manifest::{self, Features, MavenCoord, VersionJson};
 use super::modrinth::{self, ModFile, ModSpec};
+use super::instances::{Instance, Loader};
 use super::{assets, client_mod, fabric, instance, java, versions};
 use crate::branding::Branding;
 use crate::net::{self, Download};
@@ -55,6 +56,10 @@ pub struct Prepared {
     pub natives_dir: PathBuf,
     pub asset_index_id: String,
     pub logging_arg: Option<String>,
+    /// A játék mappája (`--gameDir`).
+    pub game_dir: PathBuf,
+    /// Saját példány (nem a Lunarya kliens): nincs kliensmod, nincs Központ-token.
+    pub custom: bool,
 }
 
 pub fn wanted_mods(b: &Branding, s: &Settings) -> Vec<ModSpec> {
@@ -365,10 +370,76 @@ pub async fn prepare(b: &Branding, s: &Settings, verify: bool, p: &Progress) -> 
     let paths = paths::get();
     p.stage("Verzió ellenőrzése...");
     let plan = resolve_plan(b, s, verify, p).await?;
+    let mods_dir = paths.instance.join("mods");
+    let mods = plan
+        .mods
+        .iter()
+        .map(|m| Download {
+            url: m.url.clone(),
+            path: mods_dir.join(&m.filename),
+            sha1: Some(m.sha1.clone()),
+            size: Some(m.size),
+        })
+        .collect();
+    let prep = prepare_game(
+        &plan.mc_version,
+        Some(&plan.fabric_loader),
+        s,
+        verify,
+        p,
+        mods,
+        &paths.instance,
+    )
+    .await?;
+    cleanup_mods(&plan)?;
+    client_mod::sync(&mods_dir)?;
+    instance::setup(b)?;
+    Ok(prep)
+}
 
-    p.stage(format!("Minecraft {} előkészítése...", plan.mc_version));
-    let vanilla = versions::vanilla_json(&plan.mc_version, verify).await?;
-    let fabric_profile = fabric::profile(&plan.mc_version, &plan.fabric_loader, verify).await?;
+/// Egy saját példány előkészítése (a saját verziójával és betöltőjével).
+pub async fn prepare_custom(
+    inst: &mut Instance,
+    s: &Settings,
+    verify: bool,
+    p: &Progress,
+) -> Result<Prepared> {
+    let loader = match inst.loader {
+        Loader::Vanilla => None,
+        Loader::Fabric => {
+            if inst.loader_version.is_none() {
+                p.stage("Fabric Loader keresése...");
+                let v = fabric::latest_loader(&inst.mc_version)
+                    .await?
+                    .with_context(|| format!("A Fabric nem támogatja ezt a verziót: {}", inst.mc_version))?;
+                inst.loader_version = Some(v);
+                inst.save()?;
+            }
+            inst.loader_version.clone()
+        }
+    };
+    let mut prep = prepare_game(&inst.mc_version, loader.as_deref(), s, verify, p, Vec::new(), &inst.dir()).await?;
+    prep.custom = true;
+    Ok(prep)
+}
+
+/// A közös rész: vanilla (és Fabric) profil, könyvtárak, assetek, Java, plusz `extra` letöltések.
+async fn prepare_game(
+    mc: &str,
+    fabric_loader: Option<&str>,
+    s: &Settings,
+    verify: bool,
+    p: &Progress,
+    extra: Vec<Download>,
+    game_dir: &Path,
+) -> Result<Prepared> {
+    let paths = paths::get();
+    p.stage(format!("Minecraft {mc} előkészítése..."));
+    let vanilla = versions::vanilla_json(mc, verify).await?;
+    let fabric_profile = match fabric_loader {
+        Some(l) => Some(fabric::profile(mc, l, verify).await?),
+        None => None,
+    };
     let java_component = vanilla
         .java_version
         .as_ref()
@@ -400,7 +471,10 @@ pub async fn prepare(b: &Branding, s: &Settings, verify: bool, p: &Progress) -> 
         .map(|d| d.client.clone())
         .context("A verzióból hiányzik a kliens jar")?;
     let logging = vanilla.logging.as_ref().and_then(|l| l.client.clone());
-    let merged = manifest::merge(fabric_profile, vanilla);
+    let merged = match fabric_profile {
+        Some(f) => manifest::merge(f, vanilla),
+        None => vanilla,
+    };
 
     let mut downloads = Vec::with_capacity(6000);
     let client_jar = paths
@@ -430,15 +504,7 @@ pub async fn prepare(b: &Branding, s: &Settings, verify: bool, p: &Progress) -> 
         });
     }
 
-    let mods_dir = paths.instance.join("mods");
-    for m in &plan.mods {
-        downloads.push(Download {
-            url: m.url.clone(),
-            path: mods_dir.join(&m.filename),
-            sha1: Some(m.sha1.clone()),
-            size: Some(m.size),
-        });
-    }
+    downloads.extend(extra);
     if let Some(rt) = &runtime {
         downloads.extend(rt.files.iter().cloned());
     }
@@ -467,20 +533,19 @@ pub async fn prepare(b: &Branding, s: &Settings, verify: bool, p: &Progress) -> 
         bail!("A Java nem található: {}", java.display());
     }
 
-    cleanup_mods(&plan)?;
-    client_mod::sync(&mods_dir)?;
-    instance::setup(b)?;
-
+    std::fs::create_dir_all(game_dir)?;
     let mut classpath = libs.classpath;
     classpath.push(client_jar);
     Ok(Prepared {
         version: merged,
-        mc_version: plan.mc_version,
+        mc_version: mc.to_string(),
         java,
         java_major,
         classpath,
         natives_dir,
         asset_index_id: asset_ref.id,
         logging_arg,
+        game_dir: game_dir.to_path_buf(),
+        custom: false,
     })
 }

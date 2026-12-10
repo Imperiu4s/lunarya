@@ -8,10 +8,12 @@ mod cli;
 mod game;
 mod logger;
 mod net;
+mod notifications;
 mod paths;
 mod progress;
 mod server_ping;
 mod settings;
+mod stats;
 mod ui;
 mod util;
 

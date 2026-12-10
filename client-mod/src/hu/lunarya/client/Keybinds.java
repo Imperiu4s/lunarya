@@ -19,13 +19,18 @@ public final class Keybinds {
     public static final KeyMapping MENU = new KeyMapping("key.lunarya.menu", InputConstants.KEY_RSHIFT, CATEGORY);
     /** Nagyítás (alapból C). */
     public static final KeyMapping ZOOM = new KeyMapping("key.lunarya.zoom", InputConstants.KEY_C, CATEGORY);
+    /** Szabad nézelődés (alapból Bal Alt). */
+    public static final KeyMapping FREELOOK = new KeyMapping("key.lunarya.freelook", InputConstants.KEY_LALT, CATEGORY);
+
+    /** Mind, a menükben ebben a sorrendben. */
+    public static final KeyMapping[] ALL = {MENU, ZOOM, FREELOOK};
 
     private Keybinds() {}
 
     /** Az Options billentyűlistájához fűzi a sajátjainkat (az OptionsMixin hívja betöltés előtt). */
     public static KeyMapping[] append(KeyMapping[] existing) {
         List<KeyMapping> list = new ArrayList<>(Arrays.asList(existing));
-        for (KeyMapping k : new KeyMapping[] {MENU, ZOOM}) {
+        for (KeyMapping k : ALL) {
             if (!list.contains(k)) {
                 list.add(k);
             }

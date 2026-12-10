@@ -4,13 +4,18 @@
 //!   LunaryaLauncher --cli login <név> <jelszó>     belépés a Központ-fiókkal
 //!   LunaryaLauncher --cli logout | whoami          kilépés / a belépett fiók
 //!   LunaryaLauncher --cli launch [<név>] [--no-join] telepítés + indítás
+//!   LunaryaLauncher --cli instances                saját példányok listája
+//!   LunaryaLauncher --cli instance-create <név> <mc> [fabric|vanilla]
+//!   LunaryaLauncher --cli launch-instance <id> [<név>] [--exit-when-ready]
+//!   LunaryaLauncher --cli modpack <modrinth-projekt>  modcsomag telepítése új példányként
 //!   LunaryaLauncher --cli ping                     szerver állapota
 //!   LunaryaLauncher --cli update-check             van-e újabb launcher
 //!
 //! Fejlesztéshez: LUNARYA_DEV_OFFLINE=1 mellett a launch <név> Központ nélkül, offline indít.
 //! LUNARYA_CENTER=http://localhost:8080 a Központ címét írja felül.
 
-use crate::game::{boot, install, launch};
+use crate::game::instances::{self, Loader};
+use crate::game::{boot, install, launch, modrinth};
 use crate::progress::Progress;
 use crate::settings::Settings;
 use crate::{accounts, branding, center, server_ping};
@@ -99,12 +104,73 @@ pub fn run(args: &[String]) -> Result<()> {
                 println!("A játék elindult (PID {}).", child.id());
                 let p = progress.clone();
                 let (mut child, outcome) = tokio::task::spawn_blocking(move || {
-                    let o = boot::wait_ready(&mut child, &launch::output_log(), &p);
+                    let o = boot::wait_ready(&mut child, &launch::output_log(), &p, false);
                     (child, o)
                 })
                 .await?;
                 if matches!(outcome, boot::Outcome::Ready) {
                     println!("A játék betöltött, a főmenü kész.");
+                }
+                let status = tokio::task::spawn_blocking(move || child.wait()).await??;
+                println!("A játék kilépett: {status}");
+            }
+            "instances" => {
+                for i in instances::list() {
+                    println!(
+                        "{:<24} {:<28} {} {}{}",
+                        i.id,
+                        i.name,
+                        i.loader.label(),
+                        i.mc_version,
+                        i.loader_version.map(|v| format!(" (loader {v})")).unwrap_or_default()
+                    );
+                }
+            }
+            "instance-create" => {
+                let (Some(name), Some(mc)) = (args.get(1), args.get(2)) else {
+                    bail!("Használat: --cli instance-create <név> <mc> [fabric|vanilla]");
+                };
+                let loader = if args.get(3).is_some_and(|l| l == "vanilla") { Loader::Vanilla } else { Loader::Fabric };
+                let i = instances::create(name, mc, loader)?;
+                println!("Létrehozva: {} ({})", i.id, i.dir().display());
+            }
+            "modpack" => {
+                let Some(id) = args.get(1) else { bail!("Használat: --cli modpack <modrinth-projekt>") };
+                let (title, icon) = modrinth::project_info(id).await.unwrap_or_else(|| (id.clone(), None));
+                let i = modrinth::install_modpack(id, &title, icon, &progress).await?;
+                println!("Telepítve: {} · {} {} ({})", i.name, i.loader.label(), i.mc_version, i.dir().display());
+            }
+            "launch-instance" => {
+                let Some(id) = args.get(1) else { bail!("Használat: --cli launch-instance <id> [<név>]") };
+                let mut inst = instances::get(id).context("Nincs ilyen példány.")?;
+                let name = args.get(2).filter(|a| !a.starts_with("--"));
+                let account = match (name, center::load_session()) {
+                    (None, Some(s)) => s,
+                    (Some(n), Some(s)) if s.username.eq_ignore_ascii_case(n) => s,
+                    (Some(n), _) => accounts::dev_offline(n).context("Ezzel a névvel nincs belépve senki.")?,
+                    (None, None) => bail!("Előbb lépj be: --cli login <név> <jelszó>"),
+                };
+                let mut s = settings.clone();
+                if let Some(mb) = inst.memory_mb {
+                    s.memory_mb = mb;
+                }
+                let prep = install::prepare_custom(&mut inst, &s, verify, &progress).await?;
+                let cmd = launch::build_command(&prep, &s, &b, &account, false)?;
+                let mut child = launch::spawn(&cmd, &s)?;
+                println!("A játék elindult (PID {}) · {}", child.id(), prep.game_dir.display());
+                let p = progress.clone();
+                let (mut child, outcome) = tokio::task::spawn_blocking(move || {
+                    let o = boot::wait_ready(&mut child, &launch::output_log(), &p, true);
+                    (child, o)
+                })
+                .await?;
+                match outcome {
+                    boot::Outcome::Ready => println!("A játék betöltött, a főmenü kész."),
+                    boot::Outcome::Exited => println!("A játék betöltés közben kilépett."),
+                    boot::Outcome::TimedOut => println!("Nem jött jelzés időben."),
+                }
+                if args.iter().any(|a| a == "--exit-when-ready") {
+                    let _ = child.kill();
                 }
                 let status = tokio::task::spawn_blocking(move || child.wait()).await??;
                 println!("A játék kilépett: {status}");

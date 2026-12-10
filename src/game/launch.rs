@@ -16,6 +16,8 @@ pub struct LaunchCommand {
     pub args: Vec<String>,
     /// Környezeti változók a játéknak (a Központ-token nem kerül a parancssorba).
     pub env: Vec<(String, String)>,
+    /// A játék munkamappája.
+    pub dir: PathBuf,
 }
 
 /// Melyik GC-t használjuk ténylegesen.
@@ -192,7 +194,7 @@ pub fn build_command(
     let vars: HashMap<&str, String> = HashMap::from([
         ("auth_player_name", username.to_string()),
         ("version_name", v.id.clone()),
-        ("game_directory", util::path_str(&paths.instance)),
+        ("game_directory", util::path_str(&prep.game_dir)),
         ("assets_root", util::path_str(&paths.assets)),
         ("game_assets", util::path_str(&paths.assets)),
         ("assets_index_name", prep.asset_index_id.clone()),
@@ -273,13 +275,15 @@ pub fn build_command(
         args.push("--fullscreen".into());
     }
     let mut env = Vec::new();
-    if !account.token.is_empty() {
+    // A Központ-tokent csak a Lunarya kliens kapja meg (saját példányban idegen modok futhatnak).
+    if !account.token.is_empty() && !prep.custom {
         env.push(("LUNARYA_SESSION".to_string(), account.token.clone()));
     }
     Ok(LaunchCommand {
         java: prep.java.clone(),
         args,
         env,
+        dir: prep.game_dir.clone(),
     })
 }
 
@@ -290,7 +294,7 @@ pub fn output_log() -> PathBuf {
 pub fn spawn(cmd: &LaunchCommand, s: &Settings) -> Result<Child> {
     let paths = paths::get();
     std::fs::create_dir_all(&paths.logs)?;
-    std::fs::create_dir_all(&paths.instance)?;
+    std::fs::create_dir_all(&cmd.dir)?;
     // Fájlba irányított kimenet: a launcher bezárható, a játék fut tovább.
     let out = std::fs::File::create(output_log())?;
     let err = out.try_clone()?;
@@ -300,7 +304,7 @@ pub fn spawn(cmd: &LaunchCommand, s: &Settings) -> Result<Child> {
 
     let mut c = Command::new(&cmd.java);
     c.args(&cmd.args)
-        .current_dir(&paths.instance)
+        .current_dir(&cmd.dir)
         .stdin(Stdio::null())
         .stdout(out)
         .stderr(err)
@@ -326,8 +330,8 @@ pub fn spawn(cmd: &LaunchCommand, s: &Settings) -> Result<Child> {
 
 /// A játék kimenetének utolsó sorai (összeomláskor). Az olvasható
 /// instance/logs/latest.log-ot részesíti előnyben a nyers konzol-XML helyett.
-pub fn output_tail(lines: usize) -> String {
-    let latest = paths::get().instance.join("logs").join("latest.log");
+pub fn output_tail(game_dir: &std::path::Path, lines: usize) -> String {
+    let latest = game_dir.join("logs").join("latest.log");
     let modified = |p: &std::path::Path| std::fs::metadata(p).and_then(|m| m.modified()).ok();
     let source = match (modified(&latest), modified(&output_log())) {
         (Some(a), Some(b)) if a >= b => latest,

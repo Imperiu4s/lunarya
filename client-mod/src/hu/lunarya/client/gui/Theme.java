@@ -57,4 +57,14 @@ public final class Theme {
         int rgb = Color.HSBtoRGB(h, hsb[1], hsb[2]) & 0xFFFFFF;
         return (argb & 0xFF000000) | rgb;
     }
+
+    /** A választható színek mintája (a kiemelőszín az adott árnyalatban), a varázslóhoz. */
+    public static int preview(int preset, float customHue) {
+        float hue = preset == CUSTOM ? customHue : HUES[Math.max(0, Math.min(HUES.length - 1, preset))];
+        if (preset == 0) {
+            return 0xFF8F87F1;
+        }
+        float[] hsb = Color.RGBtoHSB(0x8F, 0x87, 0xF1, null);
+        return 0xFF000000 | (Color.HSBtoRGB(hue / 360f, hsb[1], hsb[2]) & 0xFFFFFF);
+    }
 }

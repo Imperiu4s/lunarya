@@ -150,6 +150,19 @@ public abstract class Module {
         }
     }
 
+    /** Profil betöltése játék közben: alapértékek, majd a profil; a be-/kikapcsolás rendesen lefut. */
+    void applyProfile(JsonObject o) {
+        boolean was = enabled;
+        resetSettings();
+        keybind.reset();
+        load(o);
+        boolean now = enabled;
+        if (now != was) {
+            enabled = was;
+            setEnabled(now);
+        }
+    }
+
     void afterLoad() {
         if (enabled) {
             onLoaded();

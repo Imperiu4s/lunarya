@@ -12,6 +12,13 @@ import hu.lunarya.client.gui.ModMenuScreen;
 import hu.lunarya.client.gui.ToggleToast;
 import hu.lunarya.client.DiscordPresence;
 import hu.lunarya.client.module.impl.ArmorModule;
+import hu.lunarya.client.module.impl.BlockAboveModule;
+import hu.lunarya.client.module.impl.BlockHighlightModule;
+import hu.lunarya.client.module.impl.CompassModule;
+import hu.lunarya.client.module.impl.DayCounterModule;
+import hu.lunarya.client.module.impl.FreelookModule;
+import hu.lunarya.client.module.impl.LowFireModule;
+import hu.lunarya.client.module.impl.PlayTimeModule;
 import hu.lunarya.client.module.impl.ClockModule;
 import hu.lunarya.client.module.impl.CoordsModule;
 import hu.lunarya.client.module.impl.CpsModule;
@@ -34,6 +41,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -55,6 +63,8 @@ public final class ModuleManager {
     private final Set<Module> failed = new HashSet<>();
     private final Path file;
     private int saveTimer;
+    /** Az utoljára betöltött vagy mentett profil neve (null: nincs). */
+    private String activeProfile;
 
     private ModuleManager() {
         // A sorrend a modulmenüben is ez.
@@ -62,17 +72,24 @@ public final class ModuleManager {
         add(new CpsModule());
         add(new KeystrokesModule());
         add(new CoordsModule());
+        add(new CompassModule());
         add(new PingModule());
         add(new ArmorModule());
         add(new EffectsModule());
         add(new ClockModule());
+        add(new PlayTimeModule());
+        add(new DayCounterModule());
+        add(new BlockAboveModule());
         add(new ServerModule());
         add(new MemoryModule());
         add(new SpeedModule());
         add(new ToggleSprintModule());
         add(new ZoomModule());
+        add(new FreelookModule());
         add(new FullbrightModule());
         add(new CrosshairModule());
+        add(new BlockHighlightModule());
+        add(new LowFireModule());
         add(new NametagsModule());
         add(new NoHurtCamModule());
         file = FabricLoader.getInstance().getConfigDir().resolve("lunarya-modules.json");
@@ -107,6 +124,16 @@ public final class ModuleManager {
         return modules;
     }
 
+    /** Modul az azonosítója alapján (null, ha nincs ilyen). */
+    public Module byId(String id) {
+        for (Module m : modules) {
+            if (m.id.equals(id)) {
+                return m;
+            }
+        }
+        return null;
+    }
+
     public List<HudModule> hudModules() {
         return hud;
     }
@@ -115,6 +142,7 @@ public final class ModuleManager {
 
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
+        PlayTimeModule.track(mc.level != null);
         while (Keybinds.MENU.consumeClick()) {
             if (mc.gui.screen() == null) {
                 mc.gui.setScreen(new ModMenuScreen(null));
@@ -215,6 +243,10 @@ public final class ModuleManager {
                 if (client != null) {
                     ClientSettings.get().load(client);
                 }
+                JsonElement prof = root.getAsJsonObject().get("profile");
+                if (prof != null && prof.isJsonPrimitive()) {
+                    activeProfile = prof.getAsString();
+                }
                 JsonObject mods = root.getAsJsonObject().getAsJsonObject("modules");
                 if (mods != null) {
                     for (Module m : modules) {
@@ -253,6 +285,9 @@ public final class ModuleManager {
         }
         root.add("modules", mods);
         root.add("client", ClientSettings.get().save());
+        if (activeProfile != null) {
+            root.addProperty("profile", activeProfile);
+        }
         try {
             Files.createDirectories(file.getParent());
             Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
@@ -265,6 +300,120 @@ public final class ModuleManager {
 
     public void saveIfDirty() {
         if (dirty) {
+            save();
+        }
+    }
+
+    // ── Profilok ─────────────────────────────────────────────────────
+
+    /** Egy elmentett profil: a modulok állapota, beállításai és a HUD-elemek helye. */
+    public record Profile(String name, long modified) {}
+
+    private Path profileDir() {
+        return file.resolveSibling("lunarya-profiles");
+    }
+
+    /** Fájlnévként is használható profilnév; null, ha nem maradt belőle semmi. */
+    public static String profileName(String raw) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < raw.length() && b.length() < 32; i++) {
+            char ch = raw.charAt(i);
+            if (Character.isLetterOrDigit(ch) || ch == ' ' || ch == '-' || ch == '_' || ch == '.') {
+                b.append(ch);
+            }
+        }
+        String n = b.toString().trim();
+        while (n.startsWith(".")) {
+            n = n.substring(1).trim();
+        }
+        return n.isEmpty() ? null : n;
+    }
+
+    public List<Profile> profiles() {
+        List<Profile> out = new ArrayList<>();
+        Path dir = profileDir();
+        if (!Files.isDirectory(dir)) {
+            return out;
+        }
+        try (var stream = Files.list(dir)) {
+            for (Path p : (Iterable<Path>) stream::iterator) {
+                String n = p.getFileName().toString();
+                if (n.endsWith(".json") && Files.isRegularFile(p)) {
+                    out.add(new Profile(n.substring(0, n.length() - 5), Files.getLastModifiedTime(p).toMillis()));
+                }
+            }
+        } catch (IOException e) {
+            LunaryaClient.LOG.warn("A profilok nem olvashatók", e);
+        }
+        out.sort(Comparator.comparing(Profile::name, String.CASE_INSENSITIVE_ORDER));
+        return out;
+    }
+
+    public String activeProfile() {
+        return activeProfile;
+    }
+
+    /** A mostani állapot mentése profilként (a meglévőt felülírja). */
+    public boolean saveProfile(String name) {
+        String n = profileName(name);
+        if (n == null) {
+            return false;
+        }
+        JsonObject mods = new JsonObject();
+        for (Module m : modules) {
+            mods.add(m.id, m.save());
+        }
+        JsonObject root = new JsonObject();
+        root.addProperty("version", CONFIG_VERSION);
+        root.add("modules", mods);
+        try {
+            Files.createDirectories(profileDir());
+            Files.writeString(profileDir().resolve(n + ".json"), GSON.toJson(root), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            LunaryaClient.LOG.warn("A profil mentése nem sikerült", e);
+            return false;
+        }
+        activeProfile = n;
+        save();
+        return true;
+    }
+
+    /** Profil betöltése: minden modul a profil szerinti állapotba kerül. */
+    public boolean loadProfile(String name) {
+        Path p = profileDir().resolve(name + ".json");
+        try {
+            JsonObject root = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonObject mods = root.getAsJsonObject("modules");
+            if (mods == null) {
+                return false;
+            }
+            for (Module m : modules) {
+                JsonElement e = mods.get(m.id);
+                if (e != null && e.isJsonObject()) {
+                    try {
+                        m.applyProfile(e.getAsJsonObject());
+                    } catch (Throwable t) {
+                        fail(m, t);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            LunaryaClient.LOG.warn("A profil nem tölthető be: {}", name, e);
+            return false;
+        }
+        activeProfile = name;
+        save();
+        return true;
+    }
+
+    public void deleteProfile(String name) {
+        try {
+            Files.deleteIfExists(profileDir().resolve(name + ".json"));
+        } catch (IOException e) {
+            LunaryaClient.LOG.warn("A profil nem törölhető: {}", name, e);
+        }
+        if (name.equals(activeProfile)) {
+            activeProfile = null;
             save();
         }
     }

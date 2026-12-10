@@ -17,6 +17,104 @@ pub enum AfterLaunch {
     KeepOpen,
 }
 
+/// A launcher színsémája.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ThemeMode {
+    System,
+    Dark,
+    Light,
+}
+
+/// Modern (lekerekített, üveges) vagy Blokkos (szögletes, Minecraft-szerű) kinézet.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum UiStyle {
+    Modern,
+    Blocky,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Corners {
+    Square,
+    Subtle,
+    Default,
+    Round,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum FontChoice {
+    /// Inter + Sora (mint a Központban)
+    Lunarya,
+    SegoeUi,
+    Bahnschrift,
+    Mono,
+}
+
+/// Saját téma: minden szín állítható (RGB).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CustomTheme {
+    pub name: String,
+    pub background: [u8; 3],
+    pub surface: [u8; 3],
+    pub cards: [u8; 3],
+    pub controls: [u8; 3],
+    pub text: [u8; 3],
+    pub secondary_text: [u8; 3],
+    pub accent: [u8; 3],
+    pub border: [u8; 3],
+    /// A szegélyek erőssége (0–100%).
+    pub border_opacity: u8,
+}
+
+impl Default for CustomTheme {
+    fn default() -> Self {
+        Self {
+            name: "Saját téma".into(),
+            background: [14, 12, 29],
+            surface: [20, 17, 42],
+            cards: [26, 22, 52],
+            controls: [35, 30, 68],
+            text: [236, 234, 255],
+            secondary_text: [165, 160, 212],
+            accent: [123, 108, 255],
+            border: [255, 255, 255],
+            border_opacity: 8,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Appearance {
+    pub mode: ThemeMode,
+    pub style: UiStyle,
+    /// Egyéni kiemelőszín; üres = a téma sajátja.
+    pub accent: Option<[u8; 3]>,
+    pub custom_enabled: bool,
+    pub custom: CustomTheme,
+    pub corners: Corners,
+    pub font: FontChoice,
+    pub animations: bool,
+    /// A kezdőlap háttérképe finoman követi az egeret.
+    pub parallax: bool,
+}
+
+impl Default for Appearance {
+    fn default() -> Self {
+        Self {
+            mode: ThemeMode::Dark,
+            style: UiStyle::Modern,
+            accent: None,
+            custom_enabled: false,
+            custom: CustomTheme::default(),
+            corners: Corners::Default,
+            font: FontChoice::Lunarya,
+            animations: true,
+            parallax: true,
+        }
+    }
+}
+
 /// A beállításfájl sémaverziója (migrációkhoz).
 const SETTINGS_VERSION: u32 = 1;
 
@@ -42,6 +140,14 @@ pub struct Settings {
     pub extra_jvm_args: String,
     /// Kikapcsolt opcionális modok (Modrinth slug)
     pub disabled_mods: Vec<String>,
+    /// A launcher kinézete (téma, kiemelőszín, sarkok, betűtípus).
+    pub appearance: Appearance,
+    /// A launcher teljes méretben indul.
+    pub start_maximized: bool,
+    /// Indításkor a launcher a játék élő naplójára vált.
+    pub open_log_on_launch: bool,
+    /// Rövid értesítés-buborékok a launcher tetején.
+    pub notifications: bool,
 }
 
 impl Default for Settings {
@@ -61,6 +167,10 @@ impl Default for Settings {
             java_path: String::new(),
             extra_jvm_args: String::new(),
             disabled_mods: Vec::new(),
+            appearance: Appearance::default(),
+            start_maximized: false,
+            open_log_on_launch: false,
+            notifications: true,
         }
     }
 }

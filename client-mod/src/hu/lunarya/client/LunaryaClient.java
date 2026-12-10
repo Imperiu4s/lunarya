@@ -1,6 +1,7 @@
 package hu.lunarya.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import hu.lunarya.client.gui.SetupScreen;
 import java.io.InputStream;
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
@@ -76,14 +77,24 @@ public final class LunaryaClient implements ClientModInitializer {
 
     /** A gyári főmenü helyére a Lunarya főmenüt teszi (a mixin hívja). */
     public static Screen replaceTitle(Screen screen) {
-        if (customTitle && screen != null && screen.getClass() == TitleScreen.class) {
+        if (screen == null || screen.getClass() != TitleScreen.class) {
+            return screen;
+        }
+        Screen out = screen;
+        if (customTitle) {
             try {
-                return new LunaryaTitleScreen();
+                out = new LunaryaTitleScreen();
             } catch (Throwable t) {
                 disableCustomTitle(t);
             }
         }
-        return screen;
+        // első indításkor a beállító varázsló jön a főmenü elé
+        try {
+            return SetupScreen.wrapFirstRun(out);
+        } catch (Throwable t) {
+            LOG.error("Az első indítási varázsló nem nyitható meg", t);
+            return out;
+        }
     }
 
     /** Hiba esetén végleg (erre a futásra) visszaállunk a gyári főmenüre. */

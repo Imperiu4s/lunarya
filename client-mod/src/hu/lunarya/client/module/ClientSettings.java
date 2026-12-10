@@ -46,6 +46,10 @@ public final class ClientSettings {
     // Discord
     public final Setting.Bool discord;
     public final Setting.Bool discordServer;
+    // Modulok
+    public final Setting.Choice sort;
+    /** Lefutott-e már az első indítási varázsló (a menüben nem látszik). */
+    public final Setting.Bool setupDone;
 
     private ClientSettings() {
         section("Megjelenés");
@@ -79,8 +83,14 @@ public final class ClientSettings {
         discordServer.showIf(discord::on);
 
         section("Modulok");
+        sort = add(new Setting.Choice("sort", "Modulok sorrendje", 0, "Ajánlott", "Betűrend"));
+        add(new Setting.Action("setup", "Első indítási varázsló", "sliders", "Megnyitás", false,
+                () -> hu.lunarya.client.gui.SetupScreen.open()));
         add(new Setting.Action("resetall", "Minden modul beállítása alapértékre", "reset", "Visszaállítás", true,
                 () -> ModuleManager.get().resetAllModules()));
+
+        setupDone = new Setting.Bool("setup_done", "Varázsló kész", false);
+        all.add(setupDone);
 
         accent.whenChanged(this::applyTheme);
         hue.whenChanged(this::applyTheme);

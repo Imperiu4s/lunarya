@@ -16,6 +16,8 @@ pub struct ManifestEntry {
     pub url: String,
     #[serde(default)]
     pub sha1: Option<String>,
+    #[serde(default, rename = "releaseTime")]
+    pub release_time: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]

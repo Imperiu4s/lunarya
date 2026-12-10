@@ -17,7 +17,9 @@ members = ["installer"]
 [dependencies]
 anyhow = "1"
 eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
-image = { version = "0.25", default-features = false, features = ["png"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+# A Lucide ikonok (SVG) éles kirajzolása bármilyen méretben
+resvg = { version = "0.45", default-features = false }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "net", "time", "io-util", "sync"] }
 reqwest = { version = "0.12", features = ["json", "stream", "gzip"] }
 futures-util = "0.3"
@@ -28,6 +30,7 @@ sha1 = "0.10"
 sha2 = "0.10"
 md-5 = "0.10"
 hex = "0.4"
+base64 = "0.22"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 dirs = "6"
 open = "5"

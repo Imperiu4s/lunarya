@@ -726,6 +726,7 @@ LANG_HU = {
     "key.category.lunarya.main": "Lunarya Kliens",
     "key.lunarya.menu": "Modulmenü",
     "key.lunarya.zoom": "Nagyítás (zoom)",
+    "key.lunarya.freelook": "Szabad nézelődés",
 }
 LANG_EN = {
     "lunarya.menu.join": "Join %s",
@@ -739,6 +740,7 @@ LANG_EN = {
     "key.category.lunarya.main": "Lunarya Client",
     "key.lunarya.menu": "Mod menu",
     "key.lunarya.zoom": "Zoom",
+    "key.lunarya.freelook": "Freelook",
 }
 
 

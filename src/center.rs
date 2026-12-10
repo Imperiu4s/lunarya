@@ -152,6 +152,222 @@ pub async fn logout(base: &str, s: &Session) {
         .await;
 }
 
+// ── Közösség, profil ─────────────────────────────────────────────────
+
+/// Egy játékos röviden (barátlista, jelölések).
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct Friend {
+    pub id: i64,
+    pub username: String,
+    #[serde(default)]
+    pub skin: Option<String>,
+    #[serde(default)]
+    pub rank: Option<String>,
+    #[serde(default)]
+    pub online: bool,
+    #[serde(default)]
+    pub server: Option<String>,
+    #[serde(default, rename = "lastSeenAt")]
+    pub last_seen_at: Option<i64>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+pub struct Friends {
+    #[serde(default)]
+    pub friends: Vec<Friend>,
+    #[serde(default)]
+    pub incoming: Vec<Friend>,
+    #[serde(default)]
+    pub outgoing: Vec<Friend>,
+}
+
+async fn authed_json<T: serde::de::DeserializeOwned>(
+    req: reqwest::RequestBuilder,
+    token: &str,
+) -> Result<T> {
+    let res = req
+        .bearer_auth(token)
+        .timeout(Duration::from_secs(12))
+        .send()
+        .await
+        .context("A Lunarya Központ nem érhető el")?;
+    if !res.status().is_success() {
+        return Err(error_of(res).await);
+    }
+    res.json().await.context("Érvénytelen válasz a Központtól")
+}
+
+pub async fn friends(base: &str, s: &Session) -> Result<Friends> {
+    authed_json(http().get(api(base, "/friends")), &s.token).await
+}
+
+/// Barátjelölés küldése (ha ő már jelölt, azonnal barátok lesztek).
+pub async fn add_friend(base: &str, s: &Session, username: &str) -> Result<String> {
+    #[derive(Deserialize)]
+    struct Resp {
+        status: String,
+    }
+    let r: Resp = authed_json(
+        http().post(api(base, "/friends")).json(&serde_json::json!({ "username": username.trim() })),
+        &s.token,
+    )
+    .await?;
+    Ok(r.status)
+}
+
+pub async fn accept_friend(base: &str, s: &Session, id: i64) -> Result<()> {
+    let _: serde_json::Value = authed_json(http().post(api(base, &format!("/friends/{id}/accept"))), &s.token).await?;
+    Ok(())
+}
+
+/// Barát törlése, jelölés elutasítása vagy visszavonása.
+pub async fn remove_friend(base: &str, s: &Session, id: i64) -> Result<()> {
+    let _: serde_json::Value = authed_json(http().delete(api(base, &format!("/friends/{id}"))), &s.token).await?;
+    Ok(())
+}
+
+/// A szerveren töltött összes játékidő (a Központ méri).
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct ServerPlaytime {
+    #[serde(default, rename = "allTime")]
+    pub all_time: i64,
+}
+
+pub async fn server_playtime(base: &str, s: &Session) -> Result<ServerPlaytime> {
+    authed_json(http().get(api(base, "/me/playtime?range=month")), &s.token).await
+}
+
+/// Egy játékos nyilvános profilja: a skin címe és modellje.
+#[derive(Debug, Clone, Default)]
+pub struct Profile {
+    pub skin_url: Option<String>,
+    pub slim: bool,
+}
+
+pub async fn profile(base: &str, username: &str) -> Result<Profile> {
+    #[derive(Deserialize)]
+    struct Tex {
+        url: String,
+        #[serde(default)]
+        model: Option<String>,
+    }
+    #[derive(Deserialize)]
+    struct P {
+        #[serde(default)]
+        skin: Option<Tex>,
+    }
+    #[derive(Deserialize)]
+    struct Resp {
+        #[serde(default)]
+        profiles: Vec<P>,
+    }
+    let url = format!("{}?names={}", api(base, "/profiles"), username.trim().to_lowercase());
+    let r: Resp = http()
+        .get(url)
+        .timeout(Duration::from_secs(10))
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+    let Some(p) = r.profiles.into_iter().next() else {
+        return Ok(Profile::default());
+    };
+    Ok(Profile {
+        slim: p.skin.as_ref().and_then(|s| s.model.as_deref()) == Some("slim"),
+        skin_url: p.skin.map(|s| s.url),
+    })
+}
+
+/// A játékos kozmetikumai (köpenyek) és a felvett köpeny.
+#[derive(Debug, Clone, Default)]
+pub struct Cosmetics {
+    pub equipped: Option<String>,
+    pub items: Vec<Cosmetic>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Cosmetic {
+    pub id: String,
+    pub kind: String,
+    pub name: String,
+    pub texture: Option<String>,
+}
+
+fn id_string(v: &serde_json::Value) -> Option<String> {
+    match v {
+        serde_json::Value::String(s) => Some(s.clone()),
+        serde_json::Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    }
+}
+
+pub async fn cosmetics(base: &str, s: &Session) -> Result<Cosmetics> {
+    let v: serde_json::Value = authed_json(http().get(api(base, "/me/cosmetics")), &s.token).await?;
+    let items = v["cosmetics"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter_map(|c| {
+                    Some(Cosmetic {
+                        id: id_string(&c["id"])?,
+                        kind: c["type"].as_str().unwrap_or("cape").to_string(),
+                        name: c["name"].as_str().unwrap_or("").to_string(),
+                        texture: c["texture"].as_str().map(str::to_string),
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    Ok(Cosmetics { equipped: id_string(&v["equipped"]), items })
+}
+
+/// Köpeny felvétele (`None` = leveszi).
+pub async fn equip_cape(base: &str, s: &Session, id: Option<&str>) -> Result<()> {
+    let _: serde_json::Value =
+        authed_json(http().post(api(base, "/me/cape")).json(&serde_json::json!({ "id": id })), &s.token).await?;
+    Ok(())
+}
+
+pub async fn set_skin_model(base: &str, s: &Session, slim: bool) -> Result<()> {
+    let model = if slim { "slim" } else { "classic" };
+    let _: serde_json::Value =
+        authed_json(http().post(api(base, "/me/skin/model")).json(&serde_json::json!({ "model": model })), &s.token).await?;
+    Ok(())
+}
+
+/// Új skin feltöltése (64×64-es PNG).
+pub async fn upload_skin(base: &str, s: &Session, png: &[u8], slim: bool) -> Result<()> {
+    use base64::Engine;
+    let data = format!("data:image/png;base64,{}", base64::engine::general_purpose::STANDARD.encode(png));
+    let model = if slim { "slim" } else { "classic" };
+    let _: serde_json::Value = authed_json(
+        http().post(api(base, "/me/skin")).json(&serde_json::json!({ "image": data, "model": model })),
+        &s.token,
+    )
+    .await?;
+    Ok(())
+}
+
+/// Egy kép letöltése (skin, köpeny); legfeljebb 1 MB.
+pub async fn image_bytes(url: &str) -> Result<Vec<u8>> {
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        bail!("érvénytelen cím");
+    }
+    let bytes = http()
+        .get(url)
+        .timeout(Duration::from_secs(10))
+        .send()
+        .await?
+        .error_for_status()?
+        .bytes()
+        .await?;
+    if bytes.len() > 1 << 20 {
+        bail!("túl nagy kép");
+    }
+    Ok(bytes.to_vec())
+}
+
 // ── Tárolás ──────────────────────────────────────────────────────────
 
 pub fn load_session() -> Option<Session> {

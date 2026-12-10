@@ -363,6 +363,78 @@ def nametags(p):
     p.arc(12, 23.6, 6.4, 200, 340)
 
 
+def compass(p):
+    p.circle(12, 12, 9.5)
+    p.poly((12, 5.6), (14.4, 12), (12, 18.4), (9.6, 12))
+    p.dot(12, 12, 1.2)
+
+
+def playtime(p):
+    p.line((8, 2.5), (16, 2.5))
+    p.circle(12, 13.5, 8)
+    p.line((12, 9.2), (12, 13.5), (15, 15.2))
+
+
+def day_counter(p):
+    p.rrect(3, 4.5, 18, 16.5, 2.4)
+    p.line((3, 9.5), (21, 9.5))
+    p.line((8, 2.2), (8, 6.4))
+    p.line((16, 2.2), (16, 6.4))
+    p.circle(12, 15.2, 2.6)
+
+
+def block_above(p):
+    p.rrect(6, 2.5, 12, 7, 1.6)
+    p.line((12, 21.5), (12, 12.6))
+    p.line((8.6, 16), (12, 12.6), (15.4, 16))
+
+
+def freelook(p):
+    p.arc(12, 12, 9.2, 200, 340)
+    p.line((3.6, 9.8), (3.4, 6.2), (6.9, 7.1))
+    p.circle(12, 13.5, 4.8)
+    p.dot(12, 13.5, 1.6)
+
+
+def block_highlight(p):
+    p.poly((12, 2.5), (20.5, 7), (20.5, 17), (12, 21.5), (3.5, 17), (3.5, 7))
+    p.line((3.5, 7), (12, 11.5), (20.5, 7))
+    p.line((12, 11.5), (12, 21.5))
+
+
+def low_fire(p):
+    pts = (bezier((12, 9.5), (17.8, 14.2), (16.5, 18)) + bezier((16.5, 18), (15.2, 21.5), (12, 21.5))[1:]
+           + bezier((12, 21.5), (8.8, 21.5), (7.5, 18))[1:] + bezier((7.5, 18), (6.2, 14.2), (12, 9.5))[1:])
+    p.line(*pts, closed=True)
+    p.line((12, 2.5), (12, 7))
+    p.line((9.6, 4.8), (12, 7.2), (14.4, 4.8))
+
+
+def layers(p):
+    p.poly((12, 2.5), (21.5, 7.5), (12, 12.5), (2.5, 7.5))
+    p.line((2.5, 12), (12, 17), (21.5, 12))
+    p.line((2.5, 16.5), (12, 21.5), (21.5, 16.5))
+
+
+def save(p):
+    p.rrect(3, 3, 18, 18, 2.4)
+    p.line((8, 3), (8, 8), (15, 8), (15, 3))
+    p.line((7, 21), (7, 14), (17, 14), (17, 21))
+
+
+def trash(p):
+    p.line((3.5, 6), (20.5, 6))
+    p.line((9, 6), (9, 3.5), (15, 3.5), (15, 6))
+    p.line((5.5, 6), (6.6, 20.5), (17.4, 20.5), (18.5, 6))
+    p.line((10, 10.5), (10, 16.5))
+    p.line((14, 10.5), (14, 16.5))
+
+
+def plus(p):
+    p.line((12, 5), (12, 19))
+    p.line((5, 12), (19, 12))
+
+
 ICONS = {
     # felület
     "close": close,
@@ -383,6 +455,10 @@ ICONS = {
     "keyboard": keyboard,
     "discord": discord,
     "bolt": bolt,
+    "layers": layers,
+    "save": save,
+    "trash": trash,
+    "plus": plus,
     # modulok (a modul azonosítójával)
     "fps": fps,
     "cps": cps,
@@ -401,6 +477,13 @@ ICONS = {
     "crosshair": crosshair,
     "nohurtcam": nohurtcam,
     "nametags": nametags,
+    "compass": compass,
+    "playtime": playtime,
+    "day_counter": day_counter,
+    "block_above": block_above,
+    "freelook": freelook,
+    "block_highlight": block_highlight,
+    "low_fire": low_fire,
 }
 
 

@@ -13,6 +13,7 @@
     "IconSetMixin",
     "InventoryScreenMixin",
     "KeyboardHandlerMixin",
+    "LevelRendererMixin",
     "LightmapMixin",
     "LivingEntityRendererMixin",
     "LoadingOverlayMixin",
@@ -20,7 +21,8 @@
     "MinecraftMixin",
     "MouseHandlerMixin",
     "OptionsMixin",
-    "PlayerInfoMixin"
+    "PlayerInfoMixin",
+    "ScreenEffectRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 0

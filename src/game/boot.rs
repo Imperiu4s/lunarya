@@ -22,6 +22,8 @@ const STEPS: &[(&str, f32, &str)] = &[
     ("blocks.png-atlas", 0.86, "Textúrák és hangok betöltése"),
 ];
 const READY: &str = "LUNARYA_READY";
+/// Kliensmod nélkül (saját példány) ezek jelzik, hogy a főmenü megjelent.
+const VANILLA_READY: &[&str] = &["Sound engine started", "blocks.png-atlas"];
 /// Ennyi után a launcher mindenképp továbblép (pl. nagyon lassú gépen).
 const LIMIT: Duration = Duration::from_secs(150);
 const POLL: Duration = Duration::from_millis(120);
@@ -36,7 +38,8 @@ pub enum Outcome {
 }
 
 /// Megvárja, amíg a játék betölt, közben a `p`-ben mutatja a haladást.
-pub fn wait_ready(child: &mut Child, output: &Path, p: &Progress) -> Outcome {
+/// `custom`: saját példány, amelyben nincs Lunarya kliensmod.
+pub fn wait_ready(child: &mut Child, output: &Path, p: &Progress, custom: bool) -> Outcome {
     let start = Instant::now();
     let mut pos = 0u64;
     let mut carry = String::new();
@@ -51,7 +54,7 @@ pub fn wait_ready(child: &mut Child, output: &Path, p: &Progress) -> Outcome {
         let chunk = read_new(output, &mut pos);
         if !chunk.is_empty() {
             let text = carry + &chunk;
-            if text.contains(READY) {
+            if text.contains(READY) || (custom && VANILLA_READY.iter().any(|m| text.contains(m))) {
                 p.set_fraction(1.0, "Kész!");
                 log::info!("A játék betöltött ({:.1} mp)", start.elapsed().as_secs_f32());
                 return Outcome::Ready;

@@ -14,7 +14,7 @@ public final class SpeedModule extends TextHudModule {
     public final Setting.Choice unit = add(new Setting.Choice("unit", "Mértékegység", 0, "m/s", "km/h"));
 
     public SpeedModule() {
-        super("speed", "Sebesség", "Milyen gyorsan haladsz (blokk/mp).", Items.FEATHER, false, 1, 0, 0, 4);
+        super("speed", "Sebesség", "Milyen gyorsan haladsz (blokk/mp).", Items.FEATHER, false, 1, 0, 0, 38);
     }
 
     @Override

@@ -12,11 +12,15 @@ import hu.lunarya.client.module.HudModule;
 import hu.lunarya.client.module.Module;
 import hu.lunarya.client.module.ModuleManager;
 import hu.lunarya.client.module.Setting;
+import java.text.Collator;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
@@ -78,14 +82,19 @@ public final class ModMenuScreen extends Screen {
 
     // Tervezési méretek (a skálázás előtt)
     private static final float W = 768f;
-    private static final float H = 460f;
+    private static final float H = 520f;
     private static final float SIDE_W = 192f;
 
     /** A „Kedvencek” a második menüpont (kategória helyett a csillagozott modulok). */
     private static final int NAV_FAV = 1;
-    private static final Category[] NAV = {null, null, Category.HUD, Category.MECHANIC, Category.VISUAL};
-    private static final String[] NAV_ICON = {"grid", "star", "hud", "cog", "eye"};
-    private static final String[] NAV_LABEL = {"Összes modul", "Kedvencek", "HUD-elemek", "Mechanika", "Látvány"};
+    /** A modulrács után: a profilok és a billentyűk oldala. */
+    private static final int NAV_PROFILES = 5;
+    private static final int NAV_KEYS = 6;
+    private static final Category[] NAV = {null, null, Category.HUD, Category.MECHANIC, Category.VISUAL, null, null};
+    private static final String[] NAV_ICON = {"grid", "star", "hud", "cog", "eye", "layers", "keyboard"};
+    private static final String[] NAV_LABEL = {"Összes modul", "Kedvencek", "HUD-elemek", "Mechanika", "Látvány",
+            "Profilok", "Billentyűk"};
+    private static final Collator HU = Collator.getInstance(Locale.forLanguageTag("hu-HU"));
 
     @FunctionalInterface
     private interface Click {
@@ -113,6 +122,12 @@ public final class ModMenuScreen extends Screen {
     private boolean clientView;
     /** Billentyűre váró gyorsbillentyű-beállítás. */
     private Setting.Key listening;
+    /** Billentyűre váró Minecraft-billentyű (a Billentyűk oldalon). */
+    private KeyMapping listeningMapping;
+    /** A Profilok oldal: a mentett profilok és az új profil neve. */
+    private List<ModuleManager.Profile> profileList = new ArrayList<>();
+    private String profileName = "";
+    private boolean nameFocus;
     /** Megerősítésre váró gomb (kétlépéses visszaállítás) és ideje. */
     private String confirmId;
     private long confirmAt;
@@ -151,6 +166,7 @@ public final class ModMenuScreen extends Screen {
 
     @Override
     protected void init() {
+        refreshProfiles();
         if (opened == 0) {
             opened = Util.getMillis();
             viewChanged = opened;
@@ -187,6 +203,15 @@ public final class ModMenuScreen extends Screen {
         clientView = false;
         listening = null;
         switchView();
+    }
+
+    private void refreshProfiles() {
+        profileList = ModuleManager.get().profiles();
+    }
+
+    /** A modulrács látszik-e (ide megy a gépelés keresésként). */
+    private boolean gridActive() {
+        return selected == null && !clientView && nav < NAV_PROFILES;
     }
 
     private void openClientSettings() {
@@ -229,6 +254,9 @@ public final class ModMenuScreen extends Screen {
                 continue;
             }
             out.add(m);
+        }
+        if (cs.sort.index() == 1) {
+            out.sort((a, b) -> HU.compare(a.name, b.name));
         }
         return out;
     }
@@ -376,12 +404,18 @@ public final class ModMenuScreen extends Screen {
         float vt = animate ? Mth.clamp((Util.getMillis() - viewChanged) / 160f, 0f, 1f) : 1f;
         float vease = 1f - (1f - vt) * (1f - vt);
         c.setAlpha(ease * vease);
+        int slideIn = Math.round((1f - vease) * d(6));
+        int bottom = py + ph - d(20);
         if (clientView) {
-            clientView(cx, cr, top, closeX, py + ph - d(20), Math.round((1f - vease) * d(6)));
-        } else if (selected == null) {
-            gridView(cx, cr, top, closeX, py + ph - d(20), Math.round((1f - vease) * d(6)));
+            clientView(cx, cr, top, closeX, bottom, slideIn);
+        } else if (selected != null) {
+            settingsView(cx, cr, top, closeX, bottom, slideIn);
+        } else if (nav == NAV_PROFILES) {
+            profilesView(cx, cr, top, closeX, bottom, slideIn);
+        } else if (nav == NAV_KEYS) {
+            keysView(cx, cr, top, closeX, bottom, slideIn);
         } else {
-            settingsView(cx, cr, top, closeX, py + ph - d(20), Math.round((1f - vease) * d(6)));
+            gridView(cx, cr, top, closeX, bottom, slideIn);
         }
         c.setAlpha(ease);
 
@@ -413,17 +447,26 @@ public final class ModMenuScreen extends Screen {
         int ny = sy + d(98);
         int ix = sx + d(8);
         int iw = sw - d(16);
-        int ih = d(36);
+        int ih = d(34);
         for (int i = 0; i < NAV.length; i++) {
             Category cat = NAV[i];
             int idx = i;
+            if (i == NAV_PROFILES) {
+                c.fill(ix + d(8), ny + d(3), iw - d(16), hair(), 0x14FFFFFF);
+                ny += d(10);
+            }
             boolean sel = nav == i && !clientView;
             boolean hov = hit(ix, ny, iw, ih, (b, x) -> {
                 nav = idx;
                 selected = null;
                 clientView = false;
                 listening = null;
+                listeningMapping = null;
+                nameFocus = false;
                 query = "";
+                if (idx == NAV_PROFILES) {
+                    refreshProfiles();
+                }
                 switchView();
             });
             float h = anim("nav" + i, hov, 16);
@@ -437,9 +480,20 @@ public final class ModMenuScreen extends Screen {
             c.iconMid(NAV_ICON[i], ix + d(21), ny + ih / 2f, d(17), lerp(col, ACCENT_HI, s));
             c.textMid(NAV_LABEL[i], ix + d(38), ny + ih / 2f, fs(12.5f), Weight.SEMIBOLD, col);
             int n = 0;
-            for (Module m : all) {
-                if (i == NAV_FAV ? m.isFavorite() : cat == null || m.category == cat) {
-                    n++;
+            if (i == NAV_PROFILES) {
+                n = profileList.size();
+            } else if (i == NAV_KEYS) {
+                n = Keybinds.ALL.length;
+                for (Module m : all) {
+                    if (m.keybind.bound()) {
+                        n++;
+                    }
+                }
+            } else {
+                for (Module m : all) {
+                    if (i == NAV_FAV ? m.isFavorite() : cat == null || m.category == cat) {
+                        n++;
+                    }
                 }
             }
             String count = String.valueOf(n);
@@ -510,7 +564,9 @@ public final class ModMenuScreen extends Screen {
                 ? list.size() + " modul  ·  " + enabled + " bekapcsolva"
                 : list.size() + " találat";
         c.text(sub, cx, top + d(39), fs(11.5f), Weight.REGULAR, DIM);
-        searchBox(closeX - d(10) - d(216), top, d(216), d(34));
+        int sbx = closeX - d(10) - d(216);
+        searchBox(sbx, top, d(216), d(34));
+        sortButton(sbx - d(8), top, d(34));
 
         int gy = top + d(58);
         int gh = bottom - gy;
@@ -553,6 +609,25 @@ public final class ModMenuScreen extends Screen {
             clip = null;
         }
         scrollbar(cr + d(9), gy, gh, contentH);
+    }
+
+    /** Rendezés (ajánlott / betűrend), jobbra igazítva `right`-hoz. */
+    private void sortButton(int right, int y, int h) {
+        String label = cs.sort.display();
+        int is = d(14);
+        float lw = Canvas.textWidth(label, fs(12f), Weight.SEMIBOLD);
+        int w = Math.round(d(12) + is + d(7) + lw + d(14));
+        int x = right - w;
+        boolean hov = hit(x, y, w, h, (b, px) -> {
+            cs.sort.cycle(1);
+            ModuleManager.markDirty();
+            resetScroll();
+        });
+        float ha = anim("sort", hov, 16);
+        c.round(x, y, w, h, d(10), lerp(0x0CFFFFFF, 0x18FFFFFF, ha));
+        c.ring(x, y, w, h, d(10), hair(), lerp(0x17FFFFFF, T(0x668F87F1), ha));
+        c.iconMid("sliders", x + d(12) + is / 2f, y + h / 2f, is, lerp(FAINT, ACCENT_HI, ha));
+        c.textMid(label, x + d(12) + is + d(7), y + h / 2f, fs(12f), Weight.SEMIBOLD, lerp(DIM, TEXT, ha));
     }
 
     private void searchBox(int x, int y, int w, int h) {
@@ -788,13 +863,17 @@ public final class ModMenuScreen extends Screen {
     }
 
     private int settingRow(String owner, Setting<?> s, int x, int y, int w) {
+        return settingRow(owner, s, x, y, w, s.name);
+    }
+
+    private int settingRow(String owner, Setting<?> s, int x, int y, int w, String name) {
         int rh = d(52);
         String key = owner + ":" + s.id;
         boolean rowHov = hover(x, y, w, rh);
         float hv = anim("row" + key, rowHov, 16);
         c.round(x, y, w, rh, d(12), lerp(0x09FFFFFF, 0x10FFFFFF, hv));
         float cy = y + rh / 2f;
-        float labelW = c.textMid(s.name, x + d(18), cy, fs(13f), Weight.SEMIBOLD, TEXT);
+        float labelW = c.textMid(name, x + d(18), cy, fs(13f), Weight.SEMIBOLD, TEXT);
         int right = x + w - d(18);
 
         if (s instanceof Setting.Bool b) {
@@ -848,69 +927,311 @@ public final class ModMenuScreen extends Screen {
             c.textCenter(v, sx + sw / 2f, cy, fs(12f), Weight.SEMIBOLD, TEXT);
         } else if (s instanceof Setting.Key k) {
             boolean wait = listening == k;
-            String v = wait ? "Nyomj egy billentyűt…" : k.display();
-            int is = d(14);
-            float vw = Canvas.textWidth(v, fs(12f), Weight.SEMIBOLD);
-            int bw = Math.max(d(132), Math.round(d(14) + is + d(8) + vw + d(16)));
-            int bh = d(32);
-            int bx = right - bw;
-            int by = Math.round(cy - bh / 2f);
-            boolean hk = hit(bx, by, bw, bh, (btn, px) -> {
-                if (btn == InputConstants.MOUSE_BUTTON_RIGHT) {
-                    k.set(-1);
-                    listening = null;
-                } else {
-                    listening = wait ? null : k;
-                }
-            });
-            float ha = anim("k" + key, hk, 16);
-            float wa = anim("kw" + key, wait, 14);
-            c.round(bx, by, bw, bh, d(9), lerp(lerp(0x0FFFFFFF, 0x18FFFFFF, ha), T(0x338F87F1), wa));
-            float pulse = wait ? 0.55f + 0.45f * (float) Math.sin(Util.getMillis() / 180.0) : 0f;
-            c.ring(bx, by, bw, bh, d(9), hair(), lerp(0x14FFFFFF, mul(ACCENT, 0.5f + 0.5f * pulse), wa));
-            int col = wait ? ACCENT_HI : k.bound() ? TEXT : FAINT;
-            c.iconMid("keyboard", bx + d(14) + is / 2f, cy, is, wait ? ACCENT_HI : DIM);
-            c.textMid(v, bx + d(14) + is + d(8), cy, fs(12f), Weight.SEMIBOLD, col);
-            if (!wait && k.bound() && rowHov) {
-                c.textMid("Jobb klikk: törlés", bx - d(12) - Canvas.textWidth("Jobb klikk: törlés", fs(10.5f),
-                        Weight.REGULAR), cy, fs(10.5f), Weight.REGULAR, FAINT);
-            }
+            keyButton(key, wait ? "Nyomj egy billentyűt…" : k.display(), wait, k.bound(), rowHov, right, cy,
+                    (btn, px) -> {
+                        if (btn == InputConstants.MOUSE_BUTTON_RIGHT) {
+                            k.set(-1);
+                            listening = null;
+                        } else {
+                            listening = wait ? null : k;
+                        }
+                    }, "Jobb klikk: törlés");
         } else if (s instanceof Setting.Action a) {
-            String id = key;
-            long now = Util.getMillis();
-            boolean confirming = id.equals(confirmId) && now - confirmAt < 3000;
-            boolean done = id.equals(doneId) && now - doneAt < 1600;
-            String label = done ? "Kész!" : confirming ? "Biztosan? Kattints újra" : a.label;
-            String icon = done ? "check" : a.icon;
-            int is = d(14);
-            float lw = Canvas.textWidth(label, fs(12f), Weight.SEMIBOLD);
-            int bw = Math.round(d(14) + is + d(8) + lw + d(16));
-            int bh = d(32);
-            int bx = right - bw;
-            int by = Math.round(cy - bh / 2f);
-            boolean hb = hit(bx, by, bw, bh, (btn, px) -> {
-                if (a.confirm && !id.equals(confirmId)) {
-                    confirmId = id;
-                    confirmAt = Util.getMillis();
-                    return;
-                }
-                confirmId = null;
-                a.run();
-                doneId = id;
-                doneAt = Util.getMillis();
-            });
-            if (!confirming && id.equals(confirmId)) {
-                confirmId = null;
-            }
-            float ha = anim("a" + key, hb, 16);
-            float ca = anim("ac" + key, confirming, 14);
-            c.round(bx, by, bw, bh, d(9), lerp(lerp(0x0FFFFFFF, 0x1CFFFFFF, ha), 0x40E5484D, ca));
-            c.ring(bx, by, bw, bh, d(9), hair(), lerp(lerp(0x14FFFFFF, T(0x668F87F1), ha), 0xB3E5484D, ca));
-            int col = lerp(lerp(DIM, TEXT, ha), WHITE, ca);
-            c.iconMid(icon, bx + d(14) + is / 2f, cy, is, done ? 0xFF6EE7B7 : lerp(col, ACCENT_HI, ha * (1f - ca)));
-            c.textMid(label, bx + d(14) + is + d(8), cy, fs(12f), Weight.SEMIBOLD, col);
+            pill(key, a.icon, a.label, right, cy, a.confirm, false, a::run);
         }
         return rh;
+    }
+
+    /** Gyorsbillentyű-gomb (várakozáskor lüktet); a sor jobb széléhez igazítva. */
+    private void keyButton(String key, String v, boolean wait, boolean bound, boolean rowHov, int right, float cy,
+            Click action, String hint) {
+        int is = d(14);
+        float vw = Canvas.textWidth(v, fs(12f), Weight.SEMIBOLD);
+        int bw = Math.max(d(132), Math.round(d(14) + is + d(8) + vw + d(16)));
+        int bh = d(32);
+        int bx = right - bw;
+        int by = Math.round(cy - bh / 2f);
+        boolean hk = hit(bx, by, bw, bh, action);
+        float ha = anim("k" + key, hk, 16);
+        float wa = anim("kw" + key, wait, 14);
+        c.round(bx, by, bw, bh, d(9), lerp(lerp(0x0FFFFFFF, 0x18FFFFFF, ha), T(0x338F87F1), wa));
+        float pulse = wait ? 0.55f + 0.45f * (float) Math.sin(Util.getMillis() / 180.0) : 0f;
+        c.ring(bx, by, bw, bh, d(9), hair(), lerp(0x14FFFFFF, mul(ACCENT, 0.5f + 0.5f * pulse), wa));
+        int col = wait ? ACCENT_HI : bound ? TEXT : FAINT;
+        c.iconMid("keyboard", bx + d(14) + is / 2f, cy, is, wait ? ACCENT_HI : DIM);
+        c.textMid(v, bx + d(14) + is + d(8), cy, fs(12f), Weight.SEMIBOLD, col);
+        if (!wait && bound && rowHov && hint != null) {
+            c.textMid(hint, bx - d(12) - Canvas.textWidth(hint, fs(10.5f), Weight.REGULAR), cy, fs(10.5f),
+                    Weight.REGULAR, FAINT);
+        }
+    }
+
+    /**
+     * Kisebb gomb ikonnal, a `right` széléhez igazítva; visszaadja a szélességét.
+     * `confirm`: első kattintásra „Biztosan?”, a másodikra fut le.
+     */
+    private int pill(String id, String icon, String label, int right, float cy, boolean confirm, boolean primary,
+            Runnable action) {
+        long now = Util.getMillis();
+        boolean confirming = id.equals(confirmId) && now - confirmAt < 3000;
+        boolean done = id.equals(doneId) && now - doneAt < 1600;
+        String text = done ? "Kész!" : confirming ? "Biztosan? Kattints újra" : label;
+        String ic = done ? "check" : icon;
+        int is = d(14);
+        float lw = Canvas.textWidth(text, fs(12f), Weight.SEMIBOLD);
+        int bw = Math.round(d(14) + is + d(8) + lw + d(16));
+        int bh = d(32);
+        int bx = right - bw;
+        int by = Math.round(cy - bh / 2f);
+        boolean hb = hit(bx, by, bw, bh, (btn, px) -> {
+            if (confirm && !id.equals(confirmId)) {
+                confirmId = id;
+                confirmAt = Util.getMillis();
+                return;
+            }
+            confirmId = null;
+            action.run();
+            doneId = id;
+            doneAt = Util.getMillis();
+        });
+        if (!confirming && id.equals(confirmId)) {
+            confirmId = null;
+        }
+        float ha = anim("a" + id, hb, 16);
+        float ca = anim("ac" + id, confirming, 14);
+        int base = primary ? lerp(BUTTON, BUTTON_HI, ha) : lerp(0x0FFFFFFF, 0x1CFFFFFF, ha);
+        c.round(bx, by, bw, bh, d(9), lerp(base, 0x40E5484D, ca));
+        if (!primary) {
+            c.ring(bx, by, bw, bh, d(9), hair(), lerp(lerp(0x14FFFFFF, T(0x668F87F1), ha), 0xB3E5484D, ca));
+        }
+        int col = primary ? WHITE : lerp(lerp(DIM, TEXT, ha), WHITE, ca);
+        int icol = done ? 0xFF6EE7B7 : primary ? WHITE : lerp(col, ACCENT_HI, ha * (1f - ca));
+        c.iconMid(ic, bx + d(14) + is / 2f, cy, is, icol);
+        c.textMid(text, bx + d(14) + is + d(8), cy, fs(12f), Weight.SEMIBOLD, col);
+        return bw;
+    }
+
+    /** Fejléc a Profilok és a Billentyűk oldalon: ikoncsempe, cím, alcím. */
+    private void pageHeader(String icon, String title, String sub, int cx, int top, int right) {
+        int ts = d(44);
+        int ty = top + d(17) - ts / 2;
+        c.shadow(cx, ty, ts, ts, d(12), d(12), T(0x707B72EE));
+        c.round(cx, ty, ts, ts, d(12), ACCENT_TILE);
+        c.iconMid(icon, cx + ts / 2f, ty + ts / 2f, d(22), WHITE);
+        int textX = cx + ts + d(14);
+        float maxW = right - textX;
+        c.text(title, textX, top + d(15), fs(19f), Weight.BOLD, TEXT);
+        c.text(Canvas.ellipsize(sub, maxW, fs(11.5f), Weight.REGULAR), textX, top + d(33), fs(11.5f), Weight.REGULAR,
+                DIM);
+    }
+
+    // ── Profilok ─────────────────────────────────────────────────────
+
+    private void profilesView(int cx, int cr, int top, int closeX, int bottom, int slide) {
+        int cw = cr - cx;
+        pageHeader("layers", "Profilok", "Mentsd el a modulok beállítását, és válts köztük egy kattintással.", cx,
+                top, closeX - d(16));
+
+        // új profil: név és mentés
+        int fy = top + d(58);
+        int fh = d(40);
+        int btnW = d(150);
+        int fw = cw - btnW - d(10);
+        nameField(cx, fy, fw, fh);
+        boolean can = ModuleManager.profileName(profileName) != null;
+        int bx = cx + fw + d(10);
+        boolean hb = can && hit(bx, fy, btnW, fh, (b, px) -> saveNewProfile());
+        float ha = anim("psave", hb, 16);
+        c.round(bx, fy, btnW, fh, d(11), can ? lerp(BUTTON, BUTTON_HI, ha) : 0x14FFFFFF);
+        String bl = "Mentés profilként";
+        int is = d(15);
+        float lw = Canvas.textWidth(bl, fs(12.5f), Weight.SEMIBOLD);
+        float gx = bx + (btnW - (is + d(8) + lw)) / 2f;
+        int bc = can ? WHITE : FAINT;
+        c.iconMid("save", gx + is / 2f, fy + fh / 2f, is, bc);
+        c.textMid(bl, gx + is + d(8), fy + fh / 2f, fs(12.5f), Weight.SEMIBOLD, bc);
+
+        int gy = fy + fh + d(16);
+        int gh = bottom - gy;
+        int[] area = {cx - d(6), gy, cw + d(12), gh};
+        int oy = Math.round(scroll);
+        int y0 = gy + d(2) - oy + slide;
+        int y = y0;
+        c.clip(area[0], area[1], area[2], area[3]);
+        clip = area;
+        try {
+            if (profileList.isEmpty()) {
+                int my0 = gy + gh / 2 - d(36);
+                c.iconMid("layers", cx + cw / 2f, my0, d(30), mul(FAINT, 0.7f));
+                c.textCenter("Még nincs profilod", cx + cw / 2f, my0 + d(36), fs(14f), Weight.SEMIBOLD, DIM);
+                c.textCenter("Adj nevet a mostani beállításaidnak, például „PvP” vagy „Építkezés”, és mentsd el.",
+                        cx + cw / 2f, my0 + d(56), fs(11f), Weight.REGULAR, FAINT);
+            }
+            String active = ModuleManager.get().activeProfile();
+            SimpleDateFormat fmt = new SimpleDateFormat("yyyy. MM. dd. HH:mm");
+            for (ModuleManager.Profile pr : profileList) {
+                y += profileRow(pr, pr.name().equals(active), fmt, cx, y, cw) + d(8);
+            }
+            edgeFades(area, oy);
+        } finally {
+            c.unclip();
+            clip = null;
+        }
+        int contentH = y - y0 + d(4);
+        maxScroll = Math.max(0, contentH - gh);
+        scrollTarget = Mth.clamp(scrollTarget, 0, maxScroll);
+        scroll = Mth.clamp(scroll, 0, maxScroll);
+        scrollbar(cr + d(9), gy, gh, contentH);
+    }
+
+    private int profileRow(ModuleManager.Profile pr, boolean active, SimpleDateFormat fmt, int x, int y, int w) {
+        int rh = d(58);
+        String key = "prof:" + pr.name();
+        boolean rowHov = hover(x, y, w, rh);
+        float hv = anim("row" + key, rowHov, 16);
+        float ea = anim("pa" + key, active, 14);
+        c.round(x, y, w, rh, d(12), lerp(0x09FFFFFF, 0x10FFFFFF, hv));
+        if (ea > 0.01f) {
+            c.ring(x, y, w, rh, d(12), hair(), mul(T(0x8C8F87F1), ea));
+        }
+        int ts = d(34);
+        int tx = x + d(14);
+        float cy = y + rh / 2f;
+        c.round(tx, Math.round(cy - ts / 2f), ts, ts, d(10), lerp(0x14FFFFFF, ACCENT_TILE, ea));
+        c.iconMid("layers", tx + ts / 2f, cy, d(17), lerp(DIM, WHITE, ea));
+        int textX = tx + ts + d(12);
+
+        int right = x + w - d(12);
+        String n = pr.name();
+        int dw = pill(key + ":del", "trash", "Törlés", right, cy, true, false, () -> {
+            ModuleManager.get().deleteProfile(n);
+            refreshProfiles();
+        });
+        right -= dw + d(8);
+        int ow = pill(key + ":over", "save", "Felülírás", right, cy, true, false, () -> {
+            ModuleManager.get().saveProfile(n);
+            refreshProfiles();
+        });
+        right -= ow + d(8);
+        int lw = pill(key + ":load", "check", "Betöltés", right, cy, false, true, () -> {
+            ModuleManager.get().loadProfile(n);
+            refreshProfiles();
+        });
+        right -= lw + d(14);
+
+        float maxW = right - textX;
+        float nw = c.text(Canvas.ellipsize(n, maxW, fs(13.5f), Weight.SEMIBOLD), textX, cy - d(2), fs(13.5f),
+                Weight.SEMIBOLD, TEXT);
+        if (active && textX + nw + d(60) < right) {
+            String badge = "AKTÍV";
+            int bw = Math.round(Canvas.textWidth(badge, fs(9f), Weight.BOLD)) + d(12);
+            int bh = d(16);
+            int bx = Math.round(textX + nw + d(8));
+            c.round(bx, Math.round(cy - d(2) - d(10) - bh / 2f + d(4)), bw, bh, bh / 2, T(0x478F87F1));
+            c.textCenter(badge, bx + bw / 2f, cy - d(2) - d(10) + d(4), fs(9f), Weight.BOLD, ACCENT_HI);
+        }
+        c.text("Mentve: " + fmt.format(new Date(pr.modified())), textX, cy + d(14), fs(10.5f), Weight.REGULAR, FAINT);
+        return rh;
+    }
+
+    private void saveNewProfile() {
+        if (ModuleManager.get().saveProfile(profileName)) {
+            profileName = "";
+            nameFocus = false;
+            refreshProfiles();
+        }
+    }
+
+    private void nameField(int x, int y, int w, int h) {
+        boolean hov = hover(x, y, w, h);
+        hits.add(new Hit(x, y, w, h, null, true, (b, px) -> nameFocus = true));
+        wantBeam |= hov;
+        float f = anim("nameFocus", nameFocus, 16);
+        float hv = anim("nameHov", hov, 16);
+        c.round(x, y, w, h, d(11), lerp(0x0CFFFFFF, 0x14FFFFFF, Math.max(hv, f * 0.6f)));
+        c.ring(x, y, w, h, d(11), hair(), lerp(0x17FFFFFF, T(0xCC8F87F1), f));
+        c.iconMid("plus", x + d(19), y + h / 2f, d(15), lerp(FAINT, ACCENT_HI, f));
+        float tx = x + d(36);
+        float cy = y + h / 2f;
+        boolean caret = nameFocus && (Util.getMillis() / 530) % 2 == 0;
+        float tw = 0;
+        if (profileName.isEmpty()) {
+            c.textMid("Új profil neve…", tx, cy, fs(12.5f), Weight.REGULAR, FAINT);
+        } else {
+            tw = c.textMid(profileName, tx, cy, fs(12.5f), Weight.REGULAR, TEXT);
+        }
+        if (caret) {
+            c.fill(Math.round(tx + tw + (tw > 0 ? 1 : 0)), y + d(11), Math.max(1, Math.round(u)), h - d(22), ACCENT_HI);
+        }
+    }
+
+    // ── Billentyűk ───────────────────────────────────────────────────
+
+    private void keysView(int cx, int cr, int top, int closeX, int bottom, int slide) {
+        int cw = cr - cx;
+        pageHeader("keyboard", "Billentyűk", "A Lunarya gyorsbillentyűi és a modulok be- és kikapcsoló billentyűi.",
+                cx, top, closeX - d(16));
+        int gy = top + d(58);
+        int gh = bottom - gy;
+        int[] area = {cx - d(6), gy, cw + d(12), gh};
+        int oy = Math.round(scroll);
+        int y0 = gy + d(2) - oy + slide;
+        int y = y0;
+        c.clip(area[0], area[1], area[2], area[3]);
+        clip = area;
+        try {
+            c.text("LUNARYA", cx + d(6), y + d(12), fs(10.5f), Weight.BOLD, FAINT);
+            y += d(24);
+            for (KeyMapping km : Keybinds.ALL) {
+                y += mappingRow(km, cx, y, cw) + d(8);
+            }
+            y += d(8);
+            c.text("MODULOK  ·  BE- ÉS KIKAPCSOLÁS", cx + d(6), y + d(12), fs(10.5f), Weight.BOLD, FAINT);
+            y += d(24);
+            List<Module> mods = new ArrayList<>(ModuleManager.get().modules());
+            if (cs.sort.index() == 1) {
+                mods.sort((a, b) -> HU.compare(a.name, b.name));
+            }
+            for (Module m : mods) {
+                y += settingRow(m.id, m.keybind, cx, y, cw, m.name) + d(8);
+            }
+            edgeFades(area, oy);
+        } finally {
+            c.unclip();
+            clip = null;
+        }
+        int contentH = y - y0 + d(4);
+        maxScroll = Math.max(0, contentH - gh);
+        scrollTarget = Mth.clamp(scrollTarget, 0, maxScroll);
+        scroll = Mth.clamp(scroll, 0, maxScroll);
+        scrollbar(cr + d(9), gy, gh, contentH);
+    }
+
+    private int mappingRow(KeyMapping km, int x, int y, int w) {
+        int rh = d(52);
+        String key = "map:" + km.getName();
+        boolean rowHov = hover(x, y, w, rh);
+        float hv = anim("row" + key, rowHov, 16);
+        c.round(x, y, w, rh, d(12), lerp(0x09FFFFFF, 0x10FFFFFF, hv));
+        float cy = y + rh / 2f;
+        c.textMid(Component.translatable(km.getName()).getString(), x + d(18), cy, fs(13f), Weight.SEMIBOLD, TEXT);
+        boolean wait = listeningMapping == km;
+        String v = wait ? "Nyomj egy billentyűt…" : km.getTranslatedKeyMessage().getString();
+        keyButton(key, v, wait, !km.isUnbound(), rowHov && !km.isDefault(), x + w - d(18), cy, (btn, px) -> {
+            if (btn == InputConstants.MOUSE_BUTTON_RIGHT) {
+                km.setKey(km.getDefaultKey());
+                applyMappings();
+                listeningMapping = null;
+            } else {
+                listeningMapping = wait ? null : km;
+            }
+        }, "Jobb klikk: alapértelmezett");
+        return rh;
+    }
+
+    private void applyMappings() {
+        KeyMapping.resetMapping();
+        minecraft.options.save();
     }
 
     // ── Kliens beállításai ───────────────────────────────────────────
@@ -999,7 +1320,9 @@ public final class ModMenuScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         updateMouse();
         searchFocus = false;
+        nameFocus = false;
         listening = null;
+        listeningMapping = null;
         for (int i = hits.size() - 1; i >= 0; i--) {
             Hit h = hits.get(i);
             if (h.contains(mx, my)) {
@@ -1041,6 +1364,28 @@ public final class ModMenuScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent e) {
         int k = e.key();
+        if (listeningMapping != null) {
+            KeyMapping km = listeningMapping;
+            if (k == InputConstants.KEY_BACKSPACE || k == InputConstants.KEY_DELETE) {
+                km.setKey(InputConstants.UNKNOWN);
+            } else if (k != InputConstants.KEY_ESCAPE) {
+                km.setKey(InputConstants.getKey(e));
+            }
+            applyMappings();
+            listeningMapping = null;
+            return true;
+        }
+        if (nameFocus) {
+            if (k == InputConstants.KEY_ESCAPE) {
+                nameFocus = false;
+            } else if (k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) {
+                saveNewProfile();
+            } else if (k == InputConstants.KEY_BACKSPACE && !profileName.isEmpty()) {
+                profileName = e.hasControlDown() ? ""
+                        : profileName.substring(0, profileName.offsetByCodePoints(profileName.length(), -1));
+            }
+            return true;
+        }
         if (listening != null) {
             // gyorsbillentyű megadása: Esc mégse, Backspace/Delete törlés
             if (k == InputConstants.KEY_BACKSPACE || k == InputConstants.KEY_DELETE) {
@@ -1067,7 +1412,7 @@ public final class ModMenuScreen extends Screen {
             onClose();
             return true;
         }
-        if (selected == null && !clientView && k == InputConstants.KEY_BACKSPACE && !query.isEmpty()) {
+        if (gridActive() && k == InputConstants.KEY_BACKSPACE && !query.isEmpty()) {
             query = e.hasControlDown() ? "" : query.substring(0, query.offsetByCodePoints(query.length(), -1));
             searchFocus = true;
             resetScroll();
@@ -1078,7 +1423,13 @@ public final class ModMenuScreen extends Screen {
 
     @Override
     public boolean charTyped(CharacterEvent e) {
-        if (listening == null && selected == null && !clientView && e.isAllowedChatCharacter()) {
+        if (nameFocus && e.isAllowedChatCharacter()) {
+            if (profileName.length() < 32) {
+                profileName += e.codepointAsString();
+            }
+            return true;
+        }
+        if (listening == null && gridActive() && e.isAllowedChatCharacter()) {
             if (query.length() < 32) {
                 query += e.codepointAsString();
                 resetScroll();

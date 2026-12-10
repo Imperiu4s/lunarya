@@ -1,14 +1,14 @@
-//! Saját ablakkeret: címsor navigációval, ablakgombok, széleken átméretezés
-//! és Windows 11 alatt lekerekített sarkok (DWM).
+//! Saját ablakkeret: felső sáv (logó, fülek, közösség, értesítések, fiók, ablakgombok),
+//! a széleken átméretezés és Windows 11 alatt lekerekített sarkok (DWM).
 
-use super::theme::{self, rgba};
-use super::widgets::{self, NavIcon, WindowButton};
+use super::theme::{self, mix, p};
+use super::{icons, widgets, LauncherApp, Overlay, Page};
 use eframe::egui::{
-    self, viewport::ResizeDirection, Align, Align2, CursorIcon, FontId, Layout, Pos2, Rect, Sense,
-    Stroke, TextureHandle, Ui, Vec2, ViewportCommand,
+    self, viewport::ResizeDirection, Align2, Color32, CursorIcon, Pos2, Rect, Sense, Stroke, Ui,
+    UiBuilder, Vec2, ViewportCommand,
 };
 
-pub const TITLE_HEIGHT: f32 = 46.0;
+pub const TOP_HEIGHT: f32 = 60.0;
 const EDGE: f32 = 5.0;
 const CORNER: f32 = 14.0;
 
@@ -69,14 +69,11 @@ pub fn resize_edges(ctx: &egui::Context) -> bool {
     true
 }
 
-/// Az oldalsáv szélessége.
-pub const RAIL_WIDTH: f32 = 92.0;
-
 /// Húzással mozgatja az ablakot, dupla kattintással teljes méretre vált.
-fn drag_area(ui: &mut Ui, rect: Rect, id: &str, edge_grabbed: bool) {
+fn drag_area(ui: &mut Ui, rect: Rect, edge_grabbed: bool) {
     let ctx = ui.ctx().clone();
     let maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
-    let bg = ui.interact(rect, ui.id().with(id), Sense::click_and_drag());
+    let bg = ui.interact(rect, ui.id().with("drag"), Sense::click_and_drag());
     if !edge_grabbed {
         if bg.double_clicked() {
             ctx.send_viewport_cmd(ViewportCommand::Maximized(!maximized));
@@ -86,153 +83,204 @@ fn drag_area(ui: &mut Ui, rect: Rect, id: &str, edge_grabbed: bool) {
     }
 }
 
-/// A címsor: balra a felirat, jobbra az ablakgombok; a többi része húzható.
-pub fn title_bar(ui: &mut Ui, edge_grabbed: bool) {
-    let rect = ui.max_rect();
-    let ctx = ui.ctx().clone();
-    let maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
-    drag_area(ui, rect, "titlebar-drag", edge_grabbed);
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum WindowButton {
+    Minimize,
+    Maximize,
+    Restore,
+    Close,
+}
 
+/// Ablakvezérlő gomb (kis méret, teljes méret, bezárás).
+fn window_button(ui: &mut Ui, kind: WindowButton) -> egui::Response {
+    let t = p();
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(44.0, 36.0), Sense::click());
+    let hov = ui.ctx().animate_bool_responsive(resp.id, resp.hovered());
     let painter = ui.painter();
-    let name = painter.text(
-        Pos2::new(rect.left() + 28.0, rect.center().y),
-        Align2::LEFT_CENTER,
-        "LUNARYA",
-        FontId::new(15.0, theme::display()),
-        theme::TEXT,
-    );
-    painter.text(
-        Pos2::new(name.right() + 8.0, rect.center().y + 1.0),
-        Align2::LEFT_CENTER,
-        "LAUNCHER",
-        FontId::new(10.0, theme::bold()),
-        theme::TEXT_FAINT,
-    );
-
-    let buttons_rect = Rect::from_min_max(
-        Pos2::new(rect.right() - 3.0 * 46.0 - 12.0, rect.top() + 4.0),
-        Pos2::new(rect.right() - 8.0, rect.bottom() - 4.0),
-    );
-    let mut btn_ui = ui.new_child(
-        egui::UiBuilder::new()
-            .max_rect(buttons_rect)
-            .layout(Layout::right_to_left(Align::Center)),
-    );
-    btn_ui.spacing_mut().item_spacing.x = 2.0;
-    if widgets::window_button(&mut btn_ui, WindowButton::Close)
-        .on_hover_text("Bezárás")
-        .clicked()
-    {
-        ctx.send_viewport_cmd(ViewportCommand::Close);
+    if hov > 0.0 {
+        let bg = if kind == WindowButton::Close {
+            theme::rgba(232, 17, 35, (230.0 * hov) as u8)
+        } else {
+            t.veil((16.0 * hov) as u8)
+        };
+        painter.rect_filled(rect, t.r(8.0), bg);
     }
-    let (kind, hint) = if maximized {
-        (WindowButton::Restore, "Előző méret")
+    let c = rect.center();
+    let col = if kind == WindowButton::Close {
+        mix(t.text2, Color32::WHITE, hov)
     } else {
-        (WindowButton::Maximize, "Teljes méret")
+        mix(t.text2, t.text, hov)
     };
-    if widgets::window_button(&mut btn_ui, kind).on_hover_text(hint).clicked() {
-        ctx.send_viewport_cmd(ViewportCommand::Maximized(!maximized));
-    }
-    if widgets::window_button(&mut btn_ui, WindowButton::Minimize)
-        .on_hover_text("Kis méret")
-        .clicked()
-    {
-        ctx.send_viewport_cmd(ViewportCommand::Minimized(true));
-    }
-}
-
-/// Mit kértek az oldalsávon.
-pub enum RailAction {
-    Page(usize),
-    OpenFolder,
-}
-
-/// Bal oldali navigációs sáv: logó, oldalak, alul a játékmappa és a verzió.
-pub fn nav_rail(
-    ui: &mut Ui,
-    icon: &TextureHandle,
-    pages: &[(NavIcon, &str)],
-    selected: usize,
-    edge_grabbed: bool,
-) -> Option<RailAction> {
-    let rect = ui.max_rect();
-    let painter = ui.painter().clone();
-    painter.rect_filled(rect, 0.0, rgba(6, 4, 20, 150));
-    painter.line_segment(
-        [rect.right_top(), rect.right_bottom()],
-        Stroke::new(1.0_f32, rgba(190, 184, 255, 18)),
-    );
-
-    // A logó körüli rész is húzható (mint a címsor).
-    let top = Rect::from_min_size(rect.min, Vec2::new(rect.width(), 84.0));
-    drag_area(ui, top, "rail-drag", edge_grabbed);
-    let ic = Pos2::new(rect.center().x, rect.top() + 42.0);
-    theme::radial_glow(&painter, ic, 40.0, rgba(150, 130, 255, 70));
-    painter.image(
-        icon.id(),
-        Rect::from_center_size(ic, Vec2::splat(46.0)),
-        Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
-        egui::Color32::WHITE,
-    );
-
-    let mut action = None;
-    let mut nav = ui.new_child(
-        egui::UiBuilder::new()
-            .max_rect(Rect::from_min_max(
-                Pos2::new(rect.left(), rect.top() + 100.0),
-                Pos2::new(rect.right(), rect.bottom() - 110.0),
-            ))
-            .layout(Layout::top_down(Align::Center)),
-    );
-    nav.spacing_mut().item_spacing.y = 8.0;
-    for (i, (kind, label)) in pages.iter().enumerate() {
-        if widgets::nav_item(&mut nav, *kind, label, i == selected).clicked() {
-            action = Some(RailAction::Page(i));
+    let s = Stroke::new(1.2_f32, col);
+    match kind {
+        WindowButton::Minimize => {
+            painter.line_segment([c + Vec2::new(-5.5, 0.0), c + Vec2::new(5.5, 0.0)], s);
+        }
+        WindowButton::Maximize => {
+            painter.rect_stroke(Rect::from_center_size(c, Vec2::splat(10.0)), 2.0, s, egui::StrokeKind::Middle);
+        }
+        WindowButton::Restore => {
+            painter.rect_stroke(
+                Rect::from_center_size(c + Vec2::new(-1.5, 1.5), Vec2::splat(8.5)),
+                2.0,
+                s,
+                egui::StrokeKind::Middle,
+            );
+            painter.line_segment([c + Vec2::new(-1.0, -4.5), c + Vec2::new(4.5, -4.5)], s);
+            painter.line_segment([c + Vec2::new(4.5, -4.5), c + Vec2::new(4.5, 1.0)], s);
+        }
+        WindowButton::Close => {
+            painter.line_segment([c + Vec2::new(-5.0, -5.0), c + Vec2::new(5.0, 5.0)], s);
+            painter.line_segment([c + Vec2::new(5.0, -5.0), c + Vec2::new(-5.0, 5.0)], s);
         }
     }
-
-    let mut bottom = ui.new_child(
-        egui::UiBuilder::new()
-            .max_rect(Rect::from_min_max(
-                Pos2::new(rect.left(), rect.bottom() - 104.0),
-                Pos2::new(rect.right(), rect.bottom() - 10.0),
-            ))
-            .layout(Layout::top_down(Align::Center)),
-    );
-    bottom.spacing_mut().item_spacing.y = 6.0;
-    if widgets::nav_item(&mut bottom, NavIcon::Folder, "Mappa", false)
-        .on_hover_text("A játékmappa megnyitása (modok, képernyőképek, mentések)")
-        .clicked()
-    {
-        action = Some(RailAction::OpenFolder);
-    }
-    bottom
-        .label(
-            egui::RichText::new(format!("v{}", env!("CARGO_PKG_VERSION")))
-                .size(11.0)
-                .color(theme::TEXT_FAINT),
-        )
-        .on_hover_text(format!("Készítők: {}", crate::branding::AUTHORS));
-    action
+    resp
 }
 
-/// Vékony keret az ablak szélén (ha nincs teljes méretben), hogy a sötét
-/// ablak ne olvadjon bele a sötét asztalháttérbe.
+impl LauncherApp {
+    /// A felső sáv: balra logó és név, középen a fülek, jobbra a közösség, az értesítések,
+    /// a fiók és az ablakgombok. Az üres része húzható.
+    pub(super) fn top_bar(&mut self, ui: &mut Ui, edge_grabbed: bool) {
+        let t = p();
+        let rect = ui.max_rect();
+        let ctx = ui.ctx().clone();
+        ui.painter().line_segment([rect.left_bottom(), rect.right_bottom()], Stroke::new(1.0_f32, t.border));
+        drag_area(ui, rect, edge_grabbed);
+        let cy = rect.center().y;
+
+        // Logó és név
+        let ic = Pos2::new(rect.left() + 34.0, cy);
+        ui.painter().image(
+            self.icon.id(),
+            Rect::from_center_size(ic, Vec2::splat(30.0)),
+            Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0)),
+            Color32::WHITE,
+        );
+        let name = ui.painter().text(
+            Pos2::new(rect.left() + 56.0, cy),
+            Align2::LEFT_CENTER,
+            &self.branding.server.name,
+            theme::font_display(18.0),
+            t.text,
+        );
+        let logo_hit = Rect::from_min_max(Pos2::new(rect.left() + 12.0, rect.top() + 10.0), Pos2::new(name.right() + 6.0, rect.bottom() - 10.0));
+        if ui.interact(logo_hit, ui.id().with("logo"), Sense::click()).on_hover_cursor(CursorIcon::PointingHand).clicked() {
+            self.go(Page::Home);
+        }
+
+        // Fülek középen (ha nem férnek el, a logó után kezdődnek).
+        let widths: f32 = Page::TABS
+            .iter()
+            .map(|(_, _, l)| ui.painter().layout_no_wrap(l.to_string(), theme::font_medium(14.0), t.text).size().x + 52.0)
+            .sum::<f32>()
+            + 4.0 * (Page::TABS.len() as f32 - 1.0);
+        let right_w = 3.0 * 44.0 + 3.0 * 40.0 + 40.0;
+        let x0 = (rect.center().x - widths / 2.0).max(name.right() + 28.0).min(rect.right() - right_w - widths - 12.0);
+        let mut tabs = ui.new_child(
+            UiBuilder::new()
+                .max_rect(Rect::from_min_size(Pos2::new(x0, cy - 18.0), Vec2::new(widths + 4.0, 36.0)))
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        tabs.spacing_mut().item_spacing.x = 4.0;
+        let current = match self.page {
+            Page::Settings | Page::Stats => None,
+            p => Some(p),
+        };
+        for (page, icon, label) in Page::TABS {
+            if widgets::tab(&mut tabs, icon, label, current == Some(page)).clicked() {
+                if page == Page::Versions {
+                    self.instance_ui.open = false;
+                }
+                self.go(page);
+            }
+        }
+
+        // Jobb oldal: ablakgombok, elválasztó, fiók, értesítések, közösség
+        let maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
+        let mut right = ui.new_child(
+            UiBuilder::new()
+                .max_rect(Rect::from_min_max(Pos2::new(rect.right() - right_w - 20.0, rect.top()), Pos2::new(rect.right() - 8.0, rect.bottom())))
+                .layout(egui::Layout::right_to_left(egui::Align::Center)),
+        );
+        right.spacing_mut().item_spacing.x = 2.0;
+        if window_button(&mut right, WindowButton::Close).on_hover_text("Bezárás").clicked() {
+            ctx.send_viewport_cmd(ViewportCommand::Close);
+        }
+        let (kind, hint) = if maximized {
+            (WindowButton::Restore, "Előző méret")
+        } else {
+            (WindowButton::Maximize, "Teljes méret")
+        };
+        if window_button(&mut right, kind).on_hover_text(hint).clicked() {
+            ctx.send_viewport_cmd(ViewportCommand::Maximized(!maximized));
+        }
+        if window_button(&mut right, WindowButton::Minimize).on_hover_text("Kis méret").clicked() {
+            ctx.send_viewport_cmd(ViewportCommand::Minimized(true));
+        }
+        right.add_space(8.0);
+        let (sep, _) = right.allocate_exact_size(Vec2::new(1.0, 22.0), Sense::hover());
+        right.painter().rect_filled(sep, 0.0, t.border_strong);
+        right.add_space(8.0);
+        right.spacing_mut().item_spacing.x = 4.0;
+
+        // Fiók: skinfej online ponttal, vagy Belépés gomb
+        match self.session.clone() {
+            Some(s) => {
+                let skin = self.skin(&ctx, &s.username);
+                let (r, resp) = right.allocate_exact_size(Vec2::splat(40.0), Sense::click());
+                let hov = right.ctx().animate_bool_responsive(resp.id, resp.hovered());
+                let open = self.overlay == Some(Overlay::Account);
+                let painter = right.painter();
+                if hov > 0.0 || open {
+                    painter.rect_filled(r, t.r(10.0), t.veil(if open { 18 } else { (12.0 * hov) as u8 }));
+                }
+                let head = Rect::from_center_size(r.center(), Vec2::splat(28.0));
+                widgets::avatar(painter, head, &s.username, skin.as_ref());
+                let dot = head.right_bottom() + Vec2::new(-1.0, -1.0);
+                painter.circle_filled(dot, 5.5, t.surface);
+                painter.circle_filled(dot, 3.8, t.ok);
+                if resp.on_hover_text(format!("{} – fiók", s.username)).on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    self.toggle_overlay(Overlay::Account);
+                }
+            }
+            None => {
+                if widgets::button(&mut right, Some("log-in"), "Belépés", widgets::Btn::Primary).clicked() {
+                    self.modal = Some(super::Modal::login());
+                }
+            }
+        }
+        let unread = self.notices.unread();
+        if widgets::icon_button(&mut right, "bell", 40.0, self.overlay == Some(Overlay::Notifications), unread)
+            .on_hover_text("Értesítések")
+            .clicked()
+        {
+            self.toggle_overlay(Overlay::Notifications);
+        }
+        let requests = self.friends.as_ref().map_or(0, |f| f.incoming.len());
+        if widgets::icon_button(&mut right, "users", 40.0, self.overlay == Some(Overlay::Social), requests)
+            .on_hover_text("Közösség")
+            .clicked()
+        {
+            self.toggle_overlay(Overlay::Social);
+            if self.overlay == Some(Overlay::Social) {
+                self.refresh_friends(&ctx);
+            }
+        }
+        let _ = icons::paint;
+    }
+}
+
+/// Vékony keret az ablak szélén (ha nincs teljes méretben, és a DWM nem rajzol szegélyt).
 pub fn window_outline(ctx: &egui::Context) {
     if ctx.input(|i| i.viewport().maximized.unwrap_or(false)) {
         return;
     }
     let rect = ctx.screen_rect();
     ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::new("outline")))
-        .rect_stroke(
-            rect,
-            0.0,
-            Stroke::new(1.0_f32, rgba(190, 184, 255, 40)),
-            egui::StrokeKind::Inside,
-        );
+        .rect_stroke(rect, 0.0, Stroke::new(1.0_f32, p().border_strong), egui::StrokeKind::Inside);
 }
 
-/// Windows 11: lekerekített sarkok és lila ablakszegély a DWM-en keresztül.
+/// Windows 11: lekerekített sarkok és halvány ablakszegély a DWM-en keresztül.
 /// Régebbi Windowson a hívás egyszerűen hatástalan.
 /// Igazat ad, ha a lekerekítés sikerült (ilyenkor a DWM rajzolja a szegélyt).
 #[cfg(windows)]
@@ -255,14 +303,10 @@ pub fn style_native_window(frame: &eframe::Frame) -> bool {
     };
     let hwnd = h.hwnd.get();
     // COLORREF: 0x00BBGGRR
-    let border: u32 = 0x008C_3A46;
+    let border: u32 = 0x0046_3A3C;
+    // SAFETY: érvényes ablakleíró, a paraméterek a hívás idejére élnek.
     unsafe {
-        let r = DwmSetWindowAttribute(
-            hwnd,
-            DWMWA_WINDOW_CORNER_PREFERENCE,
-            &DWMWCP_ROUND as *const u32 as *const _,
-            4,
-        );
+        let r = DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &DWMWCP_ROUND as *const u32 as *const _, 4);
         if r != 0 {
             log::debug!("DWM sarok beállítás nem támogatott ({r:#x})");
             return false;

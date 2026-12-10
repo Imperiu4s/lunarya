@@ -13,13 +13,12 @@ mod app;
 mod payload;
 mod setup;
 
-/// A launcher arculata (színek, betűk, csillagos háttér, gombok) – közös forrás.
+/// A telepítő arculata (színek, betűk, csillagos háttér, gombok). A launcher felülete
+/// azóta saját, témázható rendszerre váltott; a telepítő ezt a kis, önálló változatot használja.
 mod ui {
     #[allow(dead_code)]
-    #[path = "../../../src/ui/theme.rs"]
     pub mod theme;
     #[allow(dead_code)]
-    #[path = "../../../src/ui/widgets.rs"]
     pub mod widgets;
 }
 
