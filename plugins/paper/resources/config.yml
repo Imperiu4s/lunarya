@@ -1,0 +1,29 @@
+# Lunarya Paper-plugin beállításai
+
+# A Lunarya Központ címe (ez jelenik meg a kirúgási üzenetekben is)
+center-url: "https://kozpont.lunarya.hu"
+
+# Szerverkulcs a Központból. Készíts egyet a Központ szerverén:
+#   npm run cli -- server-key
+# majd írd be a Központ .env fájljában a SERVER_API_KEYS sorába ÉS ide.
+server-key: ""
+
+# Ennek a szervernek a neve. A boltban egy termék parancsait egy adott szerverre is
+# korlátozhatod ("server": "survival"); a "*" bármelyik szerveren lefut.
+server-name: "survival"
+
+auth:
+  # Belépés-ellenőrzés (csak Lunarya klienssel, Központ-fiókkal lehet fellépni):
+  #   auto = bekapcsol, ha a szerver NEM proxy (Velocity/BungeeCord) mögött fut
+  #   on   = mindig bekapcsolva
+  #   off  = kikapcsolva (proxy mögött a Velocity-plugin ellenőriz)
+  # Proxy nélkül a server.properties-ben online-mode=false kell.
+  mode: auto
+  # Ha a Központ nem érhető el: false = senki sem léphet be (ajánlott)
+  allow-when-center-down: false
+
+deliveries:
+  # Milyen gyakran kérje le a vásárlásokat a Központtól (másodperc)
+  poll-seconds: 15
+  # Üzenet a játékosnak, amikor megérkezik a csomagja
+  notify: true

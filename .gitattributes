@@ -1,0 +1,10 @@
+# Linuxon futó szkriptek: mindig LF sorvég
+*.sh text eol=lf
+deploy/** text eol=lf
+# Bináris fájlok
+*.jar binary
+*.exe binary
+*.ico binary
+*.png binary
+*.webp binary
+*.jpg binary

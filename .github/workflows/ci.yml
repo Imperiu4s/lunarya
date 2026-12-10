@@ -1,0 +1,65 @@
+# Minden pushnál és pull requestnél: fordítás és tesztek.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  launcher:
+    name: Launcher és telepítő (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Tesztek
+        run: cargo test --release -p lunarya-launcher
+      - name: Launcher + telepítő (a kliensmod a tárolóban lévő assets/lunarya-client.jar)
+        run: python build_all.py --skip-mod
+
+  plugins:
+    name: Szerverpluginok
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/cache@v4
+        with:
+          path: plugins/.cache
+          key: plugin-libs-${{ hashFiles('plugins/build.py') }}
+      - run: python3 plugins/build.py
+
+  kozpont:
+    name: Központ (tesztek + felület)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Szerver tesztjei
+        working-directory: kozpont/server
+        run: npm ci && npm test
+      - name: Felület fordítása
+        working-directory: kozpont/web
+        run: npm ci && npm run build
+
+  weboldal:
+    name: Weboldal (lunarya.hu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fordítás
+        working-directory: weboldal
+        run: npm ci && npm run build

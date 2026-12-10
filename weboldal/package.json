@@ -1,0 +1,26 @@
+{
+  "name": "lunarya-weboldal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Lunarya Minecraft-szerver nyilvános weboldala (lunarya.hu).",
+  "author": "Imperiu4s és Noemi",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}

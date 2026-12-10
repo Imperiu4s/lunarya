@@ -1,0 +1,28 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "hu.lunarya.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "ConnectionMixin",
+    "FramerateLimitTrackerMixin",
+    "GameRendererMixin",
+    "GuiMixin",
+    "HudMixin",
+    "IconSetMixin",
+    "InventoryScreenMixin",
+    "KeyboardHandlerMixin",
+    "LightmapMixin",
+    "LivingEntityRendererMixin",
+    "LoadingOverlayMixin",
+    "LogoTextureMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "OptionsMixin",
+    "PlayerInfoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -1,0 +1,51 @@
+# Kiadás: egy v* címke (pl. v1.0.1) feltöltésekor elkészül a GitHub-kiadás.
+# A Központ (GITHUB_REPO) innen ajánlja fel a frissítést a launchereknek.
+name: Kiadás
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: A címke és a Cargo.toml verziója egyezik?
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "A címke (${{ github.ref_name }}) és a Cargo.toml verziója ($v) eltér." }
+
+      - name: Launcher + telepítő
+        run: python build_all.py --skip-mod
+
+      - name: Pluginok
+        run: python plugins/build.py
+
+      - name: Ellenőrzőösszeg és kiadás
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Copy-Item target/release/LunaryaLauncher.exe dist/LunaryaLauncher.exe
+          $hash = (Get-FileHash dist/LunaryaLauncher.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path dist/LunaryaLauncher.exe.sha256 -Value "$hash  LunaryaLauncher.exe" -NoNewline -Encoding ascii
+          $notes = "Lunarya ${{ github.ref_name }} – Imperiu4s és Noemi`n`nTelepítő: LunaryaSetup.exe. A már telepített launcherek maguktól frissülnek.`n`nsha256: $hash"
+          gh release create "${{ github.ref_name }}" `
+            dist/LunaryaSetup.exe dist/LunaryaLauncher.exe dist/LunaryaLauncher.exe.sha256 `
+            (Get-ChildItem dist/plugins/*.jar).FullName `
+            --title "Lunarya ${{ github.ref_name }}" --notes "$notes"

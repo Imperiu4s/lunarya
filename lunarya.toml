@@ -1,0 +1,130 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Lunarya Launcher – szerver- és kliensbeállítások
+#
+#  Ezt a fájlt a launcher fordításkor beépíti magába.
+#  Ha a [remote] config_url ki van töltve, a launcher induláskor onnan
+#  is letölti ezt a fájlt, így újrafordítás nélkül frissítheted
+#  (verzió, hírek, modlista).
+# ─────────────────────────────────────────────────────────────────────
+
+[server]
+name = "Lunarya"
+address = "node.solaryn.hu"
+port = 25590
+
+[game]
+# "auto" = a legújabb Minecraft kiadás, amit a Fabric és a Sodium is támogat.
+# Ha a szerver egy fix verzión fut, írd be azt, pl.: minecraft_version = "1.21.4"
+minecraft_version = "auto"
+# Az "auto" ennél újabbat nem választ. A szerver (Velocity) jelenleg
+# 1.16.5 – 26.3 között fogad klienseket; ha újabbat is enged, emeld meg.
+max_version = "26.3"
+# "auto" = a legfrissebb stabil Fabric Loader
+fabric_loader = "auto"
+
+[remote]
+# Opcionális: egy nyilvános URL, ahonnan a launcher ennek a fájlnak a
+# friss változatát tölti le (pl. GitHub raw link). Üresen hagyva kikapcsolva.
+config_url = ""
+
+[center]
+# A Lunarya Központ címe (fiókok, bolt, skinek, ticketek). Itt regisztrálnak a játékosok,
+# és a launcherbe is az itt létrehozott fiókkal lehet belépni. Innen jön a launcher
+# frissítése is. (A nyilvános weboldal külön van: https://lunarya.hu)
+url = "https://kozpont.lunarya.hu"
+
+[discord]
+# A Discord-állapothoz (Rich Presence) kell egy Discord-alkalmazás azonosítója
+# (discord.com/developers → New Application → Application ID). Üresen kikapcsolva.
+app_id = ""
+
+# ── Hírek a launcher kezdőlapján ─────────────────────────────────────
+[[news]]
+title = "Üdv a Lunarya kliensben!"
+date = "2026-12-08"
+body = "A kliens automatikusan letölti és naprakészen tartja a játékot és az összes optimalizáló modot. Csak nyomd meg a JÁTÉK gombot!"
+
+[[news]]
+title = "Maximális FPS, minimális akadás"
+date = "2026-12-08"
+body = "Sodium renderelő, Lithium játéklogika, ScalableLux fénymotor, Krypton hálózat és hangolt Java beállítások – a gépedhez igazítva."
+
+# ── Optimalizáló modok (Modrinth azonosítók) ─────────────────────────
+# required = true  → kötelező, nem kapcsolható ki
+# required = false → a Beállításokban ki-be kapcsolható
+# A launcher mindig a kiválasztott Minecraft verzióhoz illő legfrissebb
+# kiadást tölti le, a függőségekkel együtt.
+
+[[mod]]
+slug = "fabric-api"
+name = "Fabric API"
+info = "Alapkönyvtár, amire a többi mod épül"
+required = true
+
+[[mod]]
+slug = "sodium"
+name = "Sodium"
+info = "Teljesen új renderelőmotor – akár többszörös FPS"
+required = true
+
+[[mod]]
+slug = "sodium-extra"
+name = "Sodium Extra"
+info = "FPS-kijelző és extra grafikai kapcsolók a Sodiumhoz"
+
+[[mod]]
+slug = "lithium"
+name = "Lithium"
+info = "Optimalizált játéklogika, fizika és mesterséges intelligencia"
+
+[[mod]]
+slug = "scalablelux"
+name = "ScalableLux"
+info = "Többszálú fénymotor – gyorsabb chunkbetöltés, kevesebb akadás"
+
+[[mod]]
+slug = "ferrite-core"
+name = "FerriteCore"
+info = "Jelentősen kisebb memóriahasználat"
+
+[[mod]]
+# Az eredeti ModernFix 26.x-hez csak NeoForge-ra jelenik meg; ez a Fabric-változata
+# (ModernFix-mVUS), ugyanazokkal a gyorsításokkal.
+slug = "modernfix-mvus"
+name = "ModernFix"
+info = "Gyorsabb indulás és kevesebb RAM"
+
+[[mod]]
+slug = "immediatelyfast"
+name = "ImmediatelyFast"
+info = "Gyorsabb HUD-, szöveg- és entitásrajzolás"
+
+[[mod]]
+slug = "entityculling"
+name = "Entity Culling"
+info = "Nem rajzolja ki a falak mögötti entitásokat"
+
+[[mod]]
+slug = "moreculling"
+name = "More Culling"
+info = "Még több láthatatlan blokkfelület kihagyása"
+
+[[mod]]
+slug = "better-block-entities"
+name = "Better Block Entities"
+info = "Ládák, táblák, ágyak és harangok sokkal gyorsabb kirajzolása"
+
+[[mod]]
+slug = "krypton"
+name = "Krypton"
+info = "Optimalizált hálózati réteg – kisebb CPU-terhelés szerveren"
+
+[[mod]]
+slug = "fast-ip-ping"
+name = "Fast IP Ping"
+info = "Azonnali szerverlista-frissítés a Többjátékos menüben"
+
+[[mod]]
+slug = "badoptimizations"
+name = "BadOptimizations"
+info = "Sok apró, de összeadódó CPU-optimalizáció"

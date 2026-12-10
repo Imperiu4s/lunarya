@@ -1,0 +1,15 @@
+name: Lunarya
+version: '${version}'
+main: hu.lunarya.paper.LunaryaPaper
+api-version: '1.21'
+description: A Lunarya Központ vásárlásainak kiosztása és a Lunarya kliens ellenőrzése.
+authors: [Imperiu4s, Noemi]
+website: https://lunarya.hu
+commands:
+  lunarya:
+    description: Lunarya plugin (reload, sync)
+    permission: lunarya.admin
+permissions:
+  lunarya.admin:
+    description: A /lunarya parancs használata
+    default: op

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lunarya",
+  "version": "${version}",
+  "name": "Lunarya Kliens",
+  "description": "A Lunarya szerver saját kliense: főmenü egy kattintásos csatlakozással, modulok (FPS, CPS, billentyűk, koordináták, páncél, hatások, nagyítás, futás rögzítése és még több) Jobb Shift menüvel és HUD-szerkesztővel, lila felület, betöltőképernyő és ablakikon.",
+  "authors": [
+    "Imperiu4s",
+    "Noemi"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/lunarya/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "hu.lunarya.client.LunaryaClient"
+    ]
+  },
+  "mixins": [
+    "lunarya.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "java": ">=21"
+  },
+  "recommends": {
+    "fabric-api": "*"
+  }
+}

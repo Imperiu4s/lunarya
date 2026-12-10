@@ -1,0 +1,1 @@
+{"id":"lunarya","name":"Lunarya","version":"${version}","description":"Csak a Lunarya klienssel, a Lunarya Központban regisztrált fiókkal lehet csatlakozni.","url":"https://lunarya.hu","authors":["Imperiu4s","Noemi"],"dependencies":[],"main":"hu.lunarya.velocity.LunaryaVelocity"}

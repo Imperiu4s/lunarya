@@ -1,0 +1,16 @@
+/target
+*.part
+/dist
+/client-mod/build
+/plugins/.cache
+/plugins/build
+__pycache__/
+# A Központ titkai és adatai – SOHA ne kerüljenek fel
+kozpont/server/.env
+kozpont/server/data/
+kozpont/server/data-dev/
+node_modules/
+kozpont/web/dist/
+/.claude/
+/weboldal/dist/
+/weboldal/.env

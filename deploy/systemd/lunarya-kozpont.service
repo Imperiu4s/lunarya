@@ -1,0 +1,31 @@
+# A Lunarya Központ szolgáltatásként (újraindítás után is elindul, összeomláskor újraindul).
+# Telepítés: sudo cp deploy/systemd/lunarya-kozpont.service /etc/systemd/system/
+#            sudo systemctl daemon-reload && sudo systemctl enable --now lunarya-kozpont
+# Napló:     journalctl -u lunarya-kozpont -f
+[Unit]
+Description=Lunarya Kozpont (kozpont.lunarya.hu)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lunarya
+Group=lunarya
+WorkingDirectory=/opt/lunarya/kozpont/server
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/index.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# A Minecraft-szerver mellett ne vegye el a memóriát és a processzort
+MemoryMax=512M
+CPUWeight=50
+Nice=5
+# Védelem: csak a saját adatmappájába írhat
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/lunarya/kozpont/server/data
+
+[Install]
+WantedBy=multi-user.target
