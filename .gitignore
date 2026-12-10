@@ -14,3 +14,7 @@ kozpont/web/dist/
 /.claude/
 /weboldal/dist/
 /weboldal/.env
+# a panel-indító (deploy/panel.js) jelzőfájlja és a panel saját fájljai
+/.lunarya-build
+/bootstrap.js
+/.solaryn-stats.json

@@ -25,6 +25,13 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+# Windows-konzolon (és a GitHub Actions alatt) a kimenet ne akadjon el az ékezeteken és nyilakon
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 CACHE = HERE / ".cache"

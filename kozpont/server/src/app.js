@@ -28,6 +28,26 @@ export function createApp() {
     next();
   });
 
+  // A nyilvános weboldal (lunarya.hu) kiszolgálása a saját címein, ha a weboldal/dist elkészült.
+  const websiteHosts = new Set(config.websiteHosts);
+  if (websiteHosts.size && fs.existsSync(path.join(config.websiteDist, 'index.html'))) {
+    const site = express.Router();
+    const canonical = config.websiteUrl ? new URL(config.websiteUrl).hostname : null;
+    site.use((req, res, next) => {
+      if (canonical && req.hostname !== canonical && req.hostname === `www.${canonical}`) {
+        return res.redirect(301, `${config.websiteUrl}${req.originalUrl}`);
+      }
+      next();
+    });
+    site.use('/assets', express.static(path.join(config.websiteDist, 'assets'), { maxAge: '365d', immutable: true, fallthrough: false }));
+    site.use(express.static(config.websiteDist, { index: false, maxAge: '1d' }));
+    const siteIndex = path.join(config.websiteDist, 'index.html');
+    site.get(/.*/, (_req, res) => res.set('Cache-Control', 'no-cache').sendFile(siteIndex));
+    app.use((req, res, next) =>
+      websiteHosts.has(req.hostname) ? site(req, res, () => res.status(404).type('text').send('Nem található.')) : next(),
+    );
+  }
+
   // A Tebex webhook aláírását a nyers törzsön kell ellenőrizni, ezért ez a JSON-feldolgozás előtt jön.
   app.post('/api/tebex/webhook', express.raw({ type: '*/*', limit: '256kb' }), (req, res) => {
     const raw = req.body instanceof Buffer ? req.body : Buffer.alloc(0);

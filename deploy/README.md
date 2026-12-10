@@ -13,10 +13,60 @@ MC-cím:port ───────▶│ Velocity / Paper  ── pluginok ─�
 
 | Fájl | Mire való |
 |---|---|
-| `nginx/lunarya.conf` | a két oldal nginx-beállítása (weboldal + Központ) |
+| `panel.js` | indító a Pterodactyl-panel NodeJS-szerveréhez (letöltés, fordítás, indítás) |
+| `nginx/lunarya-panel.conf` | HTTPS a panelszerver elé (a node gépén) |
+| `nginx/lunarya.conf` | a két oldal nginx-beállítása saját gépen (weboldal + Központ) |
 | `systemd/lunarya-kozpont.service` | a Központ szolgáltatásként, memóriakorláttal a Minecraft mellett |
 | `update.sh` | frissítés a GitHubról (letöltés + mindkét oldal fordítása) |
 | `backup.sh` | napi mentés a Központ adatbázisáról és a feltöltött skinekről |
+
+Két mód van: **(A) Pterodactyl-panelen** (a Lunarya jelenleg így fut, a Solaryn-panelen) vagy
+**(B) saját Linux-gépen** nginx-szel és systemd-vel.
+
+## (A) Telepítés a Pterodactyl-panelre (Solaryn)
+
+| Panelszerver | Mi fut rajta |
+|---|---|
+| **Lunarya NodeJS** (`node.solaryn.hu:25600`) | a Központ **és** a weboldal, egy Node.js-folyamatban (a kért cím alapján válaszol) |
+| **Lunarya Velocity** (`node.solaryn.hu:25590`) | a Velocity-plugin (`LunaryaVelocity-*.jar`) |
+| **Lunarya Lobby** és a többi Paper-szerver | a Paper-plugin (`LunaryaPaper-*.jar`) – a bolti vásárlások kiosztásához |
+
+**NodeJS-szerver**
+
+1. *Startup*: Docker image **Nodejs 24**, `MAIN FILE` = `bootstrap.js`, `AUTO UPDATE` bekapcsolva.
+2. *Fájlok → Új fájl* `bootstrap.js` néven, ezzel a tartalommal (csak egyszer kell):
+   ```js
+   const { execSync } = require('node:child_process');
+   const fs = require('node:fs');
+   if (!fs.existsSync('.git')) {
+     const git = (c) => execSync(`git ${c}`, { stdio: 'inherit' });
+     git('init -q');
+     git('remote add origin https://github.com/Imperiu4s/lunarya.git');
+     git('fetch -q origin main');
+     git('checkout -q -f -B main origin/main');
+     git('branch -q --set-upstream-to=origin/main main');
+   }
+   require('./deploy/panel.js');
+   ```
+3. Indítsd el. Az első indítás letölti a kódot a GitHubról, lefordítja a Központ felületét és a
+   weboldalt (pár perc), majd elindul. Minden újraindításkor a panel `git pull`-t futtat, és ha
+   jött új verzió, a [`panel.js`](panel.js) újrafordít.
+4. A beállítások a `kozpont/server/.env` fájlban vannak (minta: `.env.example`). A portot nem kell
+   megadni: a panel a kiosztott portot (`SERVER_PORT`) adja át.
+5. A *Konzol* fülön parancsokat adhatsz a Központnak: `help`, `admin <játékosnév>`,
+   `server-key`, `credits <név> <összeg>`, `seed`, `stats`.
+
+**HTTPS a domainekhez**: a node gépén (ahol a panel nginx-e is fut) a
+[`nginx/lunarya-panel.conf`](nginx/lunarya-panel.conf) továbbítja a `lunarya.hu`, `www.lunarya.hu`
+és `kozpont.lunarya.hu` címet a 25600-as portra, a `certbot` pedig HTTPS-t ad hozzájuk. Ezután a
+`.env`-ben: `PUBLIC_URL=https://kozpont.lunarya.hu`, `TRUST_PROXY=loopback,uniquelocal`.
+
+**Velocity**: a `LunaryaVelocity-*.jar`-t töltsd fel a *Fájlok → plugins* mappába, indítsd újra,
+majd a `plugins/lunarya/config.properties`-ben add meg a `server-key`-t (a Központ konzolján a
+`server-key` paranccsal kapod, és a Központ `.env`-jének `SERVER_API_KEYS` sorába is ugyanez kerül).
+**Figyelem:** amint a plugin fut, a proxyra csak Lunarya klienssel és Központ-fiókkal lehet belépni.
+
+## (B) Saját Linux-gép (nginx + systemd)
 
 A lépések Ubuntu 22.04/24.04-re és Debian 12-re szólnak, `sudo` joggal.
 

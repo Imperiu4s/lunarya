@@ -48,15 +48,25 @@ function origins(v, fallback) {
   return [...out];
 }
 
+function hosts(originList, exclude) {
+  const skip = new URL(exclude).hostname;
+  return [...new Set(originList.map((o) => new URL(o).hostname))].filter((h) => h !== skip);
+}
+
 export const config = {
   root,
-  port: Number(env.PORT || 8080),
+  // A Pterodactyl-panel a kiosztott portot SERVER_PORT-ban adja át
+  port: Number(env.SERVER_PORT || env.PORT || 8080),
   host: env.HOST || '0.0.0.0',
   publicUrl,
   websiteUrl,
   corsOrigins: origins(env.CORS_ORIGINS, websiteUrl),
   dataDir: path.resolve(root, env.DATA_DIR || 'data'),
   webDist: path.resolve(root, env.WEB_DIST || '../web/dist'),
+  // A nyilvános weboldalt (weboldal/dist) is kiszolgálhatja ugyanez a folyamat a weboldal
+  // címein (WEBSITE_URL, CORS_ORIGINS) – így nem kell külön webszerver (pl. a panelen).
+  websiteDist: path.resolve(root, env.WEBSITE_DIST || '../../weboldal/dist'),
+  websiteHosts: bool(env.SERVE_WEBSITE, true) ? hosts(origins(env.CORS_ORIGINS, websiteUrl), publicUrl) : [],
   cookieSecure: bool(env.COOKIE_SECURE, publicUrl.startsWith('https://')),
   trustProxy: env.TRUST_PROXY || 'loopback',
   smtp: {

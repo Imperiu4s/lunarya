@@ -18,7 +18,12 @@ Object.assign(process.env, {
   TEBEX_PACKAGES: '111:1000,222:5000',
   REQUIRE_EMAIL_VERIFICATION: 'false',
   WEB_DIST: path.join(dataDir, 'nincs-web'),
+  WEBSITE_DIST: path.join(dataDir, 'weboldal'),
 });
+
+fs.mkdirSync(path.join(dataDir, 'weboldal', 'assets'), { recursive: true });
+fs.writeFileSync(path.join(dataDir, 'weboldal', 'index.html'), '<!doctype html><title>Lunarya weboldal</title>');
+fs.writeFileSync(path.join(dataDir, 'weboldal', 'assets', 'app.js'), 'console.log(1)');
 
 const { openDb, closeDb, q } = await import('../src/db.js');
 const { createApp } = await import('../src/app.js');
@@ -164,6 +169,38 @@ test('a különálló weboldal (CORS) csak a nyilvános adatokat olvashatja', as
 
   r = await get('/api/news/999999', 'http://weboldal.test');
   assert.equal(r.status, 404);
+});
+
+test('a weboldalt a saját címén ugyanez a folyamat szolgálja ki', async () => {
+  const { request } = await import('node:http');
+  const get = (url, host) =>
+    new Promise((resolve, reject) => {
+      const req = request(base + url, { headers: { Host: host } }, (res) => {
+        let body = '';
+        res.on('data', (c) => (body += c));
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
+      });
+      req.on('error', reject);
+      req.end();
+    });
+
+  let r = await get('/', 'weboldal.test');
+  assert.equal(r.status, 200);
+  assert.match(r.body, /Lunarya weboldal/);
+  r = await get('/hirek/5', 'weboldal.test');
+  assert.match(r.body, /Lunarya weboldal/, 'egyoldalas alkalmazás: minden útvonal az index.html');
+  r = await get('/assets/app.js', 'weboldal.test');
+  assert.equal(r.status, 200);
+  assert.match(r.headers['cache-control'], /immutable/);
+  r = await get('/assets/nincs.js', 'weboldal.test');
+  assert.equal(r.status, 404);
+  r = await get('/rolunk', 'www.weboldal.test');
+  assert.equal(r.status, 404, 'a www csak akkor irányít át, ha a CORS-listában is szerepel');
+
+  // a Központ címén továbbra is a Központ válaszol
+  r = await get('/api/site', 'kozpont.test');
+  assert.equal(r.status, 200);
+  assert.equal(JSON.parse(r.body).centerUrl, 'http://kozpont.test');
 });
 
 test('launcher-bejelentkezés és szerverre csatlakozás igazolása', async () => {
