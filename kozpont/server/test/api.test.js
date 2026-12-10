@@ -309,6 +309,65 @@ test('vásárlás kreditből, kiosztás a szerveren, névváltás', async () => 
   assert.equal(r.status, 402, 'nincs elég kredit');
 });
 
+test('kreditek kezelése a szerverről (a játékosnak nem kell fent lennie)', async () => {
+  const id = (name) => q.get('SELECT id FROM users WHERE username = ?', name).id;
+  const start = q.get("SELECT credits FROM users WHERE username = 'Bob'").credits;
+
+  let r = await server_('POST', '/api/server/credits', { username: 'bob', action: 'give', amount: 500, reason: 'eseménynyeremény', actor: 'Alicia' });
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  assert.deepEqual(r.json, { ok: true, username: 'Bob', credits: start + 500, change: 500 });
+  const last = q.get('SELECT * FROM credit_transactions WHERE user_id = ? ORDER BY id DESC LIMIT 1', id('Bob'));
+  assert.equal(last.amount, 500);
+  assert.equal(last.reason, 'Jóváírás a szerveren (lobby, Alicia): eseménynyeremény');
+  assert.equal(last.ref, 'server:lobby');
+  assert.equal(last.actor_id, id('Alicia'));
+
+  r = await server_('POST', '/api/server/credits', { username: 'Bob', action: 'take', amount: start + 501 });
+  assert.equal(r.status, 402, 'többet nem lehet levonni, mint amennyi van');
+  assert.equal(r.json.credits, start + 500);
+  r = await server_('POST', '/api/server/credits', { username: 'Bob', action: 'take', amount: 200 });
+  assert.equal(r.json.credits, start + 300);
+  assert.equal(r.json.change, -200);
+  r = await server_('POST', '/api/server/credits', { username: 'Bob', action: 'set', amount: 42 });
+  assert.equal(r.json.credits, 42);
+  assert.equal(r.json.change, 42 - (start + 300));
+  const count = q.get('SELECT COUNT(*) AS n FROM credit_transactions WHERE user_id = ?', id('Bob')).n;
+  r = await server_('POST', '/api/server/credits', { username: 'Bob', action: 'set', amount: 42 });
+  assert.equal(r.json.change, 0);
+  assert.equal(q.get('SELECT COUNT(*) AS n FROM credit_transactions WHERE user_id = ?', id('Bob')).n, count, 'változás nélkül nincs új tétel');
+  assert.ok(q.get("SELECT 1 FROM audit_log WHERE action = 'server.credits' AND target = ?", String(id('Bob'))));
+
+  r = await server_('POST', '/api/server/credits', { username: 'Nincs_Ilyen', action: 'give', amount: 1 });
+  assert.equal(r.status, 404);
+  for (const bad of [
+    { username: 'Bob', action: 'give', amount: 0 },
+    { username: 'Bob', action: 'give', amount: -5 },
+    { username: 'Bob', action: 'give', amount: 1.5 },
+    { username: 'Bob', action: 'give', amount: 10_000_001 },
+    { username: 'Bob', action: 'lop', amount: 5 },
+    { username: 'a b', action: 'give', amount: 5 },
+  ]) {
+    r = await server_('POST', '/api/server/credits', bad);
+    assert.equal(r.status, 400, JSON.stringify(bad));
+  }
+  r = await anon('POST', '/api/server/credits', { username: 'Bob', action: 'give', amount: 5 });
+  assert.equal(r.status, 401, 'szerverkulcs nélkül tilos');
+  assert.equal(q.get("SELECT credits FROM users WHERE username = 'Bob'").credits, 42);
+
+  r = await server_('GET', '/api/server/credits?names=bob,ALICIA,nincs_ilyen,rossz%20nev');
+  assert.equal(r.status, 200);
+  const balances = Object.fromEntries(r.json.balances.map((b) => [b.username, b.credits]));
+  assert.deepEqual(Object.keys(balances).sort(), ['Alicia', 'Bob']);
+  assert.equal(balances.Bob, 42);
+
+  r = await server_('GET', '/api/server/credits/top?limit=5');
+  const top = r.json.top;
+  assert.ok(top.length >= 2);
+  assert.ok(top.every((t, i) => i === 0 || top[i - 1].credits >= t.credits), 'csökkenő sorrend');
+  r = await anon('GET', '/api/server/credits/top');
+  assert.equal(r.status, 401);
+});
+
 test('ticket nyitása, válasz a csapattól, lezárás', async () => {
   let r = await alice('POST', '/api/tickets', { category: 'payment', subject: 'Nem jött meg a rang', message: 'Megvettem a VIP-et, de nem kaptam meg.' });
   assert.equal(r.status, 201, JSON.stringify(r.json));

@@ -38,8 +38,12 @@ CACHE = HERE / ".cache"
 BUILD = HERE / "build"
 DIST = PROJECT / "dist" / "plugins"
 REPO = "https://repo.papermc.io/repository/maven-public"
+# Ami nincs a PaperMC tárolójában, annak a saját hivatalos tárolója (csoport → tároló).
+REPOS = {
+    "me.clip": "https://repo.extendedclip.com/releases",  # PlaceholderAPI
+}
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 JAVA_RELEASE = "21"
 
 # A fordításhoz szükséges könyvtárak (futáskor a szerver adja őket, a jarba nem kerülnek bele).
@@ -74,6 +78,8 @@ LIBS = {
         "org.apache.logging.log4j:log4j-api:2.26.0",
         "org.slf4j:slf4j-api:2.0.17",
         "com.mojang:brigadier:1.3.11",
+        # nem kötelező a szerveren: ha fent van, a %lunarya_kredit% helyőrző működik
+        "me.clip:placeholderapi:2.12.3",
     ],
 }
 
@@ -89,7 +95,8 @@ def artifact(coord: str) -> Path:
     target = CACHE / f"{name}-{version}.jar"
     if target.exists():
         return target
-    base = f"{REPO}/{group.replace('.', '/')}/{name}/{version}/{name}-{version}.jar"
+    repo = REPOS.get(group, REPO)
+    base = f"{repo}/{group.replace('.', '/')}/{name}/{version}/{name}-{version}.jar"
     print(f"  letöltés: {name} {version}")
     data = fetch(base)
     expected = fetch(base + ".sha1").decode().split()[0].strip().lower()

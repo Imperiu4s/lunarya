@@ -3,7 +3,8 @@ import { Router } from 'express';
 import { config } from '../config.js';
 import { q, tx, now } from '../db.js';
 import { serverKey } from '../auth.js';
-import { fail, limit, USERNAME_RE } from '../util.js';
+import { addCredits } from '../store.js';
+import { audit, fail, int, limit, text, USERNAME_RE } from '../util.js';
 
 export const gameRouter = Router();
 export const serverRouter = Router();
@@ -99,6 +100,75 @@ serverRouter.get('/user/:username', (req, res) => {
   const u = q.get('SELECT * FROM users WHERE username_lower = ?', String(req.params.username).toLowerCase());
   if (!u) return res.status(404).json({ ok: false });
   res.json({ ok: true, uuid: u.uuid, username: u.username, banned: Boolean(u.banned), rank: u.rank, role: u.role });
+});
+
+// ── Kreditek a szerverről (a pluginok /kredit parancsa és helyőrzője) ──
+// A játékosnak nem kell fent lennie: a Központ név alapján kezeli a fiókot.
+
+const CREDIT_MAX = 10_000_000;
+const CREDIT_ACTIONS = { give: 'Jóváírás', take: 'Levonás', set: 'Egyenleg beállítása' };
+
+function nameList(raw, max) {
+  return [
+    ...new Set(
+      String(raw || '')
+        .split(',')
+        .map((s) => s.trim().toLowerCase())
+        .filter((s) => USERNAME_RE.test(s)),
+    ),
+  ].slice(0, max);
+}
+
+/** Egyenlegek név szerint: ?names=a,b,c (a nem létező nevek kimaradnak). */
+serverRouter.get('/credits', (req, res) => {
+  const names = nameList(req.query.names, 200);
+  if (!names.length) return res.json({ balances: [] });
+  const rows = q.all(`SELECT username, credits FROM users WHERE username_lower IN (${names.map(() => '?').join(',')})`, ...names);
+  res.json({ balances: rows.map((r) => ({ username: r.username, credits: r.credits })) });
+});
+
+/** A legtöbb kredittel rendelkező (nem kitiltott) játékosok. */
+serverRouter.get('/credits/top', (req, res) => {
+  const n = Math.min(Math.max(Number.parseInt(req.query.limit, 10) || 10, 1), 50);
+  const rows = q.all(
+    'SELECT username, credits FROM users WHERE banned = 0 AND credits > 0 ORDER BY credits DESC, username_lower LIMIT ?',
+    n,
+  );
+  res.json({ top: rows.map((r) => ({ username: r.username, credits: r.credits })) });
+});
+
+/**
+ * Kredit jóváírása, levonása vagy beállítása.
+ * Törzs: { username, action: give|take|set, amount, reason?, actor? }
+ * A változás a játékos kredittörténetében is megjelenik (melyik szerveren, ki végezte).
+ */
+serverRouter.post('/credits', (req, res) => {
+  const username = String(req.body?.username || '').trim();
+  if (!USERNAME_RE.test(username)) fail(400, 'Érvénytelen játékosnév.');
+  const action = String(req.body?.action || '');
+  if (!CREDIT_ACTIONS[action]) fail(400, 'Ismeretlen művelet (give, take, set).');
+  const amount = int(req.body?.amount, { min: action === 'set' ? 0 : 1, max: CREDIT_MAX, name: 'Az összeg' });
+  const note = req.body?.reason ? text(req.body.reason, { max: 100, name: 'Az indok' }) : '';
+  const actorName = String(req.body?.actor || '').trim().slice(0, 32) || 'konzol';
+  const actor = USERNAME_RE.test(actorName) ? q.get('SELECT id FROM users WHERE username_lower = ?', actorName.toLowerCase()) : null;
+
+  const result = tx(() => {
+    const u = q.get('SELECT id, username, credits FROM users WHERE username_lower = ?', username.toLowerCase());
+    if (!u) fail(404, `Nincs ilyen Lunarya-fiók: ${username}`);
+    const change = action === 'give' ? amount : action === 'take' ? -amount : amount - u.credits;
+    if (action === 'take' && u.credits < amount) {
+      fail(402, `${u.username} egyenlege csak ${u.credits} kredit.`, { code: 'credits', credits: u.credits });
+    }
+    if (u.credits + change > CREDIT_MAX) fail(400, `Az egyenleg legfeljebb ${CREDIT_MAX} kredit lehet.`);
+    if (change === 0) return { u, change, credits: u.credits };
+    const reason = `${CREDIT_ACTIONS[action]} a szerveren (${req.serverName}, ${actorName})${note ? `: ${note}` : ''}`;
+    const credits = addCredits(u.id, change, reason.slice(0, 200), { ref: `server:${req.serverName}`, actorId: actor?.id ?? null });
+    return { u, change, credits };
+  });
+  if (result.change !== 0) {
+    audit(req, 'server.credits', result.u.id, { action, amount, change: result.change, server: req.serverName, actor: actorName, note }, actor?.id ?? null);
+  }
+  res.json({ ok: true, username: result.u.username, credits: result.credits, change: result.change });
 });
 
 // ── Nyilvános profilok (a kliens ezekből rajzolja a skineket és köpenyeket) ──

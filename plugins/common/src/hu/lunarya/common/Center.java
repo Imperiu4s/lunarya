@@ -14,8 +14,10 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Matcher;
@@ -117,6 +119,95 @@ public final class Center {
                         .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8)).build(),
                 HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         if (res.statusCode() != 200) throw new IllegalStateException("HTTP " + res.statusCode() + ": " + res.body());
+    }
+
+    // ── Kreditek ──────────────────────────────────────────────────────
+    // A Központ név alapján kezeli a fiókot, ezért offline játékosnak is lehet adni/elvenni.
+
+    /** Egy játékos egyenlege (a név a Központ szerinti, pontos írásmóddal). */
+    public record Balance(String username, long credits) {}
+
+    /** Egy kreditművelet eredménye: az új egyenleg és a tényleges változás. */
+    public record CreditChange(String username, long credits, long change) {}
+
+    /** A Központ által elutasított kérés (pl. nincs ilyen fiók, nincs elég kredit). */
+    public static final class CenterException extends RuntimeException {
+        private final int status;
+
+        public CenterException(int status, String message) {
+            super(message);
+            this.status = status;
+        }
+
+        public int status() {
+            return status;
+        }
+    }
+
+    /** Egyenlegek név szerint; a kulcs a kisbetűs név, a nem létező fiókok kimaradnak. */
+    public CompletableFuture<Map<String, Balance>> credits(Collection<String> names) {
+        List<String> valid = names.stream().filter(n -> n != null && USERNAME.matcher(n).matches())
+                .map(n -> n.toLowerCase(Locale.ROOT)).distinct().limit(200).toList();
+        if (valid.isEmpty()) return CompletableFuture.completedFuture(Map.of());
+        return send(request("/api/server/credits?names=" + enc(String.join(",", valid))).GET().build()).thenApply(o -> {
+            Map<String, Balance> out = new LinkedHashMap<>();
+            if (o.get("balances") instanceof JsonArray arr) {
+                for (JsonElement e : arr) {
+                    JsonObject b = e.getAsJsonObject();
+                    String name = str(b, "username");
+                    if (name != null) out.put(name.toLowerCase(Locale.ROOT), new Balance(name, b.get("credits").getAsLong()));
+                }
+            }
+            return out;
+        });
+    }
+
+    /**
+     * Kredit jóváírása ({@code give}), levonása ({@code take}) vagy beállítása ({@code set}).
+     *
+     * @param actor  aki a parancsot kiadta (játékosnév vagy "konzol") – a kredittörténetben látszik
+     * @param reason nem kötelező indok
+     */
+    public CompletableFuture<CreditChange> changeCredits(String username, String action, long amount, String reason, String actor) {
+        if (username == null || !USERNAME.matcher(username).matches()) {
+            return CompletableFuture.failedFuture(new CenterException(400, "Érvénytelen játékosnév."));
+        }
+        JsonObject body = new JsonObject();
+        body.addProperty("username", username);
+        body.addProperty("action", action);
+        body.addProperty("amount", amount);
+        if (reason != null && !reason.isBlank()) body.addProperty("reason", reason.trim());
+        if (actor != null) body.addProperty("actor", actor);
+        HttpRequest req = request("/api/server/credits")
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
+                .build();
+        return send(req).thenApply(o -> new CreditChange(str(o, "username"), o.get("credits").getAsLong(), o.get("change").getAsLong()));
+    }
+
+    /** A legtöbb kredittel rendelkező játékosok. */
+    public CompletableFuture<List<Balance>> topCredits(int limit) {
+        return send(request("/api/server/credits/top?limit=" + Math.max(1, Math.min(limit, 50))).GET().build()).thenApply(o -> {
+            List<Balance> out = new ArrayList<>();
+            if (o.get("top") instanceof JsonArray arr) {
+                for (JsonElement e : arr) {
+                    JsonObject b = e.getAsJsonObject();
+                    out.add(new Balance(str(b, "username"), b.get("credits").getAsLong()));
+                }
+            }
+            return out;
+        });
+    }
+
+    /** Kérés küldése; nem 200-as válasznál a Központ hibaüzenetével {@link CenterException}-t dob. */
+    private CompletableFuture<JsonObject> send(HttpRequest req) {
+        return http.sendAsync(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)).thenApply(res -> {
+            JsonObject o = parse(res.body());
+            if (res.statusCode() == 200) return o;
+            if (res.statusCode() == 401) throw new CenterException(401, "A Központ elutasította a szerverkulcsot (server-key).");
+            String error = str(o, "error");
+            throw new CenterException(res.statusCode(), error != null ? error : "A Központ hibát adott: HTTP " + res.statusCode());
+        });
     }
 
     private HttpRequest.Builder request(String path) {

@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Lunarya Paper-plugin.
  * <ul>
  *   <li>A Központban vásárolt termékek parancsait futtatja (rangok, csomagok, névváltás…).</li>
+ *   <li>Kreditkezelés a játékban ({@code /kredit}), offline játékosoknak is, és PlaceholderAPI-helyőrző.</li>
  *   <li>Ha a szerver proxy (Velocity) nélkül fut, itt ellenőrzi, hogy a játékos a Lunarya
  *       klienssel és Központ-fiókkal csatlakozik-e. Proxy mögött ezt a Velocity-plugin végzi.</li>
  * </ul>
@@ -41,18 +42,40 @@ public final class LunaryaPaper extends JavaPlugin implements Listener {
     private BukkitTask pollTask;
     private final AtomicBoolean polling = new AtomicBoolean();
     private volatile long lastError;
+    private Credits credits;
+    private boolean placeholders;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        reload();
+        credits = new Credits(this);
+        var kredit = getCommand("kredit");
+        if (kredit != null) {
+            kredit.setExecutor(credits);
+            kredit.setTabCompleter(credits);
+        }
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(credits, this);
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            try {
+                placeholders = CreditPlaceholders.hook(this, credits);
+            } catch (Throwable t) {
+                getLogger().warning("A PlaceholderAPI-helyőrzők regisztrálása nem sikerült: " + t);
+            }
+        }
+        reload();
         getLogger().info("Lunarya plugin elindult. Készítők: Imperiu4s és Noemi");
     }
 
     @Override
     public void onDisable() {
         if (pollTask != null) pollTask.cancel();
+        if (credits != null) credits.stop();
+    }
+
+    /** Az aktuális Központ-kapcsolat (a /lunarya reload után az új beállításokkal). */
+    Center center() {
+        return center;
     }
 
     private void reload() {
@@ -84,6 +107,11 @@ public final class LunaryaPaper extends JavaPlugin implements Listener {
         if (pollTask != null) pollTask.cancel();
         long every = Math.max(5, getConfig().getLong("deliveries.poll-seconds", 15)) * 20L;
         pollTask = getServer().getScheduler().runTaskTimer(this, this::poll, 100L, every);
+
+        if (placeholders) {
+            credits.startCaching(getConfig().getLong("credits.refresh-seconds", 30));
+            getLogger().info("Kredit-helyőrzők: %lunarya_kredit%, %lunarya_kredit_raw% (PlaceholderAPI).");
+        }
     }
 
     /** Velocity- vagy BungeeCord-továbbítás be van-e kapcsolva (ilyenkor a proxy ellenőriz). */
@@ -210,7 +238,8 @@ public final class LunaryaPaper extends JavaPlugin implements Listener {
         sender.sendMessage(Component.text("Lunarya " + getPluginMeta().getVersion() + " – Imperiu4s és Noemi", NamedTextColor.LIGHT_PURPLE));
         sender.sendMessage(Component.text("Központ: " + site + (center.configured() ? "" : " (nincs server-key!)"), NamedTextColor.GRAY));
         sender.sendMessage(Component.text("Belépés-ellenőrzés: " + (authEnabled ? "be" : "ki"), NamedTextColor.GRAY));
-        sender.sendMessage(Component.text("/lunarya reload | sync", NamedTextColor.GRAY));
+        sender.sendMessage(Component.text("Kredit-helyőrzők: " + (placeholders ? "be (%lunarya_kredit%)" : "ki (nincs PlaceholderAPI)"), NamedTextColor.GRAY));
+        sender.sendMessage(Component.text("/lunarya reload | sync   ·   /kredit", NamedTextColor.GRAY));
         return true;
     }
 }

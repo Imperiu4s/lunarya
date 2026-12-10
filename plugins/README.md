@@ -5,7 +5,7 @@ Készítők: **Imperiu4s** és **Noemi**
 | Plugin | Hova | Feladat |
 |---|---|---|
 | `LunaryaVelocity-*.jar` | a Velocity proxy `plugins` mappájába | csak a **Lunarya klienssel**, a **Központban regisztrált fiókkal** lehet fellépni; a játékos UUID-ja a Központból jön (névváltás után is ugyanaz) |
-| `LunaryaPaper-*.jar` | minden Paper szerver `plugins` mappájába | a Központban vásárolt termékek **kiosztása** (parancsok futtatása); proxy nélküli szervernél a belépés ellenőrzése is |
+| `LunaryaPaper-*.jar` | minden Paper szerver `plugins` mappájába | a Központban vásárolt termékek **kiosztása** (parancsok futtatása), **kreditkezelés** (`/kredit`, offline játékosnak is) és PlaceholderAPI-helyőrző; proxy nélküli szervernél a belépés ellenőrzése is |
 
 ## Hogyan működik a „csak klienssel” belépés?
 
@@ -39,6 +39,34 @@ Az azonosító 60 másodpercig érvényes és csak egyszer használható, így n
 Parancs (Paper, `lunarya.admin` jog): `/lunarya` (állapot), `/lunarya reload`, `/lunarya sync`
 (kiosztások azonnali lekérése).
 
+## Kreditek a játékban (Paper)
+
+A kredit a Lunarya Központban van – ugyanaz az egyenleg, amit a játékos a Központban lát, Tebexszel
+feltölt és a boltban elkölt. A plugin név alapján a Központtól kérdez, ezért **offline játékosnak is**
+lehet adni, elvenni vagy beállítani; a játékosnak elég, ha van Lunarya-fiókja.
+
+| Parancs | Jog (alapból) | Mit csinál |
+|---|---|---|
+| `/kredit` | `lunarya.credits` (mindenki) | a saját egyenleged |
+| `/kredit top` | `lunarya.credits.top` (mindenki) | a 10 legtöbb kredittel rendelkező játékos |
+| `/kredit <játékos>` | `lunarya.credits.others` (OP) | más egyenlege |
+| `/kredit ad <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | jóváírás |
+| `/kredit elvesz <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | levonás (többet nem, mint amennyi van) |
+| `/kredit beallit <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | egyenleg beállítása |
+
+- Angol alparancsok is működnek (`give`, `take`, `set`), és a parancs neve `/kreditek`, `/credits` is lehet.
+- A konzolból is kiadható (pl. jutalomként más pluginokból): `kredit ad Imperiu4s 500 eseménynyeremény`.
+- Minden változás bekerül a játékos kredittörténetébe a Központban, a szerver és a kiadó nevével
+  (pl. „Jóváírás a szerveren (lobby, Imperiu4s): eseménynyeremény”), és a Központ naplójába is.
+- Ha a játékos azon a szerveren fent van, üzenetet kap a változásról (`credits.notify`).
+- Egyszerre legfeljebb 10 000 000 kredit mozgatható, és az egyenleg sem lehet ennél több.
+- **PlaceholderAPI** (ha fent van): `%lunarya_kredit%` (tagolva, pl. `1 500`) és `%lunarya_kredit_raw%`
+  (szám) – TAB-hoz, scoreboardhoz, DeluxeHubhoz. Az online játékosoknál `credits.refresh-seconds`
+  másodpercenként frissül, saját parancs után azonnal.
+
+A szerverkulccsal így krediteket is lehet mozgatni, ezért kezeld jelszóként: ha kikerül, készíts újat
+(`server-key`), és cseréld le a Központ `.env`-jében és minden plugin beállításában.
+
 ## Fordítás
 
 ```powershell
@@ -48,7 +76,8 @@ python plugins\build.py velocity # csak a Velocity-plugin
 
 JDK 25 kell (a Paper 26.x API Java 25-ös); a szkript a `JAVA_HOME`-ból, a PATH-ból vagy a Lunarya
 launcher Java-futtatókörnyezetéből veszi. A fordításhoz szükséges API-jarokat a PaperMC
-tárolójából tölti le (SHA-1-ellenőrzéssel) a `plugins\.cache` mappába. Gradle vagy Maven nem kell.
+tárolójából (a PlaceholderAPI-t a sajátjából) tölti le SHA-1-ellenőrzéssel a `plugins\.cache` mappába.
+Gradle vagy Maven nem kell.
 
 | Mappa | Tartalom |
 |---|---|

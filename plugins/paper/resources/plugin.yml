@@ -2,14 +2,35 @@ name: Lunarya
 version: '${version}'
 main: hu.lunarya.paper.LunaryaPaper
 api-version: '1.21'
-description: A Lunarya Központ vásárlásainak kiosztása és a Lunarya kliens ellenőrzése.
+description: A Lunarya Központ vásárlásainak kiosztása, kreditkezelés és a Lunarya kliens ellenőrzése.
 authors: [Imperiu4s, Noemi]
 website: https://lunarya.hu
+softdepend: [PlaceholderAPI]
 commands:
   lunarya:
     description: Lunarya plugin (reload, sync)
     permission: lunarya.admin
+  kredit:
+    description: Kreditegyenleg, toplista és kreditkezelés (offline játékosoknak is)
+    usage: /kredit [játékos | top | ad | elvesz | beallit]
+    aliases: [kreditek, credit, credits]
+    permission: lunarya.credits
 permissions:
   lunarya.admin:
     description: A /lunarya parancs használata
     default: op
+  lunarya.credits:
+    description: A saját kreditegyenleg megnézése (/kredit)
+    default: true
+  lunarya.credits.top:
+    description: A kredit toplista (/kredit top)
+    default: true
+  lunarya.credits.others:
+    description: Más játékos egyenlegének megnézése (/kredit <játékos>)
+    default: op
+  lunarya.credits.admin:
+    description: Kredit jóváírása, levonása és beállítása (/kredit ad | elvesz | beallit)
+    default: op
+    children:
+      lunarya.credits.others: true
+      lunarya.credits.top: true
