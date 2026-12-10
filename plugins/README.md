@@ -50,14 +50,17 @@ lehet adni, elvenni vagy beállítani; a játékosnak elég, ha van Lunarya-fió
 | `/kredit` | `lunarya.credits` (mindenki) | a saját egyenleged |
 | `/kredit top` | `lunarya.credits.top` (mindenki) | a 10 legtöbb kredittel rendelkező játékos |
 | `/kredit <játékos>` | `lunarya.credits.others` (OP) | más egyenlege |
-| `/kredit ad <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | jóváírás |
-| `/kredit elvesz <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | levonás (többet nem, mint amennyi van) |
-| `/kredit beallit <játékos> <összeg> [indok]` | `lunarya.credits.admin` (OP) | egyenleg beállítása |
+| `kredit ad <játékos> <összeg> [indok]` | **csak konzol** | jóváírás |
+| `kredit elvesz <játékos> <összeg> [indok]` | **csak konzol** | levonás (többet nem, mint amennyi van) |
+| `kredit beallit <játékos> <összeg> [indok]` | **csak konzol** | egyenleg beállítása |
 
-- Angol alparancsok is működnek (`give`, `take`, `set`), és a parancs neve `/kreditek`, `/credits` is lehet.
-- A konzolból is kiadható (pl. jutalomként más pluginokból): `kredit ad Imperiu4s 500 eseménynyeremény`.
-- Minden változás bekerül a játékos kredittörténetébe a Központban, a szerver és a kiadó nevével
-  (pl. „Jóváírás a szerveren (lobby, Imperiu4s): eseménynyeremény”), és a Központ naplójába is.
+- Kreditet adni, elvenni és beállítani **játékban senki sem tud** – OP-ként, parancsblokkból vagy
+  `/execute`-tal sem –, csak a szerverkonzolból (RCON-ból is), illetve a Központ adminfelületéről
+  (*Admin → Felhasználók → a játékos → Kredit módosítása*). Így más pluginok is adhatnak jutalmat, mert a konzol nevében futtatnak:
+  `kredit ad Imperiu4s 500 eseménynyeremény`.
+- Angol alparancsok is működnek (`give`, `take`, `set`), és a parancs neve `kreditek`, `credits` is lehet.
+- Minden változás bekerül a játékos kredittörténetébe a Központban, a szerver nevével
+  (pl. „Jóváírás a szerveren (lobby, konzol): eseménynyeremény”), és a Központ naplójába is.
 - Ha a játékos azon a szerveren fent van, üzenetet kap a változásról (`credits.notify`).
 - Egyszerre legfeljebb 10 000 000 kredit mozgatható, és az egyenleg sem lehet ennél több.
 - **PlaceholderAPI** (ha fent van): `%lunarya_kredit%` (tagolva, pl. `1 500`) és `%lunarya_kredit_raw%`

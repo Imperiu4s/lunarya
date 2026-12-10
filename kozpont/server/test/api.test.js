@@ -320,7 +320,7 @@ test('kreditek kezelése a szerverről (a játékosnak nem kell fent lennie)', a
   assert.equal(last.amount, 500);
   assert.equal(last.reason, 'Jóváírás a szerveren (lobby, Alicia): eseménynyeremény');
   assert.equal(last.ref, 'server:lobby');
-  assert.equal(last.actor_id, id('Alicia'));
+  assert.equal(last.actor_id, null, 'a szervertől jövő név csak felirat, nem köti fiókhoz');
 
   r = await server_('POST', '/api/server/credits', { username: 'Bob', action: 'take', amount: start + 501 });
   assert.equal(r.status, 402, 'többet nem lehet levonni, mint amennyi van');

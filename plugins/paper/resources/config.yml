@@ -30,8 +30,8 @@ deliveries:
   notify: true
 
 credits:
-  # /kredit ad | elvesz | beallit <játékos> <összeg> [indok] – offline játékosnak is működik,
-  # mert a kredit a Lunarya Központban van. Jogok: lunarya.credits.admin (alapból OP).
+  # kredit ad | elvesz | beallit <játékos> <összeg> [indok] – csak a szerverkonzolból (vagy RCON-ból),
+  # játékban senki sem használhatja. Offline játékosnak is működik, mert a kredit a Lunarya Központban van.
   # Szóljon-e a játékosnak (ha ezen a szerveren fent van), amikor kreditet kap vagy veszít
   notify: true
   # A %lunarya_kredit% helyőrző (PlaceholderAPI) ilyen gyakran frissül az online játékosoknál (másodperc)

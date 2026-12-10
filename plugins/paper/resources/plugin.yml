@@ -11,8 +11,8 @@ commands:
     description: Lunarya plugin (reload, sync)
     permission: lunarya.admin
   kredit:
-    description: Kreditegyenleg, toplista és kreditkezelés (offline játékosoknak is)
-    usage: /kredit [játékos | top | ad | elvesz | beallit]
+    description: Kreditegyenleg és toplista; konzolból kreditkezelés (offline játékosoknak is)
+    usage: /kredit [játékos | top]  (konzolból: kredit ad | elvesz | beallit <játékos> <összeg> [indok])
     aliases: [kreditek, credit, credits]
     permission: lunarya.credits
 permissions:
@@ -28,9 +28,5 @@ permissions:
   lunarya.credits.others:
     description: Más játékos egyenlegének megnézése (/kredit <játékos>)
     default: op
-  lunarya.credits.admin:
-    description: Kredit jóváírása, levonása és beállítása (/kredit ad | elvesz | beallit)
-    default: op
-    children:
-      lunarya.credits.others: true
-      lunarya.credits.top: true
+# Kreditet adni, elvenni és beállítani (/kredit ad | elvesz | beallit) jogosultsággal sem lehet
+# játékban: csak a szerverkonzolból (vagy RCON-ból) és a Lunarya Központ adminfelületéről.

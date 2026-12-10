@@ -140,7 +140,7 @@ serverRouter.get('/credits/top', (req, res) => {
 /**
  * Kredit jóváírása, levonása vagy beállítása.
  * Törzs: { username, action: give|take|set, amount, reason?, actor? }
- * A változás a játékos kredittörténetében is megjelenik (melyik szerveren, ki végezte).
+ * A változás a játékos kredittörténetében is megjelenik (melyik szerveren, ki végezte – ez utóbbi csak felirat).
  */
 serverRouter.post('/credits', (req, res) => {
   const username = String(req.body?.username || '').trim();
@@ -149,8 +149,9 @@ serverRouter.post('/credits', (req, res) => {
   if (!CREDIT_ACTIONS[action]) fail(400, 'Ismeretlen művelet (give, take, set).');
   const amount = int(req.body?.amount, { min: action === 'set' ? 0 : 1, max: CREDIT_MAX, name: 'Az összeg' });
   const note = req.body?.reason ? text(req.body.reason, { max: 100, name: 'Az indok' }) : '';
-  const actorName = String(req.body?.actor || '').trim().slice(0, 32) || 'konzol';
-  const actor = USERNAME_RE.test(actorName) ? q.get('SELECT id FROM users WHERE username_lower = ?', actorName.toLowerCase()) : null;
+  // Csak felirat a kredittörténetben (pl. „konzol”): a szervertől jövő nevet nem kötjük fiókhoz,
+  // különben egy „konzol” nevű játékos nevén jelennének meg a konzolos módosítások.
+  const actorName = String(req.body?.actor || '').replace(/[^\p{L}\p{N}_ .-]/gu, '').trim().slice(0, 32) || 'konzol';
 
   const result = tx(() => {
     const u = q.get('SELECT id, username, credits FROM users WHERE username_lower = ?', username.toLowerCase());
@@ -162,11 +163,11 @@ serverRouter.post('/credits', (req, res) => {
     if (u.credits + change > CREDIT_MAX) fail(400, `Az egyenleg legfeljebb ${CREDIT_MAX} kredit lehet.`);
     if (change === 0) return { u, change, credits: u.credits };
     const reason = `${CREDIT_ACTIONS[action]} a szerveren (${req.serverName}, ${actorName})${note ? `: ${note}` : ''}`;
-    const credits = addCredits(u.id, change, reason.slice(0, 200), { ref: `server:${req.serverName}`, actorId: actor?.id ?? null });
+    const credits = addCredits(u.id, change, reason.slice(0, 200), { ref: `server:${req.serverName}` });
     return { u, change, credits };
   });
   if (result.change !== 0) {
-    audit(req, 'server.credits', result.u.id, { action, amount, change: result.change, server: req.serverName, actor: actorName, note }, actor?.id ?? null);
+    audit(req, 'server.credits', result.u.id, { action, amount, change: result.change, server: req.serverName, actor: actorName, note });
   }
   res.json({ ok: true, username: result.u.username, credits: result.credits, change: result.change });
 });

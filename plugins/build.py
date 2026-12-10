@@ -43,7 +43,7 @@ REPOS = {
     "me.clip": "https://repo.extendedclip.com/releases",  # PlaceholderAPI
 }
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 JAVA_RELEASE = "21"
 
 # A fordításhoz szükséges könyvtárak (futáskor a szerver adja őket, a jarba nem kerülnek bele).

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
+import org.bukkit.command.RemoteConsoleCommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -28,14 +29,16 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * <p>A kredit a Lunarya Központban van (ugyanaz, amit a játékos a weboldalon lát és a boltban
  * elkölt). A parancs név alapján a Központtól kérdez, ezért offline játékosnak is lehet adni,
- * elvenni vagy beállítani. Minden változás bekerül a játékos kredittörténetébe a szerver és a
- * parancsot kiadó nevével együtt.</p>
+ * elvenni vagy beállítani. Minden változás bekerül a játékos kredittörténetébe a szerver nevével együtt.</p>
+ *
+ * <p>Kreditet adni, elvenni és beállítani <b>csak a szerverkonzolból</b> (és RCON-ból) lehet, játékban
+ * senki sem tudja – OP-ként, parancsblokkból vagy {@code /execute}-tal sem. A másik út a Központ
+ * adminfelülete. Játékban csak a saját egyenleg, a toplista és (joggal) más egyenlege nézhető meg.</p>
  */
 final class Credits implements TabExecutor, Listener {
     static final String PERM_SELF = "lunarya.credits";
     static final String PERM_OTHERS = "lunarya.credits.others";
     static final String PERM_TOP = "lunarya.credits.top";
-    static final String PERM_ADMIN = "lunarya.credits.admin";
 
     private static final long MAX = 10_000_000L;
     private static final long PLAYER_COOLDOWN_MS = 2_000L;
@@ -136,8 +139,8 @@ final class Credits implements TabExecutor, Listener {
         }
         String action = ACTIONS.get(sub);
         if (action != null) {
-            if (!sender.hasPermission(PERM_ADMIN)) {
-                error(sender, "Ehhez nincs jogod.");
+            if (!isConsole(sender)) {
+                error(sender, "Kreditet adni és elvenni csak a szerverkonzolból vagy a Lunarya Központból lehet.");
                 return true;
             }
             change(sender, label, sub, action, args);
@@ -209,7 +212,7 @@ final class Credits implements TabExecutor, Listener {
             error(sender, "Az indok legfeljebb 100 karakter lehet.");
             return;
         }
-        String actor = sender instanceof Player p ? p.getName() : sender instanceof ConsoleCommandSender ? "konzol" : sender.getName();
+        String actor = sender instanceof RemoteConsoleCommandSender ? "rcon" : "konzol";
 
         plugin.center().changeCredits(target, action, value, reason, actor).whenComplete((res, err) -> sync(() -> {
             if (err != null) {
@@ -235,11 +238,11 @@ final class Credits implements TabExecutor, Listener {
         }));
     }
 
-    /** Ha a játékos ezen a szerveren fent van, szólunk neki is (a saját parancsánál nem). */
+    /** Ha a játékos ezen a szerveren fent van, szólunk neki is. */
     private void notifyTarget(CommandSender sender, Center.CreditChange res, String action, long value, String reason) {
         if (res.change() == 0 || !plugin.getConfig().getBoolean("credits.notify", true)) return;
         Player p = plugin.getServer().getPlayerExact(res.username());
-        if (p == null || p.equals(sender)) return;
+        if (p == null) return;
         Component msg = switch (action) {
             case "give" -> Component.text("Kaptál ", NamedTextColor.GRAY).append(Component.text(fmt(value) + " kreditet", NamedTextColor.GOLD))
                     .append(Component.text(". Új egyenleged: ", NamedTextColor.GRAY));
@@ -253,14 +256,18 @@ final class Credits implements TabExecutor, Listener {
     }
 
     private void usage(CommandSender sender, String label) {
+        boolean console = isConsole(sender);
+        String cmd = console ? label : "/" + label;
         send(sender, Component.text("Kreditek – a Lunarya Központ egyenlege", NamedTextColor.WHITE));
-        line(sender, "/" + label, "a saját egyenleged");
-        if (sender.hasPermission(PERM_OTHERS)) line(sender, "/" + label + " <játékos>", "más egyenlege (offline is)");
-        if (sender.hasPermission(PERM_TOP)) line(sender, "/" + label + " top", "a legtöbb kredit");
-        if (sender.hasPermission(PERM_ADMIN)) {
-            line(sender, "/" + label + " ad <játékos> <összeg> [indok]", "jóváírás");
-            line(sender, "/" + label + " elvesz <játékos> <összeg> [indok]", "levonás");
-            line(sender, "/" + label + " beallit <játékos> <összeg> [indok]", "egyenleg beállítása");
+        if (!console) line(sender, cmd, "a saját egyenleged");
+        if (sender.hasPermission(PERM_OTHERS)) line(sender, cmd + " <játékos>", "más egyenlege (offline is)");
+        if (sender.hasPermission(PERM_TOP)) line(sender, cmd + " top", "a legtöbb kredit");
+        if (console) {
+            line(sender, label + " ad <játékos> <összeg> [indok]", "jóváírás");
+            line(sender, label + " elvesz <játékos> <összeg> [indok]", "levonás");
+            line(sender, label + " beallit <játékos> <összeg> [indok]", "egyenleg beállítása");
+        } else if (sender.hasPermission(PERM_OTHERS)) {
+            sender.sendMessage(Component.text("  Kreditet adni és elvenni a szerverkonzolból vagy a Központból lehet.", NamedTextColor.DARK_GRAY));
         }
     }
 
@@ -273,9 +280,9 @@ final class Credits implements TabExecutor, Listener {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             if (sender.hasPermission(PERM_TOP)) out.add("top");
-            if (sender.hasPermission(PERM_ADMIN)) out.addAll(ADMIN_WORDS);
+            if (isConsole(sender)) out.addAll(ADMIN_WORDS);
             if (sender.hasPermission(PERM_OTHERS)) onlineNames(out);
-        } else if (args.length == 2 && ACTIONS.containsKey(args[0].toLowerCase(Locale.ROOT)) && sender.hasPermission(PERM_ADMIN)) {
+        } else if (args.length == 2 && ACTIONS.containsKey(args[0].toLowerCase(Locale.ROOT)) && isConsole(sender)) {
             onlineNames(out);
         } else {
             return List.of();
@@ -290,9 +297,14 @@ final class Credits implements TabExecutor, Listener {
 
     // ── Segédek ──────────────────────────────────────────────────────
 
+    /** A kreditek módosítása csak innen engedélyezett: a szerver saját konzolja és az RCON. */
+    static boolean isConsole(CommandSender sender) {
+        return sender instanceof ConsoleCommandSender || sender instanceof RemoteConsoleCommandSender;
+    }
+
     /** Játékosoknak 2 másodperces szünet a lekérdezések között (a Központ kímélése). */
     private boolean cooldown(CommandSender sender) {
-        if (!(sender instanceof Player p) || p.hasPermission(PERM_ADMIN)) return true;
+        if (!(sender instanceof Player p) || p.hasPermission(PERM_OTHERS)) return true;
         long now = System.currentTimeMillis();
         Long last = lastUse.put(p.getName().toLowerCase(Locale.ROOT), now);
         if (last != null && now - last < PLAYER_COOLDOWN_MS) {
