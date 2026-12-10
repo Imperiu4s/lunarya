@@ -59,7 +59,9 @@ Két mód van: **(A) Pterodactyl-panelen** (a Lunarya jelenleg így fut, a Solar
 **HTTPS a domainekhez**: a node gépén (ahol a panel nginx-e is fut) a
 [`nginx/lunarya-panel.conf`](nginx/lunarya-panel.conf) továbbítja a `lunarya.hu`, `www.lunarya.hu`
 és `kozpont.lunarya.hu` címet a 25600-as portra, a `certbot` pedig HTTPS-t ad hozzájuk. Ezután a
-`.env`-ben: `PUBLIC_URL=https://kozpont.lunarya.hu`, `TRUST_PROXY=loopback,uniquelocal`.
+`.env`-ben: `PUBLIC_URL=https://kozpont.lunarya.hu`, `TRUST_PROXY=loopback,77.221.56.71`.
+A konténer az nginx kéréseit a gép saját nyilvános címéről (77.221.56.71) látja, ezért ezt kell
+megbízhatónak jelölni – különben mindenki ugyanazzal az IP-vel jelenne meg (közös belépési korlát).
 
 **Velocity**: a `LunaryaVelocity-*.jar`-t töltsd fel a *Fájlok → plugins* mappába, indítsd újra,
 majd a `plugins/lunarya/config.properties`-ben add meg a `server-key`-t (a Központ konzolján a
