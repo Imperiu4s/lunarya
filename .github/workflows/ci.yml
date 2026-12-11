@@ -14,13 +14,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
-      - name: Tesztek
-        run: cargo test --release -p lunarya-launcher
-      - name: Launcher + telepítő (a kliensmod a tárolóban lévő assets/lunarya-client.jar)
-        run: python build_all.py --skip-mod
+          workspaces: |
+            . -> target
+            launcher -> target
+      - name: Telepítő
+        run: cargo build -p lunarya-setup
+      - name: Launcher-tesztek (a kliensmod a tárolóban lévő assets/lunarya-client.jar)
+        working-directory: launcher
+        run: cargo test --workspace
 
   plugins:
     name: Szerverpluginok

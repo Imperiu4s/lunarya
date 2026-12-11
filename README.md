@@ -6,6 +6,12 @@ a **Lunarya Központtal** (kozpont.lunarya.hu – fiókok, bolt, kredit, skinek,
 
 Készítők: **Imperiu4s** és **Noemi**
 
+**2.0-tól** a launcher (`launcher/`) a Polyfrost [OneLauncher](https://github.com/Polyfrost/OneLauncher)
+alapján készül, GPL-3.0 licenccel (lásd `launcher/LICENSE` és `launcher/ATTRIBUTION.md`):
+Lunarya-arculat, magyar fordítás, csak Központ-fiók, beépített Lunarya kliensmod a 26.3 Fabrichoz.
+A launcher adatai (verziók, csomagok, szabályzat, fordítás) a `data/lunarya` mappából jönnek,
+ezt a `tools/gen_lunarya_data.py` készíti. A régi (1.x) launcher forrása még a `src/` mappában van.
+
 ## Mit csinál?
 
 - **Rust launcher (egui)**: natív, GPU-gyorsított felület, egyetlen `.exe`, kb. 1 másodperc alatt indul.
@@ -204,7 +210,9 @@ módosítása után futtasd a `python build_all.py`-t, és a frissült jart is t
 
 ## Adatok helye
 
-`%APPDATA%\.lunarya\` – `instance\` a játékmappa (mods, saves, screenshots), `logs\` a naplók.
+2.0-tól: `%APPDATA%\Lunarya\Launcher\` (a fejlesztői változat: `Launcher-dev`).
+
+1.x: `%APPDATA%\.lunarya\` – `instance\` a játékmappa (mods, saves, screenshots), `logs\` a naplók.
 A `LUNARYA_HOME` környezeti változóval máshova is tehető (teszteléshez hasznos).
 
 ## Parancssor (teszteléshez)

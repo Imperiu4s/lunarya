@@ -13,6 +13,8 @@ path = "src/main.rs"
 # A telepítő (installer/) ugyanebben a munkaterületben fordul, közös függőségekkel.
 [workspace]
 members = ["installer"]
+# Az új launcher (a OneLauncher alapján) saját munkaterület: launcher/Cargo.toml
+exclude = ["launcher"]
 
 [dependencies]
 anyhow = "1"

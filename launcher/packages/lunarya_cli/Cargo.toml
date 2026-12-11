@@ -1,0 +1,54 @@
+[package]
+name = "lunarya_cli"
+description = "Lunarya command line interface, shared with the app"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+repository.workspace = true
+documentation.workspace = true
+readme.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "lunarya"
+path = "src/bin/lunarya/main.rs"
+
+[dependencies]
+lunarya_auth.workspace = true
+lunarya_cluster.workspace = true
+lunarya_common.workspace = true
+lunarya_content.workspace = true
+lunarya_core.workspace = true
+lunarya_db.workspace = true
+lunarya_events.workspace = true
+lunarya_java.workspace = true
+lunarya_protocol.workspace = true
+polyio.workspace = true
+
+anyhow.workspace = true
+cargo-packager-updater = "=0.2.3"
+chrono.workspace = true
+clap.workspace = true
+console.workspace = true
+directories.workspace = true
+dunce.workspace = true
+indicatif.workspace = true
+pulldown-cmark.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+url.workspace = true
+sysinfo.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }

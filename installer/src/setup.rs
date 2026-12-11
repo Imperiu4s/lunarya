@@ -34,11 +34,16 @@ pub fn default_dir() -> PathBuf {
         .join("Lunarya")
 }
 
-/// A launcher adatmappája (játékfájlok, világok, beállítások) – ugyanúgy, mint a launcherben.
+/// A régi (1.x) launcher adatmappája (játékfájlok, világok, beállítások).
 pub fn data_dir() -> Option<PathBuf> {
     std::env::var_os("LUNARYA_HOME")
         .map(PathBuf::from)
         .or_else(|| dirs::data_dir().map(|d| d.join(".lunarya")))
+}
+
+/// Az új (2.x) launcher adatmappája: %APPDATA%\Lunarya\Launcher
+pub fn launcher_data_dir() -> Option<PathBuf> {
+    dirs::data_dir().map(|d| d.join("Lunarya").join("Launcher"))
 }
 
 pub fn installed() -> Option<Installed> {
@@ -95,6 +100,9 @@ pub fn install(exe: &Path, p: &Payload, opts: &Options, progress: Progress) -> R
     payload::extract(exe, p, &fresh).map_err(|e| io_err("A launcher kicsomagolása nem sikerült", e))?;
     replace(&fresh, &target)?;
 
+    progress(0.45, "A Visual C++ futtatókönyvtár elhelyezése…");
+    install_crt(dir)?;
+
     progress(0.55, "Az eltávolító elhelyezése…");
     let uninst = dir.join(UNINSTALL_EXE);
     let uninst_new = dir.join(format!("{UNINSTALL_EXE}.new"));
@@ -120,6 +128,33 @@ pub fn install(exe: &Path, p: &Payload, opts: &Options, progress: Progress) -> R
     register(dir, &p.meta.version, p.meta.size)?;
 
     progress(1.0, "Kész");
+    Ok(())
+}
+
+/// A launcher Skia-része a Visual C++ futtatókönyvtárat igényli: a launcher mellé tesszük
+/// (helyi telepítés), így akkor is elindul, ha a gépen nincs VC++ Redistributable.
+#[cfg(windows)]
+const CRT: [(&str, &[u8]); 3] = [
+    ("msvcp140.dll", include_bytes!(concat!(env!("OUT_DIR"), "/crt/msvcp140.dll"))),
+    ("vcruntime140.dll", include_bytes!(concat!(env!("OUT_DIR"), "/crt/vcruntime140.dll"))),
+    ("vcruntime140_1.dll", include_bytes!(concat!(env!("OUT_DIR"), "/crt/vcruntime140_1.dll"))),
+];
+#[cfg(not(windows))]
+const CRT: [(&str, &[u8]); 0] = [];
+
+fn install_crt(dir: &Path) -> Result<(), String> {
+    for (name, bytes) in CRT {
+        if bytes.is_empty() {
+            continue;
+        }
+        let target = dir.join(name);
+        if fs::read(&target).is_ok_and(|old| old == bytes) {
+            continue;
+        }
+        let fresh = dir.join(format!("{name}.new"));
+        fs::write(&fresh, bytes).map_err(|e| io_err("A Visual C++ futtatókönyvtár nem írható ki", e))?;
+        replace(&fresh, &target)?;
+    }
     Ok(())
 }
 
@@ -152,7 +187,14 @@ fn cleanup_old(dir: &Path) {
     };
     for e in rd.flatten() {
         let name = e.file_name().to_string_lossy().to_string();
-        if name.contains(".exe.old-") || name.ends_with(".exe.new") {
+        if name.contains(".exe.old-")
+            || name.ends_with(".exe.new")
+            || name.contains(".dll.old-")
+            || name.ends_with(".dll.new")
+            // az új launcher saját frissítőjének maradékai
+            || name == "LunaryaLauncher.old"
+            || name == "LunaryaLauncher.update"
+        {
             let _ = fs::remove_file(e.path());
         }
     }
@@ -166,6 +208,9 @@ pub fn uninstall(dir: &Path, delete_data: bool, progress: Progress) -> Result<()
         return Err("A Lunarya Launcher még fut. Zárd be (és a játékot is), majd próbáld újra.".into());
     }
     cleanup_old(dir);
+    for (name, _) in CRT {
+        let _ = fs::remove_file(dir.join(name));
+    }
     let me = std::env::current_exe().ok();
     let uninst = dir.join(UNINSTALL_EXE);
     if me.as_deref().map(|m| !same_file(m, &uninst)).unwrap_or(true) {
@@ -185,7 +230,9 @@ pub fn uninstall(dir: &Path, delete_data: bool, progress: Progress) -> Result<()
 
     if delete_data {
         progress(0.7, "Játékadatok törlése…");
-        if let Some(data) = data_dir().filter(|d| looks_like_data_dir(d)) {
+        let old = data_dir().filter(|d| looks_like_data_dir(d));
+        let new = launcher_data_dir().filter(|d| looks_like_launcher_data_dir(d));
+        for data in old.into_iter().chain(new) {
             fs::remove_dir_all(&data).map_err(|e| {
                 io_err(
                     &format!("A játékadatok nem törölhetők teljesen ({})", data.display()),
@@ -205,6 +252,14 @@ fn looks_like_data_dir(d: &Path) -> bool {
     let named = d.file_name().is_some_and(|n| n == ".lunarya");
     let known = d.join("instance").is_dir() || d.join("shared").is_dir() || d.join("launcher").is_dir();
     d.is_dir() && (named || known) && d.parent().is_some()
+}
+
+/// Az új launcher mappája: csak ha tényleg az (beállításfájl vagy adatbázis van benne).
+fn looks_like_launcher_data_dir(d: &Path) -> bool {
+    d.is_dir()
+        && d.file_name().is_some_and(|n| n == "Launcher")
+        && d.parent().and_then(|p| p.file_name()).is_some_and(|n| n == "Lunarya")
+        && (d.join("settings.json").is_file() || d.join("user_data.db").is_file())
 }
 
 fn same_file(a: &Path, b: &Path) -> bool {

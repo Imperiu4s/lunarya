@@ -491,7 +491,18 @@ impl SetupApp {
             "Eltávolítjuk a Lunarya Launchert, a parancsikonokat és a Windows „Alkalmazások” bejegyzését.",
         );
         ui.add_space(12.0);
-        let data = setup::data_dir().map(|d| d.display().to_string()).unwrap_or_default();
+        // a régi (1.x) és az új (2.x) launcher adatmappája, amelyik létezik
+        let data = [setup::launcher_data_dir(), setup::data_dir()]
+            .into_iter()
+            .flatten()
+            .filter(|d| d.is_dir())
+            .map(|d| d.display().to_string())
+            .collect::<Vec<_>>();
+        let data = if data.is_empty() {
+            setup::launcher_data_dir().map(|d| d.display().to_string()).unwrap_or_default()
+        } else {
+            data.join(", ")
+        };
         widgets::card_with(ui, Margin::symmetric(18, 10), |ui| {
             ui.horizontal(|ui| {
                 ui.set_min_height(40.0);

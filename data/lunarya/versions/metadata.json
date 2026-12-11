@@ -1,0 +1,101 @@
+{
+  "clusters": [
+    {
+      "major_version": 21,
+      "name": "Tricky Trials",
+      "art": "/lunarya/versions/art/tricky_trials.webp",
+      "long_description": "A Minecraft 1.21-es, „Tricky Trials” nevű frissítése a kalandos harcra és a barkácsolásra épít: próbakamrák, új rézblokkok, új barkácseszköz és új fegyver érkezett, mellettük új ellenséges lények, festmények és játékmenetbeli finomítások.",
+      "tags": [
+        "Tricky Trials"
+      ],
+      "entries": [
+        {
+          "minor_version": 1,
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "Survival"
+          ]
+        },
+        {
+          "minor_version": 10,
+          "name": "The Copper Age",
+          "art": "/lunarya/versions/art/copper_age.webp",
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "Survival"
+          ]
+        },
+        {
+          "minor_version": 11,
+          "name": "Mounts of Mayhem",
+          "art": "/lunarya/versions/art/mounts_mayhem.webp",
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "SkyBlock",
+            "Survival"
+          ]
+        }
+      ]
+    },
+    {
+      "major_version": 26,
+      "name": "Minecraft 2026",
+      "art": "/lunarya/versions/art/tiny_takeover.webp",
+      "long_description": "A Minecraft 26.x frissítései a „Tiny Takeover” kiadással indultak: a középpontban a lények bája és a kényelmi újítások állnak, és minden bébi lény, amelynek eddig nem volt saját modellje, új textúrát és modellt kapott. Érkezett az arany pitypang, a névcédula barkácsolása és sok más újítás. A Lunarya kliens a 26.3-as verzión fut.",
+      "tags": [
+        "Tiny Takeover"
+      ],
+      "entries": [
+        {
+          "minor_version": 1,
+          "patch_version": 2,
+          "name": "Tiny Takeover",
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "SkyBlock",
+            "Survival"
+          ]
+        },
+        {
+          "minor_version": 2,
+          "name": "Chaos Cubed",
+          "art": "/lunarya/versions/art/chaos_cubed.webp",
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "SkyBlock",
+            "Survival"
+          ]
+        },
+        {
+          "minor_version": 3,
+          "name": "Wilderness Bound",
+          "art": "/lunarya/versions/art/wilderness_bound.webp",
+          "loader": "fabric",
+          "tags": [
+            "PvP",
+            "SkyBlock",
+            "Survival"
+          ],
+          "predownload": true
+        }
+      ]
+    }
+  ],
+  "migrations": [
+    {
+      "id": "2026-07-15-26.1-to-26.1.2-fabric",
+      "from": {
+        "mc_version": "26.1",
+        "loader": "fabric"
+      },
+      "to": {
+        "mc_version": "26.1.2"
+      }
+    }
+  ]
+}

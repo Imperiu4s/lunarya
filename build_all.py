@@ -7,7 +7,8 @@
 
 Lépések:
   1. client-mod/build.py  → assets/lunarya-client.jar
-  2. cargo (release)      → target/release/LunaryaLauncher.exe (a modot beágyazza)
+  2. cargo (release)      → launcher/: az új Lunarya launcher (a OneLauncher alapján, GPL-3.0),
+                            a kliensmodot beágyazza → target/release/LunaryaLauncher.exe
                             target/release/LunaryaSetupStub.exe (a telepítő váza, kliens nélkül)
   3. csomagolás           → dist/LunaryaSetup.exe = váz + tömörített launcher (EZT kell kiadni)
 
@@ -37,6 +38,8 @@ for _s in (sys.stdout, sys.stderr):
 
 ROOT = Path(__file__).resolve().parent
 TARGET = ROOT / "target" / "release"
+LAUNCHER = ROOT / "launcher"
+LAUNCHER_TARGET = LAUNCHER / "target" / "release"
 DIST = ROOT / "dist"
 MAGIC = b"LUNSETUP"
 
@@ -45,8 +48,8 @@ def step(msg: str) -> None:
     print(f"\n== {msg}", flush=True)
 
 
-def run(cmd: list[str], **kw) -> None:
-    r = subprocess.run(cmd, cwd=ROOT, **kw)
+def run(cmd: list[str], cwd: Path = ROOT, **kw) -> None:
+    r = subprocess.run(cmd, cwd=cwd, **kw)
     if r.returncode != 0:
         sys.exit(f"Hiba ({r.returncode}): {' '.join(cmd)}")
 
@@ -85,7 +88,7 @@ def free_locked(exe: Path) -> None:
 
 
 def launcher_version() -> str:
-    text = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
+    text = (LAUNCHER / "Cargo.toml").read_text(encoding="utf-8")
     m = re.search(r'^version\s*=\s*"([^"]+)"', text, re.M)
     return m.group(1) if m else "0.0.0"
 
@@ -133,7 +136,15 @@ def main() -> None:
     step("2/3  Launcher és telepítőprogram (cargo --release)")
     for name in ("LunaryaLauncher.exe", "LunaryaSetupStub.exe"):
         free_locked(TARGET / name)
-    run([cargo(), "build", "--release", "-p", "lunarya-launcher", "-p", "lunarya-setup"], env=env)
+    free_locked(LAUNCHER_TARGET / "lunarya_app.exe")
+    # A telepítő a C-futtatókönyvtárat beépítve hordozza, hogy egy friss Windowson is elinduljon
+    # (a launcherhez szükséges VC++ fájlokat pedig ő teszi a launcher mellé).
+    setup_env = dict(env)
+    if os.name == "nt":
+        setup_env["RUSTFLAGS"] = (env.get("RUSTFLAGS", "") + " -C target-feature=+crt-static").strip()
+    run([cargo(), "build", "--release", "-p", "lunarya-setup"], env=setup_env)
+    run([cargo(), "build", "--release", "-p", "lunarya_app"], env=env, cwd=LAUNCHER)
+    shutil.copyfile(LAUNCHER_TARGET / "lunarya_app.exe", TARGET / "LunaryaLauncher.exe")
 
     step("3/3  Csomagolás")
     out = pack()

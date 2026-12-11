@@ -15,7 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -24,11 +23,18 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: A címke és a Cargo.toml verziója egyezik?
+      # a telepítő (gyökér) és az új launcher (launcher/) külön cargo-munkaterület
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            launcher -> target
+
+      - name: A címke és a launcher/Cargo.toml verziója egyezik?
         shell: pwsh
         run: |
-          $v = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-          if ("v$v" -ne "${{ github.ref_name }}") { throw "A címke (${{ github.ref_name }}) és a Cargo.toml verziója ($v) eltér." }
+          $v = (Select-String -Path launcher/Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "A címke (${{ github.ref_name }}) és a launcher/Cargo.toml verziója ($v) eltér." }
 
       - name: Launcher + telepítő
         run: python build_all.py --skip-mod

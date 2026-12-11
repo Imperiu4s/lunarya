@@ -1,4 +1,5 @@
 /target
+/launcher/target
 *.part
 /dist
 /client-mod/build
@@ -18,3 +19,5 @@ kozpont/web/dist/
 /.lunarya-build
 /bootstrap.js
 /.solaryn-stats.json
+# az új launcher fejlesztői adatbázis-beállítása (a .env.template a minta)
+/launcher/packages/lunarya_db/.env
