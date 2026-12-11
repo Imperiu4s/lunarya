@@ -1,4 +1,22 @@
 {
   "schema_version": 1,
-  "servers": []
+  "servers": [
+    {
+      "id": "lunarya",
+      "name": "Lunarya",
+      "address": "node.solaryn.hu:25590",
+      "outline_color": "#2B4BFF",
+      "featured": {
+        "campaign_id": "lunarya-main",
+        "starts_at": "2026-01-01T00:00:00Z",
+        "ends_at": "2099-12-31T23:59:59Z",
+        "title": "Lunarya",
+        "description": "A Lunarya magyar Minecraft-szervere: lobbi, minijátékok és közösség, a Lunarya klienssel.",
+        "cta_label": "Csatlakozás",
+        "image_url": null,
+        "dismissible_in_main_menu": false,
+        "dismissible_in_server_list": false
+      }
+    }
+  ]
 }

@@ -371,7 +371,7 @@ pub(crate) fn make_row(
         .unwrap_or_default();
     let version = installed_info.and_then(|i| i.display_version.clone());
     let description = m
-        .map(|p| p.summary.clone())
+        .map(|p| without_oneclient_tagline(&p.summary))
         .filter(|s| !s.is_empty())
         .unwrap_or_default();
 
@@ -528,7 +528,7 @@ impl Tab {
     pub(super) fn label(&self) -> String {
         match self {
             Tab::All => t("lunarya.cluster.package_manager.tab.all").to_string(),
-            Tab::Category(c) => c.clone(),
+            Tab::Category(c) => category_label(c),
             Tab::Browser => t("lunarya.cluster.package_manager.tab.browser").to_string(),
             Tab::Local => t("lunarya.cluster.package_manager.tab.local").to_string(),
             Tab::Deleted => t("lunarya.cluster.package_manager.tab.deleted").to_string(),
@@ -594,6 +594,35 @@ pub fn bundle_categories(bundles: &[BundleWithUpdateStatus]) -> Vec<String> {
     cats
 }
 
+/// Lunarya: a Polyfrost-modok Modrinth-leírásának záró mondata a OneClientet
+/// ajánlja; a Lunarya felületén ez elmarad (a szerző a kártyán úgyis látszik)
+fn without_oneclient_tagline(summary: &str) -> String {
+    const TAGLINES: [&str; 3] = [
+        "By Polyfrost, best with OneClient.",
+        "By Polyfrost, best with OneClient",
+        "Best with OneClient.",
+    ];
+    let mut text = summary.trim().to_string();
+    for tagline in TAGLINES {
+        if let Some(rest) = text.strip_suffix(tagline) {
+            text = rest.trim_end().to_string();
+        }
+    }
+    text
+}
+
+/// Lunarya: a csomagkategória neve a felületen (a csomagokban angolul áll)
+fn category_label(category: &str) -> String {
+    let key = match category.to_ascii_lowercase().as_str() {
+        "performance" => "lunarya.cluster.package_manager.category.performance",
+        "qol" => "lunarya.cluster.package_manager.category.qol",
+        "utility" => "lunarya.cluster.package_manager.category.utility",
+        "modules" => "lunarya.cluster.package_manager.category.modules",
+        _ => return category.to_string(),
+    };
+    t(key).to_string()
+}
+
 /// `hidden` applies here too so a category of only hidden dependencies offers no tab
 fn build_tabs(categories: &[String], items: &[PackageEntry], hidden: HiddenFilter) -> Vec<Tab> {
     let mut cats: Vec<String> = categories.to_vec();
@@ -604,6 +633,8 @@ fn build_tabs(categories: &[String], items: &[PackageEntry], hidden: HiddenFilte
             }
         }
     }
+    // Lunarya: a modulok saját lapon vannak, ott a „Mind” ugyanazt mutatná
+    cats.retain(|c| !c.eq_ignore_ascii_case(super::mods::MODULES_CATEGORY));
 
     // Category tabs are hidden when empty All + Online + Local are always shown
     let mut tabs: Vec<Tab> = vec![Tab::All];
@@ -1051,6 +1082,41 @@ impl Component for PackageManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_oneclient_tagline_is_dropped_from_descriptions() {
+        assert_eq!(
+            without_oneclient_tagline("Improves your heads up display. By Polyfrost, best with OneClient."),
+            "Improves your heads up display."
+        );
+        assert_eq!(without_oneclient_tagline("Revitalize the block outline."), "Revitalize the block outline.");
+        assert_eq!(without_oneclient_tagline("By Polyfrost, best with OneClient."), "");
+    }
+
+    #[test]
+    fn the_modules_category_offers_no_tab() {
+        let bundles = [
+            bundle("Modules", true, vec![file("evergreenhud", true, false)]),
+            bundle("Performance", true, vec![file("sodium", true, false)]),
+        ];
+        let rows = bundle_packages(
+            Vec::new(),
+            &bundles,
+            &HashMap::new(),
+            &PackageMetaMap::new(),
+            &HashSet::new(),
+            ContentType::Mod,
+        );
+        let tabs = build_tabs(&[], &rows, HiddenFilter::Show);
+        let categories: Vec<&str> = tabs
+            .iter()
+            .filter_map(|tab| match tab {
+                Tab::Category(c) => Some(c.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(categories, ["Performance"]);
+    }
     use crate::view::onboarding::test_support::{archive, file};
     use lunarya_core::{BundleFile, FileUpdateStatus};
 

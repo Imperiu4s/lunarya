@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "oneconfig",
+  "provides": [
+    "oneconfigv1",
+    "oneconfigbootstrap"
+  ],
+  "name": "Lunarya",
+  "version": "${mod_version}",
+  "description": "A Lunarya kliens modulmenüje (Jobb Shift). A Polyfrost OneConfig alapján, GPL-3.0 alatt.",
+  "authors": [
+    "Imperiu4s",
+    "Noemi"
+  ],
+  "contributors": [
+    "Polyfrost (OneConfig)"
+  ],
+  "contact": {
+    "homepage": "https://lunarya.hu",
+    "sources": "https://github.com/Imperiu4s/lunarya",
+    "issues": "https://github.com/Imperiu4s/lunarya/issues"
+  },
+  "icon": "oneconfig-icon.png",
+  "license": "GPL-3.0",
+  "environment": "client",
+  "accessWidener": "oneconfigv1.classtweaker",
+  "mixins": [
+    "mixins.oneconfigv1.init.json",
+    "mixins.oneconfigv1.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "org.polyfrost.oneconfig.internal.OneConfig"
+    ],
+    "modmenu": [
+      {
+        "adapter": "kotlin",
+        "value": "org.polyfrost.oneconfig.internal.compat.ModMenuEntrypoint"
+      }
+    ],
+    "preLaunch": [
+      "org.polyfrost.oneconfig.internal.OneConfigPreLaunch"
+    ]
+  },
+  "depends": "${deps}",
+  "suggests": {
+    "controlify": "*"
+  },
+  "breaks": {
+    "autotext": "<0.1.1",
+    "chattweaks": "<1.2.3",
+    "crashpatch": "<2.3.0",
+    "evergreenhud": "<3.10.0",
+    "hotwire": "<0.9.6.3-beta",
+    "hybedwars": "<1.2.1",
+    "legacyskyblock": "<2.10.1",
+    "noteable": "<3.1.0",
+    "polydium": "<1.2.0",
+    "polyplus": "<2.3.0",
+    "screencapper": "<2.2.0",
+    "vanillahud": "<3.5.11"
+  }
+}

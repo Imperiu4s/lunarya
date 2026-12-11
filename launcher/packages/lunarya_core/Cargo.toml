@@ -64,6 +64,7 @@ tokio-util.workspace = true
 tokio.workspace = true
 
 # util (codegen/macro)
+fastnbt.workspace = true
 regex.workspace = true
 serde_repr.workspace = true
 strum.workspace = true

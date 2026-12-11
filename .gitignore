@@ -21,3 +21,7 @@ kozpont/web/dist/
 /.solaryn-stats.json
 # az új launcher fejlesztői adatbázis-beállítása (a .env.template a minta)
 /launcher/packages/lunarya_db/.env
+# a OneConfig- és PolyPlus-fork fordítási kimenete; a kész jarok a GitHub-kiadásba kerülnek
+/mods/dist/
+/mods/*/.kotlin/
+/tools/svg2png/target/

@@ -244,11 +244,19 @@ fn notify_changed() {
 }
 
 fn install_cached(code: Option<&str>) {
-    let table = code
+    let downloaded = code
         .and_then(newest_cached)
         .and_then(|path| std::fs::read(path).ok())
-        .and_then(|bytes| parse_translations(&bytes))
-        .or_else(|| code.and_then(embedded));
+        .and_then(|bytes| parse_translations(&bytes));
+    // Lunarya: the downloaded file is laid over the built-in one, so a key the
+    // launcher gained since that file was published still shows translated
+    let table = match (code.and_then(embedded), downloaded) {
+        (Some(mut base), Some(newer)) => {
+            base.extend(newer);
+            Some(base)
+        }
+        (base, newer) => newer.or(base),
+    };
     i18n::install(table);
     notify_changed();
     sync_discord_strings();

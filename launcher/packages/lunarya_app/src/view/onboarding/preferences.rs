@@ -133,7 +133,7 @@ impl Component for OnboardingPreferences {
             illustration,
             content,
             onboarding_nav(
-                Some(Route::OnboardingBundles {}),
+                Some(Route::OnboardingAccount {}),
                 Route::OnboardingSummary {},
                 true,
             ),

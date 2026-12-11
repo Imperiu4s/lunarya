@@ -22,7 +22,20 @@ jobs:
         run: cargo build -p lunarya-setup
       - name: Launcher-tesztek (a kliensmod a tárolóban lévő assets/lunarya-client.jar)
         working-directory: launcher
-        run: cargo test --workspace
+        shell: bash
+        env:
+          # hibakereső-információ nélkül a tesztfordítás ~21 GB helyett töredéknyi helyet foglal
+          CARGO_PROFILE_DEV_DEBUG: '0'
+        run: |
+          df -h . || true
+          set -o pipefail
+          if ! cargo test --workspace --no-fail-fast 2>&1 | tee ../launcher-tests.log; then
+            # a hibák a futás összefoglalójában is látszanak (bejelentkezés nélkül is)
+            grep -E "^error|panicked at|^test .* FAILED|os error 112|paging file" ../launcher-tests.log \
+              | head -40 | while IFS= read -r line; do echo "::error::$line"; done
+            df -h . || true
+            exit 1
+          fi
 
   plugins:
     name: Szerverpluginok

@@ -14,7 +14,8 @@ use crate::view::{
         Clusters, Debug, Home, Stats, Wardrobe,
         browser::{Browser, BrowserPackage},
         cluster::{
-            ClusterDataPacks, ClusterLitematica, ClusterLogs, ClusterMods, ClusterOverview,
+            ClusterDataPacks, ClusterLitematica, ClusterLogs, ClusterModules, ClusterMods,
+            ClusterOverview,
             ClusterScreenshots,
             ClusterSettings, ClusterShaders, ClusterTextures, ClusterWorlds, ProcessLogs,
         },
@@ -78,6 +79,8 @@ pub enum Route {
                 ProcessLogs { cluster_id: i64 },
                 #[route("/app/clusters/:cluster_id/screenshots")]
                 ClusterScreenshots { cluster_id: i64 },
+                #[route("/app/clusters/:cluster_id/modules")]
+                ClusterModules { cluster_id: i64 },
                 #[route("/app/clusters/:cluster_id/mods")]
                 ClusterMods { cluster_id: i64 },
                 #[route("/app/clusters/:cluster_id/shaders")]
@@ -166,6 +169,7 @@ impl Route {
             Route::ProcessLogs { .. } => t("lunarya.routes.process_logs"),
             Route::ClusterScreenshots { .. } => t("lunarya.routes.cluster_screenshots"),
             Route::ClusterMods { .. } => t("lunarya.routes.cluster_mods"),
+            Route::ClusterModules { .. } => t("lunarya.routes.cluster_modules"),
             Route::ClusterShaders { .. } => t("lunarya.routes.cluster_shaders"),
             Route::ClusterTextures { .. } => t("lunarya.routes.cluster_textures"),
             Route::ClusterWorlds { .. } => t("lunarya.routes.cluster_worlds"),

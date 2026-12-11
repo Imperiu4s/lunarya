@@ -47,7 +47,7 @@ use crate::i18n::{t, tf};
 use crate::install::IncompatibleMode;
 use crate::launcher::off_ui;
 use crate::notifications::{
-    BundleChoices, ClusterUpdateSummary, NotificationAction, NotificationSpec, OptionalModRef,
+    ClusterUpdateSummary, NotificationAction, NotificationSpec, OptionalModRef,
     OptionalModsGroup, OptionalModsOutcome, PackageUpdateGroup, PendingPrompt,
 };
 use crate::state::{
@@ -2328,20 +2328,14 @@ impl Actions {
                 return;
             }
         };
-        let choices = BundleChoices {
-            held,
-            cluster_name: crate::install::cluster_display_name(cluster_id, &state.services).await,
-            bundles: bundles
-                .iter()
-                .map(|a| (a.manifest.name.clone(), a.display_name()))
-                .collect(),
-        };
-        let (done, wait) = tokio::sync::oneshot::channel();
-        self.with_engine(move |state| {
-            state.notifications.open_bundle_choices(choices, done);
-            state.center_open = false;
-        });
-        let Ok(Some(chosen)) = wait.await else { return };
+        // A Lunarya nem kérdez rá a választható csomagokra: ami már a
+        // példányban van, marad, a többit a játékos később maga adja hozzá
+        let held: std::collections::HashSet<String> = held;
+        let chosen: std::collections::HashSet<String> = choices_for
+            .iter()
+            .filter(|name| held.contains(*name))
+            .cloned()
+            .collect();
 
         let choices: Vec<_> = choices_for
             .iter()
@@ -2393,23 +2387,20 @@ impl Actions {
             }
         };
 
-        // `pending_optional_mods` already drops everything the player turned
-        // down, so an empty list here means there is nothing left to ask
-        let Some(group) =
-            crate::install::pending_optional_group(cluster_id, &pending, &state.services).await
-        else {
-            return OptionalModsOutcome::Launch;
-        };
-
-        let (done, wait) = tokio::sync::oneshot::channel();
-        self.with_engine(move |state| {
-            state
-                .notifications
-                .open_optional_mods(vec![group], Some(done));
-            state.center_open = false;
-        });
-
-        wait.await.unwrap_or(OptionalModsOutcome::Launch)
+        // A Lunarya nem kérdez rá indításkor a választható modokra: kikapcsolva
+        // maradnak, a játékos a Modok lapon kapcsolhatja be őket, amikor akarja
+        if !pending.is_empty() {
+            let skipped: Vec<lunarya_core::install::OptionalMod> = pending
+                .into_iter()
+                .map(|offer| (offer.cluster_id, (offer.bundle_name, offer.package_id)))
+                .collect();
+            off_ui({
+                let state = state.clone();
+                async move { lunarya_core::install::skip_optional_mods(&state, &skipped).await }
+            })
+            .await;
+        }
+        OptionalModsOutcome::Launch
     }
 
     async fn prompt_package_updates(

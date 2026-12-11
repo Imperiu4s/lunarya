@@ -208,11 +208,12 @@ impl Step {
     }
 }
 
-const LUNARYA_STEPS: [Step; 5] = [
+// Lunarya: nincs csomagválasztó lépés. A mindig települő csomagok (Modulok,
+// Teljesítmény) maguktól jönnek, a többit a játékos később adja hozzá
+const LUNARYA_STEPS: [Step; 4] = [
     Step::Type,
     Step::Folder,
     Step::Version,
-    Step::Bundles,
     Step::Customize,
 ];
 const SCRATCH_STEPS: [Step; 4] = [Step::Type, Step::Version, Step::Loader, Step::Customize];

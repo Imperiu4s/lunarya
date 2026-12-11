@@ -17,7 +17,7 @@ license = "GPL-3.0-only"
 readme = "README.md"
 repository = "https://github.com/Imperiu4s/lunarya"
 rust-version = "1.97"
-version = "2.0.0"
+version = "2.1.0"
 
 [workspace.dependencies]
 # core
@@ -125,6 +125,7 @@ libc = {version = "=0.2.189"}
 notify = {version = "=8.2.0"}
 open = {version = "=5.4.4", features = ["shellexecute-on-windows"]}
 parking_lot = {version = "=0.12.5"}
+fastnbt = {version = "=2.6.3"}
 pulldown-cmark = {version = "=0.13.6", default-features = false}
 rand = {version = "=0.10.3"}
 regex = {version = "=1.13.1"}

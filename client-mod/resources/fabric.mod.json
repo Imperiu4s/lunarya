@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "lunarya",
   "version": "${version}",
-  "name": "Lunarya Kliens",
-  "description": "A Lunarya szerver saját kliense: főmenü egy kattintásos csatlakozással, modulok (FPS, CPS, billentyűk, koordináták, páncél, hatások, nagyítás, futás rögzítése és még több) Jobb Shift menüvel és HUD-szerkesztővel, lila felület, betöltőképernyő és ablakikon.",
+  "name": "Lunarya Központ",
+  "description": "A Lunarya Központ a játékban: belépés a Lunarya szerverre a Központ-fiókoddal, a Központban beállított skinek, Discord-állapot és a Lunarya ablakikon.",
   "authors": [
     "Imperiu4s",
     "Noemi"

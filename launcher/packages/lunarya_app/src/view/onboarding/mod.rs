@@ -44,7 +44,8 @@ use crate::theme::{colors, rounded, text_size};
 use crate::ui::{border_all_color, entrance_motion_layer};
 
 pub fn onboarding_total(has_migration: bool, picks_location: bool) -> usize {
-    8 + usize::from(has_migration) + usize::from(picks_location)
+    // A Lunarya nem kérdez rá a csomagokra: a modulok maguktól települnek
+    6 + usize::from(has_migration) + usize::from(picks_location)
 }
 
 pub fn onboarding_step_index(route: &Route, has_migration: bool, picks_location: bool) -> usize {
@@ -58,10 +59,8 @@ pub fn onboarding_step_index(route: &Route, has_migration: bool, picks_location:
         Route::OnboardingMigration {} => 2 + location,
         Route::OnboardingLanguage {} => 2 + shift,
         Route::OnboardingAccount {} => 3 + shift,
-        Route::OnboardingBundlePicker {} => 4 + shift,
-        Route::OnboardingBundles {} => 5 + shift,
-        Route::OnboardingPreferences {} => 6 + shift,
-        Route::OnboardingSummary {} => 7 + shift,
+        Route::OnboardingPreferences {} => 4 + shift,
+        Route::OnboardingSummary {} => 5 + shift,
         _ => 0,
     }
 }
@@ -427,8 +426,6 @@ mod tests {
         routes.extend([
             Route::OnboardingLanguage {},
             Route::OnboardingAccount {},
-            Route::OnboardingBundlePicker {},
-            Route::OnboardingBundles {},
             Route::OnboardingPreferences {},
             Route::OnboardingSummary {},
         ]);

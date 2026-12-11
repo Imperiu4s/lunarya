@@ -75,7 +75,7 @@ pub(crate) fn shows_entry(route: &Route, mod_tabs: bool) -> bool {
     mod_tabs
         || !matches!(
             route,
-            Route::ClusterMods { .. } | Route::ClusterShaders { .. }
+            Route::ClusterModules { .. } | Route::ClusterMods { .. } | Route::ClusterShaders { .. }
         )
 }
 

@@ -1,7 +1,8 @@
-//! A Lunarya saját kliensmodja (főmenü egy kattintásos csatlakozással, modulok
-//! Jobb Shift menüvel, betöltőképernyő, ablakikon) a launcherbe építve
-//! A `client-mod/build.py` készíti; a kliens állandó része, csak azokba a
-//! példányokba kerül, amelyek verziójára készült
+//! A Lunarya Központ-modja (Központ-fiók a játékban, skinek, Discord-állapot,
+//! ablakikon) a launcherbe építve. A kliens felülete és moduljai (főmenü,
+//! Jobb Shift menü) a „Modules” csomagból jönnek (OneConfig- és PolyPlus-fork).
+//! A `client-mod/build.py` készíti; csak azokba a példányokba kerül, amelyek
+//! verziójára készült
 
 use std::path::Path;
 

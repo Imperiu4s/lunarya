@@ -30,6 +30,7 @@ pub enum ClusterViewShellTab {
     Logs,
     GameLog,
     Screenshots,
+    Modules,
     Mods,
     Shaders,
     Textures,
@@ -46,6 +47,7 @@ impl ClusterViewShellTab {
             Self::Logs => t("lunarya.layout.cluster.tab.logs"),
             Self::GameLog => t("lunarya.layout.cluster.tab.live_log"),
             Self::Screenshots => t("lunarya.layout.cluster.tab.screenshots"),
+            Self::Modules => t("lunarya.layout.cluster.tab.modules"),
             Self::Mods => t("lunarya.layout.cluster.tab.mods"),
             Self::Shaders => t("lunarya.layout.cluster.tab.shaders"),
             Self::Textures => t("lunarya.layout.cluster.tab.textures"),
@@ -62,6 +64,7 @@ impl ClusterViewShellTab {
             Self::Logs => Some(Route::ClusterLogs { cluster_id }),
             Self::GameLog => Some(Route::ProcessLogs { cluster_id }),
             Self::Screenshots => Some(Route::ClusterScreenshots { cluster_id }),
+            Self::Modules => Some(Route::ClusterModules { cluster_id }),
             Self::Mods => Some(Route::ClusterMods { cluster_id }),
             Self::Shaders => Some(Route::ClusterShaders { cluster_id }),
             Self::Textures => Some(Route::ClusterTextures { cluster_id }),
@@ -77,14 +80,15 @@ impl ClusterViewShellTab {
             Self::Overview => 0,
             Self::Logs => 1,
             Self::Screenshots => 2,
-            Self::Mods => 3,
-            Self::Shaders => 4,
-            Self::Textures => 5,
-            Self::Worlds => 6,
-            Self::DataPacks => 7,
-            Self::Litematica => 8,
-            Self::Settings => 9,
-            Self::GameLog => 10,
+            Self::Modules => 3,
+            Self::Mods => 4,
+            Self::Shaders => 5,
+            Self::Textures => 6,
+            Self::Worlds => 7,
+            Self::DataPacks => 8,
+            Self::Litematica => 9,
+            Self::Settings => 10,
+            Self::GameLog => 11,
         }
     }
 }
@@ -101,6 +105,7 @@ fn route_cluster(route: &Route) -> Option<(i64, ClusterViewShellTab)> {
         Route::ClusterLogs { cluster_id } => (*cluster_id, ClusterViewShellTab::Logs),
         Route::ProcessLogs { cluster_id } => (*cluster_id, ClusterViewShellTab::GameLog),
         Route::ClusterScreenshots { cluster_id } => (*cluster_id, ClusterViewShellTab::Screenshots),
+        Route::ClusterModules { cluster_id } => (*cluster_id, ClusterViewShellTab::Modules),
         Route::ClusterMods { cluster_id } => (*cluster_id, ClusterViewShellTab::Mods),
         Route::ClusterShaders { cluster_id } => (*cluster_id, ClusterViewShellTab::Shaders),
         Route::ClusterTextures { cluster_id } => (*cluster_id, ClusterViewShellTab::Textures),
@@ -153,7 +158,9 @@ impl Component for ClusterShell {
             || !show_mod_tabs
                 && matches!(
                     active_tab,
-                    ClusterViewShellTab::Mods | ClusterViewShellTab::Shaders
+                    ClusterViewShellTab::Modules
+                        | ClusterViewShellTab::Mods
+                        | ClusterViewShellTab::Shaders
                 );
         use_side_effect_with_deps(
             &hidden_tab.then_some(cluster_id),
@@ -426,6 +433,7 @@ fn cluster_tabs(
         Some(ClusterViewShellTab::Overview),
         Some(ClusterViewShellTab::Logs),
         Some(ClusterViewShellTab::Screenshots),
+        show_mod_tabs.then_some(ClusterViewShellTab::Modules),
         show_mod_tabs.then_some(ClusterViewShellTab::Mods),
         show_mod_tabs.then_some(ClusterViewShellTab::Shaders),
         Some(ClusterViewShellTab::Textures),

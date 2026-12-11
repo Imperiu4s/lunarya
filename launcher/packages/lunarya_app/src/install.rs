@@ -181,6 +181,9 @@ pub async fn cluster_update_notification(
     })
 }
 
+// Lunarya: indításkor nem kérdezünk a választható modokról (lásd
+// `resolve_optional_mods_before_launch`); a felajánló ablak kódja megmarad
+#[allow(dead_code)]
 pub async fn pending_optional_group(
     cluster_id: i64,
     pending: &[lunarya_core::PendingOptionalMod],

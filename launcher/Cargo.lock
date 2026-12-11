@@ -1282,6 +1282,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "cesu8"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c"
+
+[[package]]
 name = "cexpr"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2148,6 +2154,18 @@ dependencies = [
  "rayon-core",
  "smallvec",
  "zune-inflate",
+]
+
+[[package]]
+name = "fastnbt"
+version = "2.6.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f9dcc36fee27b17c9c183294d6e739cf218b01ce0fc545c31d8be3913d961731"
+dependencies = [
+ "byteorder",
+ "cesu8",
+ "serde",
+ "serde_bytes",
 ]
 
 [[package]]
@@ -3865,7 +3883,7 @@ checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
 
 [[package]]
 name = "lunarya_app"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -3924,7 +3942,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_auth"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -3948,7 +3966,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_cli"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "cargo-packager-updater",
@@ -3983,7 +4001,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_cluster"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "bytes 1.12.1",
  "chrono",
@@ -4007,7 +4025,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_common"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "directories",
  "interfrost",
@@ -4020,7 +4038,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_content"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "async-trait",
  "async_zip",
@@ -4049,7 +4067,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_core"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "async-compression",
@@ -4065,6 +4083,7 @@ dependencies = [
  "directories",
  "discord-rich-presence",
  "dunce",
+ "fastnbt",
  "futures-lite",
  "futures-util",
  "htmd",
@@ -4116,7 +4135,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_db"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "async-tempfile",
  "chrono",
@@ -4131,7 +4150,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_discord"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "chrono",
  "discord-rich-presence",
@@ -4143,7 +4162,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_events"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "thiserror 2.0.21",
  "tokio",
@@ -4153,7 +4172,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_java"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "astral-tokio-tar",
  "async-tempfile",
@@ -4178,7 +4197,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_macro"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4187,7 +4206,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_mc"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -4209,7 +4228,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_net"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -4231,7 +4250,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_polyplus"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "async-tungstenite 0.35.0",
  "bytes 1.12.1",
@@ -4259,7 +4278,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_protocol"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "anyhow",
  "directories",
@@ -5531,7 +5550,7 @@ checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
 
 [[package]]
 name = "polyio"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "astral-tokio-tar",
  "async-compression",
@@ -6626,6 +6645,16 @@ checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
  "serde_derive",
+]
+
+[[package]]
+name = "serde_bytes"
+version = "0.11.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a5d440709e79d88e51ac01c4b72fc6cb7314017bb7da9eeff678aa94c10e3ea8"
+dependencies = [
+ "serde",
+ "serde_core",
 ]
 
 [[package]]

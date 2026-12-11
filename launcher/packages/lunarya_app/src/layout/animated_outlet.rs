@@ -42,6 +42,7 @@ fn is_cluster_route(route: &Route) -> bool {
             | Route::ClusterLogs { .. }
             | Route::ProcessLogs { .. }
             | Route::ClusterScreenshots { .. }
+            | Route::ClusterModules { .. }
             | Route::ClusterMods { .. }
             | Route::ClusterShaders { .. }
             | Route::ClusterTextures { .. }

@@ -4,9 +4,16 @@ szabályzat, fordítások. A launcher innen tölti őket (GitHub raw, main ág).
 Használat:
   python tools/gen_lunarya_data.py arts
       a verziókártyák képei a weboldal panorámájából (saját kép, Pillow kell hozzá)
+  python -I tools/gen_lunarya_data.py forks
+      a lefordított OneConfig- és PolyPlus-fork (mods/oneconfig, mods/polyplus) a
+      mods/dist mappába, a kiadási nevükön (ezeket kell feltölteni a GitHub-kiadásba)
   python -I tools/gen_lunarya_data.py data <upstream-mappa>
       a OneClient nyilvános (GPL-3.0) csomagjaiból a Lunarya csomagjai: átnevezve,
-      a PolyPlus nélkül (az a Polyfrost szervereihez kapcsolódna), legfeljebb MC 26.3-ig
+      legfeljebb MC 26.3-ig. A Lunarya-modulok (OneConfig-menü, HUD, PolySprint,
+      Zoomify…) külön „Modules” csomagba kerülnek, ami mindig települ; ahol van saját
+      fork, ott a Polyfrost OneConfig/PolyPlus helyett a Lunarya változata. A többi
+      csomag (HUD, QoL, Utility, SkyBlock) választható, a Performance alapból települ.
+      LUNARYA_MODS_URL: a forkok letöltési címe (helyi teszthez pl. egy http.server)
 
 Az <upstream-mappa> a data-v2.polyfrost.org/oneclient letöltött másolata:
   bundles_metadata.json, mrpacks/*.mrpack, gen/versions/metadata.json
@@ -17,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
 import sys
 import time
@@ -29,8 +37,84 @@ LANG = ROOT / "launcher" / "packages" / "lunarya_app" / "lang"
 CRASHES = ROOT / "launcher" / "packages" / "lunarya_core" / "assets" / "crashes.json"
 
 MAX_MC = (26, 3)
-# A PolyPlus a Polyfrost kozmetikai/közösségi szerveréhez kapcsolódik; a saját később jön
+# A Polyfrost PolyPlus helyett a Lunarya saját forkja megy (FORKS), a Polyfrost szervereit nem hívja
 DROPPED_PROJECTS = {"Iw9mZi4a"}
+
+# ── Lunarya-modulok ──
+MODULES_CATEGORY = "Modules"
+# A OneClient moduljai (Modrinth-azonosító): mindig települnek, a launcher „Modulok” lapján látszanak
+MODULE_IDS = {
+    "1yIQcc2b",  # EvergreenHUD
+    "pWXJaKrX",  # VanillaHUD
+    "obfJASPU",  # PolyCrosshair
+    "HK3p7LMj",  # PolyNametag
+    "m3kNp1iP",  # PolyTime
+    "r8Cr8YRg",  # PolyWeather
+    "i9xRThb3",  # PolySprint
+    "Mptc0jo6",  # PolyHitbox
+    "xT45UG5o",  # PolyBlur
+    "8pJYUDNi",  # Chatting
+    "8LNT47ZH",  # ChatTweaks
+    "polyfrost-autotext",  # AutoText
+    "7hJZhArg",  # SoundTweaks
+    "6zatK8W5",  # DamageTint
+    "fLNnSWgM",  # ColorSaturation
+    "61g97TVF",  # OverflowParticles
+    "4Hfmgaef",  # OverflowAnimations
+    "sAFPANmp",  # BehindYou
+    "nZ3E8WQz",  # CrashPatch
+    "Gapz72zt",  # REDACTION
+    "6CCeZxnF",  # Hotwire (más modok beállításai a menüben)
+    "w7ThoJFB",  # Zoomify
+    "S1v2ASLQ",  # Freelook
+    "wdLuzzEP",  # Gamma Utils (fényerő)
+    "wql2D9Gj",  # OverlayTweaks (alacsony tűz)
+    "plzVz20Z",  # ShakeTweaks (sebzés-rázkódás)
+    "Eps2maQC",  # BlockHighlight
+}
+# A modulok könyvtárai (rejtve, a Modules csomaggal együtt települnek)
+MODULE_LIBS = {
+    "AibBIVmj",  # OneConfig (ahol van Lunarya-fork, azt váltja)
+    "eHe8QhtD",  # PolyCompose
+    "P7dR8mSH",  # Fabric API
+    "Ha28R6CL",  # Fabric Language Kotlin
+    "1eAoo2KR",  # YetAnotherConfigLib (Zoomify)
+    "9s6osm5g",  # Cloth Config
+    "mOgUt4GM",  # Mod Menu
+    "eXts2L7r",  # Placeholder API
+    "codAaoxh",  # MidnightLib
+    "Y8uFrUil",  # ukulib
+}
+ONECONFIG_ID = "AibBIVmj"
+# Ezek a csomagok választhatók (alapból nem települnek)
+OPT_IN_CATEGORIES = {"HUD", "QoL", "Utility", "SkyBlock"}
+
+# ── saját forkok ──
+FORK_BUILD = 1  # emeld, ha ugyanarra a verzióra új fork-jar készül
+FORK_DIR = ROOT / "mods" / "dist"
+MODS_URL = os.environ.get(
+    "LUNARYA_MODS_URL", "https://github.com/Imperiu4s/lunarya/releases/download/lunarya-mods"
+).rstrip("/")
+ICON_URL = "https://raw.githubusercontent.com/Imperiu4s/lunarya/main/assets/icon.png"
+FORKS = {
+    "oneconfig": {
+        "id": "lunarya-oneconfig",
+        "glob": "mods/oneconfig/minecraft/versions/{mc}-fabric/build/dist/OneConfig-{mc}-fabric-*.jar",
+        "hidden": True,
+        "type": "advanced",
+        "name": "Lunarya Menü (OneConfig)",
+        "description": "A Jobb Shift menü: a modulok és a modok beállításai egy helyen. A Polyfrost OneConfig alapján.",
+    },
+    "client": {
+        "id": "lunarya-client",
+        "glob": "mods/polyplus/versions/{mc}-fabric/build/libs/polyplus-*+{mc}.jar",
+        "hidden": False,
+        "type": "normal",
+        "name": "Lunarya Kliens",
+        "description": "A Lunarya kliens felülete: főmenü, szünetmenü, beállítások és betöltőképernyő. "
+        "A Polyfrost OneClient (PolyPlus) alapján.",
+    },
+}
 
 # (fájl, vízszintes eltolás 0..1, árnyalat RGB, erősség)
 ARTS = {
@@ -229,6 +313,109 @@ def rebrand_pack(raw: bytes) -> bytes:
     return buf.getvalue()
 
 
+def fork_name(kind: str, version: str, mc: str) -> str:
+    return f"lunarya-{kind}-{version}-l{FORK_BUILD}-{mc}.jar"
+
+
+def collect_forks() -> None:
+    """A lefordított forkok a mods/dist mappába, kiadási néven."""
+    FORK_DIR.mkdir(parents=True, exist_ok=True)
+    for old in FORK_DIR.glob("lunarya-*.jar"):
+        old.unlink()
+    versions = {p.name.removesuffix("-fabric") for p in ROOT.glob("mods/*/versions/*-fabric")}
+    versions |= {p.name.removesuffix("-fabric") for p in ROOT.glob("mods/oneconfig/minecraft/versions/*-fabric")}
+    for mc in sorted(versions, key=mc_tuple):
+        for kind, spec in FORKS.items():
+            found = [p for p in ROOT.glob(spec["glob"].format(mc=mc)) if "sources" not in p.name]
+            if len(found) != 1:
+                continue
+            jar = found[0]
+            with zipfile.ZipFile(jar) as z:
+                version = json.loads(z.read("fabric.mod.json"))["version"].split("+")[0]
+            target = FORK_DIR / fork_name(kind, version, mc)
+            shutil.copyfile(jar, target)
+            print("fork:", target.name, f"{target.stat().st_size / 1e6:.1f} MB")
+
+
+def fork_entries(mc: str) -> list[dict] | None:
+    """A Lunarya-forkok bejegyzései a Modules csomagba; None, ha erre a verzióra nincs mindkét fork."""
+    entries = []
+    for kind, spec in FORKS.items():
+        found = sorted(FORK_DIR.glob(f"lunarya-{kind}-*-{mc}.jar"))
+        if not found:
+            return None
+        jar = found[-1]
+        data = jar.read_bytes()
+        entries.append({
+            "path": f"mods/{jar.name}",
+            "hashes": {"sha1": hashlib.sha1(data).hexdigest(), "sha512": hashlib.sha512(data).hexdigest()},
+            "env": {"client": "required", "server": "unsupported"},
+            "downloads": [f"{MODS_URL}/{jar.name}"],
+            "fileSize": len(data),
+            "id": spec["id"],
+            "enabled": True,
+            "hidden": spec["hidden"],
+            "type": spec["type"],
+            "overrides": {
+                "name": spec["name"],
+                "description": spec["description"],
+                "authors": ["Imperiu4s", "Noemi"],
+                "icon": ICON_URL,
+            },
+        })
+    return entries
+
+
+def split_modules(mc: str, loader: str, packs: dict[str, dict]) -> dict:
+    """A modulok átkerülnek egy saját, mindig települő csomagba; a többi választható lesz."""
+    order = sorted(packs, key=lambda n: (not n.startswith(("hud", "qol", "utility")), n))
+    template = packs[order[0]]
+    files: list[dict] = []
+    seen: set[str] = set()
+    for name in order:
+        for f in packs[name]["files"]:
+            fid = f.get("id")
+            if fid in seen or fid not in MODULE_IDS | MODULE_LIBS:
+                continue
+            seen.add(fid)
+            f = dict(f)
+            if fid in MODULE_IDS:
+                f["enabled"], f["hidden"] = True, False
+            files.append(f)
+    forks = fork_entries(mc)
+    if forks:
+        files = [f for f in files if f.get("id") != ONECONFIG_ID] + forks
+    drop = MODULE_IDS | ({ONECONFIG_ID} if forks else set())
+    for idx in packs.values():
+        idx["files"] = [f for f in idx["files"] if f.get("id") not in drop]
+        if idx.get("category") in OPT_IN_CATEGORIES:
+            idx["enabled"] = False
+    pack_id = f"modules-{mc}-{loader}"
+    index = {k: v for k, v in template.items() if k != "files"}
+    index.update(
+        name=f"Lunarya {mc} {loader.capitalize()} [{MODULES_CATEGORY}]",
+        id=pack_id,
+        category=MODULES_CATEGORY,
+        enabled=True,
+        versionId="1.0.0",
+        updateUrl=f"lunarya/bundles/stable/{pack_id}.mrpack",
+        files=files,
+    )
+    return index
+
+
+def write_pack(index: dict, extras: list[tuple[str, bytes]]) -> bytes:
+    """Az mrpack: a modrinth.index.json és a többi fájl (overrides/) változatlanul."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as dst:
+        entries = [("modrinth.index.json", json.dumps(index, ensure_ascii=False, indent=1).encode("utf-8")), *extras]
+        for name, data in entries:
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            dst.writestr(info, data)
+    return buf.getvalue()
+
+
 def gen_bundles(upstream: Path) -> None:
     meta = json.loads((upstream / "bundles_metadata.json").read_text(encoding="utf-8"))
     stable = OUT / "bundles" / "stable"
@@ -240,10 +427,21 @@ def gen_bundles(upstream: Path) -> None:
         if not allowed(mc):
             continue
         for loader, entries in loaders.items():
+            packs: dict[str, dict] = {}
+            extras: dict[str, list[tuple[str, bytes]]] = {}
             for e in entries:
                 name = e["path"].rsplit("/", 1)[-1]
                 raw = (upstream / "mrpacks" / name).read_bytes()
-                packed = rebrand_pack(raw)
+                with zipfile.ZipFile(io.BytesIO(rebrand_pack(raw))) as z:
+                    packs[name] = json.loads(z.read("modrinth.index.json"))
+                    extras[name] = [(n, z.read(n)) for n in z.namelist() if n != "modrinth.index.json"]
+            modules = split_modules(mc, loader, packs)
+            # a Modules csomag a többiével azonos overrides/ fájlokat kapja (pl. fabric_loader_dependencies.json)
+            modules_name = f"{modules['id']}.mrpack"
+            extras[modules_name] = next(iter(extras.values()), [])
+            packs = {modules_name: modules, **packs}
+            for name, index in packs.items():
+                packed = write_pack(index, extras[name])
                 (stable / name).write_bytes(packed)
                 versions.setdefault(mc, {}).setdefault(loader, []).append(
                     {"path": f"/lunarya/bundles/stable/{name}", "sha1": hashlib.sha1(packed).hexdigest()}
@@ -292,7 +490,32 @@ def gen_misc() -> None:
     write_json(OUT / "bad-mods.json", {"bad-mods": []})
     write_json(OUT / "bad-modpacks.json", {"bad-modpacks": []})
     write_json(OUT / "improvements.json", {"improvements": []})
-    write_json(OUT / "servers.json", {"schema_version": 1, "servers": []})
+    # A Lunarya szerver kiemelve a kliens főmenüjében és a Többjátékos listában
+    write_json(
+        OUT / "servers.json",
+        {
+            "schema_version": 1,
+            "servers": [
+                {
+                    "id": "lunarya",
+                    "name": "Lunarya",
+                    "address": "node.solaryn.hu:25590",
+                    "outline_color": "#2B4BFF",
+                    "featured": {
+                        "campaign_id": "lunarya-main",
+                        "starts_at": "2026-01-01T00:00:00Z",
+                        "ends_at": "2099-12-31T23:59:59Z",
+                        "title": "Lunarya",
+                        "description": "A Lunarya magyar Minecraft-szervere: lobbi, minijátékok és közösség, a Lunarya klienssel.",
+                        "cta_label": "Csatlakozás",
+                        "image_url": None,
+                        "dismissible_in_main_menu": False,
+                        "dismissible_in_server_list": False,
+                    },
+                }
+            ],
+        },
+    )
     shutil.copyfile(CRASHES, OUT / "crashes.json")
 
     # Fordítások: a launcherbe épített magyar fájl hálózati frissítése
@@ -309,6 +532,8 @@ def gen_misc() -> None:
 def main() -> None:
     if len(sys.argv) >= 2 and sys.argv[1] == "arts":
         gen_arts()
+    elif len(sys.argv) >= 2 and sys.argv[1] == "forks":
+        collect_forks()
     elif len(sys.argv) >= 3 and sys.argv[1] == "data":
         upstream = Path(sys.argv[2])
         gen_versions(upstream)

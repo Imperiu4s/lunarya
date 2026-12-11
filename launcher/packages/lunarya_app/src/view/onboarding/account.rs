@@ -44,7 +44,7 @@ impl Component for OnboardingAccount {
             content,
             onboarding_nav(
                 Some(Route::OnboardingLanguage {}),
-                Route::OnboardingBundlePicker {},
+                Route::OnboardingPreferences {},
                 has_account,
             ),
         );

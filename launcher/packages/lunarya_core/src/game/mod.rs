@@ -12,6 +12,7 @@ pub(crate) mod natives;
 mod preflight;
 mod process;
 mod reattach;
+pub mod server_list;
 mod session;
 mod shared_dir;
 mod tail;

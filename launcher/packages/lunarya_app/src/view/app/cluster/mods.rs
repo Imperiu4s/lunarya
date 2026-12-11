@@ -20,12 +20,52 @@ use super::package_manager::{
 };
 use crate::hooks::use_cluster;
 
+/// A Lunarya moduljait (a mindig települő alapcsomagot) ez a csomagkategória jelöli
+pub const MODULES_CATEGORY: &str = "Modules";
+
+/// Igaz, ha a sor a Lunarya-modulok csomagjából jön
+pub fn is_module(item: &PackageEntry) -> bool {
+    item.categories
+        .iter()
+        .any(|category| category.eq_ignore_ascii_case(MODULES_CATEGORY))
+}
+
 #[derive(PartialEq)]
 pub struct ClusterMods {
     pub cluster_id: i64,
 }
 
 impl Component for ClusterMods {
+    fn render(&self) -> impl IntoElement {
+        ModsPage {
+            cluster_id: self.cluster_id,
+            modules: false,
+        }
+    }
+}
+
+/// A Lunarya-modulok külön oldalon, a játékos saját modjaitól elválasztva
+#[derive(PartialEq)]
+pub struct ClusterModules {
+    pub cluster_id: i64,
+}
+
+impl Component for ClusterModules {
+    fn render(&self) -> impl IntoElement {
+        ModsPage {
+            cluster_id: self.cluster_id,
+            modules: true,
+        }
+    }
+}
+
+#[derive(PartialEq)]
+struct ModsPage {
+    cluster_id: i64,
+    modules: bool,
+}
+
+impl Component for ModsPage {
     fn render(&self) -> impl IntoElement {
         let content = use_cluster_content(self.cluster_id, ContentType::Mod);
         let bundles = use_bundles_with_status(self.cluster_id);
@@ -42,7 +82,14 @@ impl Component for ClusterMods {
             return cluster_not_found();
         };
 
-        let all_categories = bundle_categories(&bundle_items);
+        let all_categories: Vec<String> = if self.modules {
+            Vec::new()
+        } else {
+            bundle_categories(&bundle_items)
+                .into_iter()
+                .filter(|category| !category.eq_ignore_ascii_case(MODULES_CATEGORY))
+                .collect()
+        };
         let mut items = bundle_packages(
             content_items,
             &bundle_items,
@@ -121,6 +168,19 @@ impl Component for ClusterMods {
             index += 1;
             !folded.contains(&(index - 1))
         });
+        let modules = self.modules;
+        items.retain(|item| is_module(item) == modules);
+        let (title, noun) = if modules {
+            (
+                t("lunarya.cluster.modules.title"),
+                t("lunarya.cluster.package_manager.noun.module.other"),
+            )
+        } else {
+            (
+                t("lunarya.cluster.mods.title"),
+                t("lunarya.cluster.package_manager.noun.mod.other"),
+            )
+        };
 
         cluster_content()
             .child(ModsFolderSync {
@@ -129,8 +189,8 @@ impl Component for ClusterMods {
             })
             .child(
                 PackageManager::new(
-                    t("lunarya.cluster.mods.title"),
-                    t("lunarya.cluster.package_manager.noun.mod.other"),
+                    title,
+                    noun,
                     "mod",
                     ContentType::Mod,
                     self.cluster_id,
