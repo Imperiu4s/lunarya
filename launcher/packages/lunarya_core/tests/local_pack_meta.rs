@@ -22,6 +22,15 @@ async fn write_zip(path: &Path, entries: &[(&str, &[u8])]) {
     writer.close().await.unwrap();
 }
 
+/// Áthelyezés akkor is, ha a két mappa külön meghajtón van (a CI-gépen a
+/// rendszer ideiglenes mappája és a munkaterület nem ugyanott van)
+fn move_file(from: &Path, to: &Path) {
+    if std::fs::rename(from, to).is_err() {
+        std::fs::copy(from, to).unwrap();
+        std::fs::remove_file(from).unwrap();
+    }
+}
+
 fn icon_bytes(reference: &str) -> Vec<u8> {
     std::fs::read(paths::local_image_path(reference).expect("a local: reference")).unwrap()
 }
@@ -92,12 +101,12 @@ async fn imported_packs_show_their_own_icon_and_a_plain_name() {
         .unwrap();
     let cached = paths::data_dir().unwrap().join(&row.path);
     let moved = scratch.dir_path().join("moved.zip");
-    std::fs::rename(&cached, &moved).unwrap();
+    move_file(&cached, &moved);
     let missing = fetch_package_meta(&ctx, ProviderId::Local, &ids)
         .await
         .unwrap();
     assert!(!missing.contains_key(&row.hash));
-    std::fs::rename(&moved, &cached).unwrap();
+    move_file(&moved, &cached);
     let meta = fetch_package_meta(&ctx, ProviderId::Local, &ids)
         .await
         .unwrap()
