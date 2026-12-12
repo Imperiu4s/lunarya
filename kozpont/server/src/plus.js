@@ -3,7 +3,7 @@
 // A barátságok közösek a weboldallal (friends tábla); a parti a memóriában él, mert csak játék közben számít.
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { q, tx, now } from './db.js';
+import { q, tx, now, onOpen } from './db.js';
 import { requireUser } from './auth.js';
 import { isOnline } from './playtime.js';
 import { fail, limit, sha256, USERNAME_RE } from './util.js';
@@ -322,11 +322,247 @@ router.get('/players/by-username/:name', (req, res) => {
   res.json({ id: u.uuid, username: u.username });
 });
 
-// Az üzenetek, a közös világok és a hang még nem érhetők el: üres listák, hogy a kliens ne jelezzen hibát
-router.get('/v1/groups', (_req, res) => res.json(page([])));
+// ── Csevegés: privát üzenetek, csoportok, parti ──────────────────
+// A kliens a PolyPlus „groups” API-ját használja. Privát üzenet csak barátok között mehet,
+// csoportba a tagok a saját barátaikat hívhatják meg; a parti csevegőjének tagjai a parti tagjai.
+
+const MESSAGE_MAX = 500;
+const GROUP_NAME_MAX = 32;
+const GROUP_SIZE = 20;
+const PAGE_SIZE = 50;
+const PAGE_MAX = 100;
+const NOBODY = '00000000-0000-0000-0000-000000000000';
+
+const chatGroup = (id) => q.get('SELECT * FROM chat_groups WHERE id = ?', Number(id) || 0);
+const chatMemberIds = (groupId) => q.all('SELECT user_id FROM chat_members WHERE group_id = ? ORDER BY joined_at', groupId).map((r) => r.user_id);
+const isChatMember = (groupId, userId) => Boolean(q.get('SELECT 1 FROM chat_members WHERE group_id = ? AND user_id = ?', groupId, userId));
+
+function messageJson(m) {
+  return {
+    id: m.id,
+    sender: (m.sender_id && uuidOf(m.sender_id)) || NOBODY,
+    content: m.content,
+    sent_at: iso(m.created_at),
+    edited_at: m.edited_at ? iso(m.edited_at) : null,
+    session_invite: null,
+  };
+}
+
+function groupJson(group, userId) {
+  const members = chatMemberIds(group.id).map(uuidOf).filter(Boolean);
+  const last = q.get('SELECT * FROM chat_messages WHERE group_id = ? ORDER BY id DESC LIMIT 1', group.id);
+  const read = q.get('SELECT last_read_id FROM chat_members WHERE group_id = ? AND user_id = ?', group.id, userId)?.last_read_id ?? 0;
+  const unread = Boolean(
+    q.get('SELECT 1 FROM chat_messages WHERE group_id = ? AND id > ? AND (sender_id IS NULL OR sender_id != ?) LIMIT 1', group.id, read, userId),
+  );
+  return {
+    id: group.id,
+    kind: group.kind,
+    name: group.name ?? null,
+    members,
+    last_message: last ? { content: last.content, sender: (last.sender_id && uuidOf(last.sender_id)) || NOBODY, sent_at: iso(last.created_at) } : null,
+    unread,
+    special: false,
+  };
+}
+
+/** A beszélgetés, ha tagja vagy; különben 404 (nem áruljuk el, hogy létezik). */
+function memberGroup(req) {
+  const group = chatGroup(req.params.id);
+  if (!group || !isChatMember(group.id, req.user.id)) plusFail(404, 'group_not_found', 'Nincs ilyen beszélgetés.');
+  return group;
+}
+
+function messageText(body) {
+  const content = String(body?.content ?? '').replace(/\r\n?/g, '\n').trim();
+  if (!content) plusFail(400, 'empty_message', 'Üres üzenetet nem küldhetsz.');
+  if ([...content].length > MESSAGE_MAX) plusFail(400, 'message_too_long', `Egy üzenet legfeljebb ${MESSAGE_MAX} karakter lehet.`);
+  return content;
+}
+
+function groupName(value) {
+  const name = String(value ?? '').replace(/\s+/g, ' ').trim();
+  if (!name) plusFail(400, 'invalid_name', 'Adj nevet a csoportnak.');
+  if ([...name].length > GROUP_NAME_MAX) plusFail(400, 'invalid_name', `A csoport neve legfeljebb ${GROUP_NAME_MAX} karakter lehet.`);
+  return name;
+}
+
+/** Privát üzenetet csak a barátodnak küldhetsz, és tiltás esetén egyik irányban sem. */
+function requireDmPeer(group, userId) {
+  const otherId = chatMemberIds(group.id).find((id) => id !== userId);
+  if (!otherId || blockedEither(userId, otherId) || !areFriends(userId, otherId)) {
+    plusFail(403, 'not_friends', 'Csak a barátaiddal cseveghetsz.');
+  }
+}
+
+function addChatMember(groupId, userId) {
+  q.run('INSERT OR IGNORE INTO chat_members (group_id, user_id, joined_at, last_read_id) VALUES (?, ?, ?, (SELECT COALESCE(MAX(id), 0) FROM chat_messages WHERE group_id = ?))', groupId, userId, now(), groupId);
+}
+
+function sendToGroup(groupId, packet) {
+  for (const id of chatMemberIds(groupId)) send(id, packet);
+}
+
+router.get('/v1/groups', (req, res) => {
+  const groups = q.all(
+    `SELECT g.* FROM chat_groups g JOIN chat_members m ON m.group_id = g.id AND m.user_id = ?
+     ORDER BY COALESCE((SELECT MAX(id) FROM chat_messages WHERE group_id = g.id), 0) DESC, g.created_at DESC`,
+    req.user.id,
+  );
+  res.json(page(groups.map((g) => groupJson(g, req.user.id))));
+});
+
 router.get('/groups/delegations', (_req, res) => res.json([]));
 router.get('/special-chat', (_req, res) => res.json({}));
 router.get('/sessions/invites/incoming', (_req, res) => res.json([]));
+
+/** Privát beszélgetés megnyitása (ha még nincs, létrejön). */
+router.post('/groups/dm/:player', (req, res) => {
+  const other = player(req.params.player);
+  if (other.id === req.user.id) plusFail(400, 'self', 'Magadnak nem írhatsz.');
+  const key = [req.user.id, other.id].sort((a, b) => a - b).join(':');
+  let group = q.get('SELECT * FROM chat_groups WHERE dm_key = ?', key);
+  if (!group) {
+    if (blockedEither(req.user.id, other.id) || !areFriends(req.user.id, other.id)) {
+      plusFail(403, 'not_friends', 'Csak a barátaiddal cseveghetsz.');
+    }
+    group = tx(() => {
+      const id = Number(q.run("INSERT INTO chat_groups (kind, dm_key, created_at) VALUES ('dm', ?, ?)", key, now()).lastInsertRowid);
+      addChatMember(id, req.user.id);
+      addChatMember(id, other.id);
+      return chatGroup(id);
+    });
+  }
+  res.json(groupJson(group, req.user.id));
+});
+
+/** Új csoport a megadott barátokkal. */
+router.post('/groups', (req, res) => {
+  limit(`plus-group|${req.user.id}`, 10, 600_000);
+  const name = groupName(req.body?.name);
+  const refs = Array.isArray(req.body?.members) ? req.body.members.slice(0, GROUP_SIZE * 2) : [];
+  const members = [];
+  for (const ref of refs) {
+    const u = findPlayer(ref);
+    if (!u || u.id === req.user.id || members.includes(u.id)) continue;
+    if (blockedEither(req.user.id, u.id) || !areFriends(req.user.id, u.id)) continue;
+    members.push(u.id);
+  }
+  if (members.length + 1 > GROUP_SIZE) plusFail(400, 'group_full', `Egy csoportban legfeljebb ${GROUP_SIZE} tag lehet.`);
+  const group = tx(() => {
+    const id = Number(q.run("INSERT INTO chat_groups (kind, name, owner_id, created_at) VALUES ('group', ?, ?, ?)", name, req.user.id, now()).lastInsertRowid);
+    addChatMember(id, req.user.id);
+    for (const userId of members) addChatMember(id, userId);
+    return chatGroup(id);
+  });
+  res.json(groupJson(group, req.user.id));
+});
+
+router.post('/groups/:id/members/:player', (req, res) => {
+  const group = memberGroup(req);
+  if (group.kind !== 'group') plusFail(400, 'not_a_group', 'Ebbe a beszélgetésbe nem hívhatsz meg senkit.');
+  const other = player(req.params.player);
+  if (!isChatMember(group.id, other.id)) {
+    if (blockedEither(req.user.id, other.id) || !areFriends(req.user.id, other.id)) {
+      plusFail(403, 'not_friends', 'Csak a barátaidat hívhatod meg.');
+    }
+    if (chatMemberIds(group.id).length >= GROUP_SIZE) plusFail(409, 'group_full', `Egy csoportban legfeljebb ${GROUP_SIZE} tag lehet.`);
+    addChatMember(group.id, other.id);
+  }
+  res.status(204).end();
+});
+
+/** Kilépés a csoportból, vagy (a tulajdonosnak) egy tag eltávolítása. */
+router.delete('/groups/:id/members/:player', (req, res) => {
+  const group = memberGroup(req);
+  if (group.kind !== 'group') plusFail(400, 'not_a_group', 'Ebből a beszélgetésből nem léphetsz ki.');
+  const other = player(req.params.player);
+  if (other.id !== req.user.id && group.owner_id !== req.user.id) plusFail(403, 'not_owner', 'Tagot csak a csoport létrehozója távolíthat el.');
+  tx(() => {
+    q.run('DELETE FROM chat_members WHERE group_id = ? AND user_id = ?', group.id, other.id);
+    const left = chatMemberIds(group.id);
+    if (left.length === 0) q.run('DELETE FROM chat_groups WHERE id = ?', group.id);
+    else if (group.owner_id === other.id) q.run('UPDATE chat_groups SET owner_id = ? WHERE id = ?', left[0], group.id);
+  });
+  res.status(204).end();
+});
+
+router.get('/groups/:id/messages', (req, res) => {
+  const group = memberGroup(req);
+  const count = Math.min(Math.max(Number(req.query.limit) || PAGE_SIZE, 1), PAGE_MAX);
+  const before = Number(req.query.before) || Number.MAX_SAFE_INTEGER;
+  const rows = q.all('SELECT * FROM chat_messages WHERE group_id = ? AND id < ? ORDER BY id DESC LIMIT ?', group.id, before, count);
+  res.json(rows.reverse().map(messageJson));
+});
+
+router.post('/groups/:id/messages', (req, res) => {
+  const group = memberGroup(req);
+  limit(`plus-msg|${req.user.id}`, 40, 60_000);
+  const content = messageText(req.body);
+  if (group.kind === 'dm') requireDmPeer(group, req.user.id);
+  const key = typeof req.body?.idempotency_key === 'string' ? req.body.idempotency_key.slice(0, 100) : null;
+  if (key) {
+    const same = q.get('SELECT * FROM chat_messages WHERE sender_id = ? AND idempotency_key = ?', req.user.id, key);
+    if (same) return res.json(messageJson(same));
+  }
+  const message = tx(() => {
+    const id = Number(
+      q.run('INSERT INTO chat_messages (group_id, sender_id, content, idempotency_key, created_at) VALUES (?, ?, ?, ?, ?)', group.id, req.user.id, content, key, now())
+        .lastInsertRowid,
+    );
+    q.run('UPDATE chat_members SET last_read_id = ? WHERE group_id = ? AND user_id = ?', id, group.id, req.user.id);
+    return q.get('SELECT * FROM chat_messages WHERE id = ?', id);
+  });
+  sendToGroup(group.id, { type: 'GroupMessageReceived', group_id: group.id, message_id: message.id, sender: req.user.uuid, content });
+  res.json(messageJson(message));
+});
+
+function ownMessage(req, group) {
+  const message = q.get('SELECT * FROM chat_messages WHERE id = ? AND group_id = ?', Number(req.params.mid) || 0, group.id);
+  if (!message) plusFail(404, 'message_not_found', 'Ez az üzenet már nem létezik.');
+  return message;
+}
+
+router.patch('/groups/:id/messages/:mid', (req, res) => {
+  const group = memberGroup(req);
+  const message = ownMessage(req, group);
+  if (message.sender_id !== req.user.id) plusFail(403, 'not_sender', 'Csak a saját üzenetedet szerkesztheted.');
+  const content = messageText(req.body);
+  q.run('UPDATE chat_messages SET content = ?, edited_at = ? WHERE id = ?', content, now(), message.id);
+  sendToGroup(group.id, { type: 'GroupMessageEdited', group_id: group.id, message_id: message.id, content });
+  res.json(messageJson(q.get('SELECT * FROM chat_messages WHERE id = ?', message.id)));
+});
+
+router.delete('/groups/:id/messages/:mid', (req, res) => {
+  const group = memberGroup(req);
+  const message = ownMessage(req, group);
+  if (message.sender_id !== req.user.id && group.owner_id !== req.user.id) plusFail(403, 'not_sender', 'Csak a saját üzenetedet törölheted.');
+  q.run('DELETE FROM chat_messages WHERE id = ?', message.id);
+  sendToGroup(group.id, { type: 'GroupMessageDeleted', group_id: group.id, message_id: message.id });
+  res.status(204).end();
+});
+
+router.post('/groups/:id/read/:mid', (req, res) => {
+  const group = memberGroup(req);
+  q.run('UPDATE chat_members SET last_read_id = MAX(last_read_id, ?) WHERE group_id = ? AND user_id = ?', Number(req.params.mid) || 0, group.id, req.user.id);
+  res.status(204).end();
+});
+
+router.post('/groups/:id/claim', (_req) => plusFail(404, 'group_not_found', 'Nincs ilyen beszélgetés.'));
+
+// A parti csevegője: a parti a memóriában él, így újraindításkor a régi parti-csevegők törlődnek
+onOpen.push(() => q.run("DELETE FROM chat_groups WHERE kind = 'party'"));
+
+function createPartyChat(party) {
+  const id = Number(q.run("INSERT INTO chat_groups (kind, name, owner_id, created_at) VALUES ('party', 'Party', ?, ?)", party.leader, now()).lastInsertRowid);
+  party.chatGroupId = id;
+}
+
+function dropPartyChat(party) {
+  if (party.chatGroupId) q.run('DELETE FROM chat_groups WHERE id = ?', party.chatGroupId);
+  party.chatGroupId = null;
+}
+
 
 // ── Parti ────────────────────────────────────────────────────────
 
@@ -358,7 +594,7 @@ function partyJson(party) {
     leader: uuidOf(party.leader),
     created_at: iso(party.createdAt),
     settings: { ...party.settings },
-    chat_group_id: null,
+    chat_group_id: party.chatGroupId ?? null,
     voice: { room_name: null, transport: 'p2p', rtc_available: false },
     members,
   };
@@ -385,6 +621,7 @@ function createParty(userId, body) {
     members: new Map(),
   };
   parties.set(party.id, party);
+  createPartyChat(party);
   join(party, userId);
   return party;
 }
@@ -392,6 +629,7 @@ function createParty(userId, body) {
 function join(party, userId) {
   party.members.set(userId, { joinedAt: now(), state: null, hardMuted: false, soundboardMuted: false });
   memberships.set(userId, party.id);
+  if (party.chatGroupId) addChatMember(party.chatGroupId, userId);
 }
 
 function inviteJson(invite) {
@@ -418,6 +656,7 @@ function closeInvite(invite, status) {
 
 function disband(party, reason) {
   parties.delete(party.id);
+  dropPartyChat(party);
   for (const userId of party.members.keys()) {
     memberships.delete(userId);
     send(userId, { type: 'PartyLeft', party_id: party.id, reason });
@@ -429,6 +668,7 @@ function disband(party, reason) {
 function removeMember(party, userId, reason) {
   party.members.delete(userId);
   memberships.delete(userId);
+  if (party.chatGroupId) q.run('DELETE FROM chat_members WHERE group_id = ? AND user_id = ?', party.chatGroupId, userId);
   if (reason !== 'left') send(userId, { type: 'PartyLeft', party_id: party.id, reason });
   if (party.members.size === 0) {
     disband(party, 'disbanded');

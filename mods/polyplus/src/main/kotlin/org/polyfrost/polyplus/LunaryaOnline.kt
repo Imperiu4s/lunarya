@@ -1,9 +1,10 @@
 package org.polyfrost.polyplus
 
 /**
- * Lunarya: a PolyPlus online funkciói közül a barátok és a parti a Lunarya Központon keresztül mennek
- * ([SOCIAL]); a többi (chat, kozmetikumok, hang, világmegosztás) a saját Lunarya+ szerverig kikapcsolva
- * marad, és a Polyfrost szolgáltatásait egyáltalán nem hívjuk.
+ * Lunarya: a PolyPlus online funkciói közül a barátok, a parti és a csevegés (privát, csoportos és
+ * parti-üzenetek) a Lunarya Központon keresztül mennek ([SOCIAL]); a többi (globális chat, kozmetikumok,
+ * hang, világmegosztás) a saját Lunarya+ szerverig kikapcsolva marad, és a Polyfrost szolgáltatásait
+ * egyáltalán nem hívjuk.
  */
 object LunaryaOnline {
     /** A teljes Lunarya+ szerver (még nincs élesben) */
@@ -21,7 +22,7 @@ object LunaryaOnline {
     /** A launcher-token a Központhoz; a launcher környezeti változóban adja át, nem a parancssorban */
     private val SESSION: String? = System.getenv("LUNARYA_SESSION")?.trim()?.takeIf { it.isNotEmpty() && it.length < 200 }
 
-    /** Barátok és parti a Központon keresztül (a Lunarya-fiókkal indított játékban) */
+    /** Barátok, parti és csevegés a Központon keresztül (a Lunarya-fiókkal indított játékban) */
     @JvmField
     val SOCIAL: Boolean = !ENABLED && CENTER != null && SESSION != null
 
@@ -36,7 +37,7 @@ object LunaryaOnline {
     /** A Központ ezeket az útvonalakat szolgálja ki; a többi online funkció kérését el sem küldjük */
     private val SOCIAL_PATHS = listOf(
         "/v1/social/", "/social/", "/players/", "/account/status", "/websocket",
-        "/v1/groups", "/groups/delegations", "/special-chat", "/sessions/invites/incoming",
+        "/v1/groups", "/groups/", "/special-chat", "/sessions/invites/incoming",
         "/v1/party",
     )
 

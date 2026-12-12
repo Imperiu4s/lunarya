@@ -178,6 +178,11 @@ object PartyRepository {
         val accepted = party?.takeIf { it.members.any { member -> isSelf(member.player) } }
         if (!updateParty(since) { accepted }) return
         accepted?.let { PlayerNamesRepository.resolve(it.members.map(PartyMember::player)) }
+        // Lunarya: a parti csevegője a beszélgetések listájában jelenik meg, ezért az új partinál frissül
+        val chat = accepted?.chatGroupId
+        if (chat != null && org.polyfrost.polyplus.client.social.GroupsRepository.groups.value.none { it.id == chat }) {
+            org.polyfrost.polyplus.client.social.GroupsRepository.syncGroups()
+        }
     }
 
     private fun applyMemberState(partyId: String, player: String, state: MemberState) {

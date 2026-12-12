@@ -209,7 +209,6 @@ internal fun RosterRow(state: SocialPageState, person: SocialPerson) {
 
 @Composable
 private fun RowActions(state: SocialPageState, person: SocialPerson, ink: Color) {
-    if (org.polyfrost.polyplus.LunaryaOnline.SOCIAL) return
     IconButton(
         icon = SOCIAL_ASSETS + "message-chat-circle.svg",
         contentDescription = "Message",

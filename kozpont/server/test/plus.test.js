@@ -288,11 +288,124 @@ test('parti: meghívás, elfogadás, állapot, vezetőváltás, kirúgás és fe
   r = await call('GET', '/api/plus/v1/party', undefined, bence.token);
   assert.equal(r.status, 204);
 
-  // a nem támogatott funkciók üres listát adnak
+  // a feloszlatott parti csevegője megszűnt; a nem támogatott funkciók érthető választ adnak
   r = await call('GET', '/api/plus/v1/groups?limit=50', undefined, bence.token);
   assert.deepEqual(r.json, { items: [], cursor: null });
   r = await call('GET', '/api/plus/cosmetics/catalog', undefined, bence.token);
   assert.equal(r.status, 404);
   aws.close();
   bws.close();
+});
+
+test('csevegés: privát üzenet barátnak, élő értesítés, olvasottság, szerkesztés és törlés', async () => {
+  // Anna és Bence barátok, Cili nem barátja Annának
+  let r = await call('POST', `/api/plus/groups/dm/${cili.uuid}`, undefined, anna.token);
+  assert.equal(r.status, 403);
+  assert.equal(r.json.error, 'not_friends');
+
+  r = await call('POST', `/api/plus/groups/dm/${bence.uuid}`, undefined, anna.token);
+  ok(r);
+  const dm = r.json;
+  assert.equal(dm.kind, 'dm');
+  assert.deepEqual([...dm.members].sort(), [anna.uuid, bence.uuid].sort());
+  // ugyanaz a beszélgetés mindkét irányból
+  r = await call('POST', `/api/plus/groups/dm/${anna.uuid}`, undefined, bence.token);
+  assert.equal(r.json.id, dm.id);
+
+  const bws = await connect(bence.token);
+  r = await call('POST', `/api/plus/groups/${dm.id}/messages`, { content: '  Szia Bence!  ', idempotency_key: 'k1' }, anna.token);
+  ok(r);
+  const sent = r.json;
+  assert.equal(sent.content, 'Szia Bence!');
+  assert.equal(sent.sender, anna.uuid);
+  const got = await bws.next('GroupMessageReceived');
+  assert.deepEqual([got.group_id, got.message_id, got.sender, got.content], [dm.id, sent.id, anna.uuid, 'Szia Bence!']);
+  // ugyanazzal a kulccsal nem lesz dupla üzenet
+  r = await call('POST', `/api/plus/groups/${dm.id}/messages`, { content: 'Szia Bence!', idempotency_key: 'k1' }, anna.token);
+  assert.equal(r.json.id, sent.id);
+
+  r = await call('GET', '/api/plus/v1/groups', undefined, bence.token);
+  assert.equal(r.json.items.length, 1);
+  assert.equal(r.json.items[0].unread, true);
+  assert.equal(r.json.items[0].last_message.content, 'Szia Bence!');
+  r = await call('GET', '/api/plus/v1/groups', undefined, anna.token);
+  assert.equal(r.json.items[0].unread, false);
+
+  r = await call('GET', `/api/plus/groups/${dm.id}/messages`, undefined, bence.token);
+  assert.equal(r.json.length, 1);
+  ok(await call('POST', `/api/plus/groups/${dm.id}/read/${sent.id}`, undefined, bence.token), 204);
+  r = await call('GET', '/api/plus/v1/groups', undefined, bence.token);
+  assert.equal(r.json.items[0].unread, false);
+
+  // üres és túl hosszú üzenet
+  assert.equal((await call('POST', `/api/plus/groups/${dm.id}/messages`, { content: '   ' }, bence.token)).status, 400);
+  assert.equal((await call('POST', `/api/plus/groups/${dm.id}/messages`, { content: 'a'.repeat(501) }, bence.token)).status, 400);
+
+  // szerkeszteni és törölni csak a sajátját lehet
+  r = await call('PATCH', `/api/plus/groups/${dm.id}/messages/${sent.id}`, { content: 'Szia!' }, bence.token);
+  assert.equal(r.status, 403);
+  r = await call('PATCH', `/api/plus/groups/${dm.id}/messages/${sent.id}`, { content: 'Szia!' }, anna.token);
+  ok(r);
+  assert.ok(r.json.edited_at);
+  assert.equal((await bws.next('GroupMessageEdited')).content, 'Szia!');
+  assert.equal((await call('DELETE', `/api/plus/groups/${dm.id}/messages/${sent.id}`, undefined, bence.token)).status, 403);
+  ok(await call('DELETE', `/api/plus/groups/${dm.id}/messages/${sent.id}`, undefined, anna.token), 204);
+  assert.equal((await bws.next('GroupMessageDeleted')).message_id, sent.id);
+
+  // kívülálló nem látja, és tiltás után nem lehet írni
+  assert.equal((await call('GET', `/api/plus/groups/${dm.id}/messages`, undefined, cili.token)).status, 404);
+  ok(await call('POST', `/api/plus/social/blocked/${anna.uuid}`, undefined, bence.token), 204);
+  r = await call('POST', `/api/plus/groups/${dm.id}/messages`, { content: 'Hahó' }, anna.token);
+  assert.equal(r.status, 403);
+  ok(await call('DELETE', `/api/plus/social/blocked/${anna.uuid}`, undefined, bence.token), 204);
+  bws.close();
+});
+
+test('csevegés: csoport a barátokkal, meghívás, kilépés és a parti csevegője', async () => {
+  // újra barátok (a tiltás megszüntette a barátságot)
+  const req = await call('POST', `/api/plus/social/requests/${bence.uuid}`, undefined, anna.token);
+  ok(await call('POST', `/api/plus/social/requests/${req.json.id}/accept`, undefined, bence.token), 204);
+
+  // a nem barát Cili kimarad a csoportból, és meghívni sem lehet
+  let r = await call('POST', '/api/plus/groups', { name: '  Esti   csapat ', members: [bence.uuid, cili.uuid] }, anna.token);
+  ok(r);
+  const group = r.json;
+  assert.equal(group.kind, 'group');
+  assert.equal(group.name, 'Esti csapat');
+  assert.deepEqual([...group.members].sort(), [anna.uuid, bence.uuid].sort());
+  assert.equal((await call('POST', `/api/plus/groups/${group.id}/members/${cili.uuid}`, undefined, anna.token)).status, 403);
+  assert.equal((await call('POST', '/api/plus/groups', { name: ' ', members: [] }, anna.token)).status, 400);
+
+  ok(await call('POST', `/api/plus/groups/${group.id}/messages`, { content: 'Ki jön ma?' }, bence.token));
+  // tagot csak a létrehozó távolíthat el; kilépni bárki kiléphet
+  assert.equal((await call('DELETE', `/api/plus/groups/${group.id}/members/${anna.uuid}`, undefined, bence.token)).status, 403);
+  ok(await call('DELETE', `/api/plus/groups/${group.id}/members/${bence.uuid}`, undefined, bence.token), 204);
+  assert.equal((await call('GET', `/api/plus/groups/${group.id}/messages`, undefined, bence.token)).status, 404);
+  ok(await call('DELETE', `/api/plus/groups/${group.id}/members/${anna.uuid}`, undefined, anna.token), 204);
+  r = await call('GET', '/api/plus/v1/groups', undefined, anna.token);
+  assert.equal(r.json.items.some((g) => g.id === group.id), false);
+
+  // a parti csevegője a parti tagjaival együtt változik
+  r = await call('POST', '/api/plus/v1/party', {}, anna.token);
+  ok(r);
+  const chatId = r.json.chat_group_id;
+  assert.ok(chatId);
+  const invite = await call('POST', '/api/plus/v1/party/invites', { player: bence.uuid }, anna.token);
+  ok(invite);
+  r = await call('POST', `/api/plus/v1/party/invites/${invite.json.id}/accept`, {}, bence.token);
+  ok(r);
+  assert.equal(r.json.chat_group_id, chatId);
+  r = await call('GET', '/api/plus/v1/groups', undefined, bence.token);
+  const partyChat = r.json.items.find((g) => g.id === chatId);
+  assert.equal(partyChat.kind, 'party');
+  assert.deepEqual([...partyChat.members].sort(), [anna.uuid, bence.uuid].sort());
+  const aws = await connect(anna.token);
+  ok(await call('POST', `/api/plus/groups/${chatId}/messages`, { content: 'Mehetünk?' }, bence.token));
+  assert.equal((await aws.next('GroupMessageReceived')).group_id, chatId);
+  // a partiból kilépő már nem olvassa, a feloszlatott parti csevegője megszűnik
+  ok(await call('POST', '/api/plus/v1/party/leave', undefined, bence.token), 204);
+  assert.equal((await call('GET', `/api/plus/groups/${chatId}/messages`, undefined, bence.token)).status, 404);
+  ok(await call('DELETE', '/api/plus/v1/party', undefined, anna.token), 204);
+  assert.equal((await call('GET', `/api/plus/groups/${chatId}/messages`, undefined, anna.token)).status, 404);
+  aws.close();
 });

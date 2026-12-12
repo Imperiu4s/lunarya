@@ -92,7 +92,7 @@ ONECONFIG_ID = "AibBIVmj"
 OPT_IN_CATEGORIES = {"HUD", "QoL", "Utility", "SkyBlock"}
 
 # ── saját forkok ──
-FORK_BUILD = 2  # emeld, ha ugyanarra a verzióra új fork-jar készül
+FORK_BUILD = 3  # emeld, ha ugyanarra a verzióra új fork-jar készül
 FORK_DIR = ROOT / "mods" / "dist"
 MODS_URL = os.environ.get(
     "LUNARYA_MODS_URL", "https://github.com/Imperiu4s/lunarya/releases/download/lunarya-mods"

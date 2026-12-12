@@ -452,6 +452,36 @@ const MIGRATIONS = [
   CREATE INDEX blocks_blocked ON blocks(blocked_id);
   ALTER TABLE users ADD COLUMN appear_offline INTEGER NOT NULL DEFAULT 0;
   `,
+  // 5: csevegés a kliensben – privát üzenetek, csoportok és a parti csevegője
+  `
+  CREATE TABLE chat_groups (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    name TEXT,
+    owner_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    dm_key TEXT UNIQUE,
+    created_at INTEGER NOT NULL
+  );
+  CREATE TABLE chat_members (
+    group_id INTEGER NOT NULL REFERENCES chat_groups(id) ON DELETE CASCADE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    joined_at INTEGER NOT NULL,
+    last_read_id INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (group_id, user_id)
+  );
+  CREATE INDEX chat_members_user ON chat_members(user_id);
+  CREATE TABLE chat_messages (
+    id INTEGER PRIMARY KEY,
+    group_id INTEGER NOT NULL REFERENCES chat_groups(id) ON DELETE CASCADE,
+    sender_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    content TEXT NOT NULL,
+    idempotency_key TEXT,
+    created_at INTEGER NOT NULL,
+    edited_at INTEGER
+  );
+  CREATE INDEX chat_messages_group ON chat_messages(group_id, id);
+  CREATE UNIQUE INDEX chat_messages_idem ON chat_messages(sender_id, idempotency_key) WHERE idempotency_key IS NOT NULL;
+  `,
 ];
 
 let db;
