@@ -291,6 +291,7 @@ internal class LiveSocialSource : SocialSource {
     override fun message(person: SocialPerson) = openDirect(person.id)
 
     override fun openDirect(player: String) {
+        if (org.polyfrost.polyplus.LunaryaOnline.SOCIAL) return
         GroupsRepository.openDirectMessage(player) { result ->
             result.onSuccess { group -> ClientPlatform.runOnMain { openChat(group.id, PlayerNamesRepository.nameOr(player)) } }
         }

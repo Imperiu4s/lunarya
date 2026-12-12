@@ -285,7 +285,7 @@ private fun rememberOnlineFriends(availability: SocialAvailability): List<Online
     val names by PlayerNamesRepository.names.collectAsState()
     val online = friends.filter { it.online }
     val allowed = availability != SocialAvailability.Declined
-    LaunchedEffect(allowed) { if (allowed && PrivacyConsent.allowsOnlineServices()) FriendsRepository.refreshAll() }
+    LaunchedEffect(allowed) { if (allowed && PrivacyConsent.allowsSocial()) FriendsRepository.refreshAll() }
     LaunchedEffect(online) { PlayerNamesRepository.resolve(online.map { it.player }) }
     return online.map { OnlineFriend(names[it.player] ?: PlayerNamesRepository.nameOr(it.player), seedOf(it.player), true, "Online") }
 }

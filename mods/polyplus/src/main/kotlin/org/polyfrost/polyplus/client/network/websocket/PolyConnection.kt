@@ -84,7 +84,7 @@ object PolyConnection {
     }
 
     fun applyConsent() {
-        if (PrivacyConsent.allowsOnlineServices()) {
+        if (PrivacyConsent.allowsSocial()) {
             if (job == null) start()
         } else {
             close()
@@ -125,7 +125,7 @@ object PolyConnection {
     }
 
     fun sendMessage(message: String): Result<Unit> {
-        if (!PrivacyConsent.allowsOnlineServices()) {
+        if (!PrivacyConsent.allowsSocial()) {
             return Result.failure(IllegalStateException("Lunarya online features are disabled"))
         }
 
@@ -149,7 +149,7 @@ object PolyConnection {
     }
 
     private fun start() {
-        if (!PrivacyConsent.allowsOnlineServices()) {
+        if (!PrivacyConsent.allowsSocial()) {
             LOGGER.info("Lunarya WebSocket disabled: the Terms of Service and Privacy Policy were not accepted.")
             return
         }

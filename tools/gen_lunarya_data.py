@@ -38,7 +38,10 @@ CRASHES = ROOT / "launcher" / "packages" / "lunarya_core" / "assets" / "crashes.
 
 MAX_MC = (26, 3)
 # A Polyfrost PolyPlus helyett a Lunarya saját forkja megy (FORKS), a Polyfrost szervereit nem hívja
-DROPPED_PROJECTS = {"Iw9mZi4a"}
+# A CrashPatch (nZ3E8WQz) sem kell: a Polyfrost összeomlás-szolgáltatására épül, és a Not Enough Crashes
+# nélkül (ami csak a választható Utility csomagban van) el sem indul vele a játék. Ha egyik csomag sem
+# hozza, a launcher a meglévő példányokból is eltávolítja.
+DROPPED_PROJECTS = {"Iw9mZi4a", "nZ3E8WQz"}
 
 # ── Lunarya-modulok ──
 MODULES_CATEGORY = "Modules"
@@ -62,7 +65,6 @@ MODULE_IDS = {
     "61g97TVF",  # OverflowParticles
     "4Hfmgaef",  # OverflowAnimations
     "sAFPANmp",  # BehindYou
-    "nZ3E8WQz",  # CrashPatch
     "Gapz72zt",  # REDACTION
     "6CCeZxnF",  # Hotwire (más modok beállításai a menüben)
     "w7ThoJFB",  # Zoomify
@@ -90,7 +92,7 @@ ONECONFIG_ID = "AibBIVmj"
 OPT_IN_CATEGORIES = {"HUD", "QoL", "Utility", "SkyBlock"}
 
 # ── saját forkok ──
-FORK_BUILD = 1  # emeld, ha ugyanarra a verzióra új fork-jar készül
+FORK_BUILD = 2  # emeld, ha ugyanarra a verzióra új fork-jar készül
 FORK_DIR = ROOT / "mods" / "dist"
 MODS_URL = os.environ.get(
     "LUNARYA_MODS_URL", "https://github.com/Imperiu4s/lunarya/releases/download/lunarya-mods"
@@ -340,8 +342,14 @@ def collect_forks() -> None:
 def fork_entries(mc: str) -> list[dict] | None:
     """A Lunarya-forkok bejegyzései a Modules csomagba; None, ha erre a verzióra nincs mindkét fork."""
     entries = []
+    # a javítóverziók (pl. 26.1.2) a fő verzió forkját kapják (26.1), ha nincs külön
+    candidates = [mc] + ([".".join(mc.split(".")[:2])] if mc.count(".") == 2 and mc.startswith("2") else [])
     for kind, spec in FORKS.items():
-        found = sorted(FORK_DIR.glob(f"lunarya-{kind}-*-{mc}.jar"))
+        found = []
+        for cand in candidates:
+            found = sorted(FORK_DIR.glob(f"lunarya-{kind}-*-{cand}.jar"))
+            if found:
+                break
         if not found:
             return None
         jar = found[-1]

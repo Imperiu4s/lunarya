@@ -14,6 +14,9 @@ kiegészítő feltételek, ill. GPL-3.0). Ez a szkript:
 
 Többször is lefuttatható: ami már Lunarya, azt nem bántja. Ha egy csere nem
 talál semmit (mert az upstream kód megváltozott), hibával megáll.
+
+A 3. fázistól (barátok, parti, magyar menü, saját ikonok) a forkokat közvetlenül
+szerkesztjük a `mods/` alatt; ez a szkript csak a kezdeti átnevezést írja le.
 """
 
 from __future__ import annotations
@@ -48,9 +51,12 @@ def edit(path: Path, pairs: list[tuple[str, str]]) -> None:
     text = read(path)
     changed = text
     for old, new in pairs:
+        # előbb az újat keressük: ha a csere a régit is tartalmazza, újrafuttatáskor nem szúrja be még egyszer
+        if new in changed:
+            continue
         if old in changed:
             changed = changed.replace(old, new)
-        elif new not in changed:
+        else:
             problems.append(f"{path.relative_to(ROOT)}: nem található: {old[:80]!r}")
     if changed != text:
         write(path, changed)
@@ -194,32 +200,8 @@ def oneconfig() -> None:
         ('PageText.translatable("oneconfig.pagegroup.oneconfig", "OneConfig")',
          'PageText.translatable("oneconfig.pagegroup.oneconfig", "Lunarya")'),
     ])
-    # Készítők: elöl a Lunarya, alatta a OneConfig eredeti készítői változatlanul
-    edit(internal / "kotlin/org/polyfrost/oneconfig/internal/ui/screens/Credits.kt", [
-        ('private val people = listOf(\n', '''// Lunarya: a Lunarya készítői; a OneConfig készítői alább, változatlanul
-private val lunaryaPeople = listOf(
-    Person("Imperiu4s", role("lunarya", "Lunarya"), null),
-    Person("Noemi", role("lunarya", "Lunarya"), null),
-)
-
-private val people = listOf(
-'''),
-        ('    val shownPeople = remember(query) {',
-         '    val shownLunarya = remember(query) { if (query.isEmpty()) lunaryaPeople else lunaryaPeople.filter { searchMatches("${it.name} ${it.role}", query) } }\n'
-         '    val shownPeople = remember(query) {'),
-        ('''            if (shownPeople.isNotEmpty()) {
-                GroupHeading(translated("oneconfig.credits.people", "People"))''', '''            if (shownLunarya.isNotEmpty()) {
-                GroupHeading("Lunarya")
-                PeopleGrid(shownLunarya)
-            }
-            if (shownPeople.isNotEmpty()) {
-                GroupHeading("OneConfig (Polyfrost)")'''),
-        ('if (shownPeople.isEmpty() && shownThankedPeople.isEmpty()',
-         'if (shownLunarya.isEmpty() && shownPeople.isEmpty() && shownThankedPeople.isEmpty()'),
-        ('''            rememberSvgResourcePainter("assets/oneconfig/brand/by-polyfrost.svg")?.let { poly ->
-                Image(painter = poly, contentDescription = "Polyfrost", modifier = Modifier.size(104.dp, 18.dp))
-            }''', '''            Text("Imperiu4s és Noemi", color = theme.textColor, fontSize = theme.typography.small.fontSize)'''),
-    ])
+    # Készítők (Credits.kt): a Lunarya saját változata közvetlenül a forkban van
+    # (csak Imperiu4s és Noemi, alul a GPL-3.0 licencsor)
     # A többi, a felületen megjelenő angol szöveg
     for path in list((oc / "minecraft/src/main").rglob("*.kt")) + list((oc / "minecraft/src/main").rglob("*.java")) \
             + list((oc / "modules").rglob("src/main/**/*.kt")) + list((oc / "modules").rglob("src/main/**/*.java")):

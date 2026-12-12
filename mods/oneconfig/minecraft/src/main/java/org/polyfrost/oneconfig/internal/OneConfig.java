@@ -193,7 +193,7 @@ public class OneConfig implements ClientModInitializer {
             //~ if >= 26.2 'gui.getChat' -> 'gui.hud.getChat'
             Minecraft.getInstance().gui.hud.getChat()
                     //~ if >= 26.1 'addMessage' -> 'addClientSystemMessage'
-                    .addClientSystemMessage(Component.literal("Failed to open OneConfig UI: " + t.getMessage() + ". Please report this!")
+                    .addClientSystemMessage(Component.literal("Failed to open the Lunarya menu: " + t.getMessage() + ". Please report this!")
                             .withStyle(
                                     ChatFormatting.RED));
             throw t;

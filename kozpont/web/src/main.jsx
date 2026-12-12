@@ -2,8 +2,6 @@ import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/sora';
 import './styles.css';
 import { AuthProvider, useAuth } from './auth.jsx';
 import Shell, { AuthLayout, RequireUser } from './components/Layout.jsx';

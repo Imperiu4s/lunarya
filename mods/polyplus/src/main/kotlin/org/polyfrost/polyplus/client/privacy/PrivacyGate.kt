@@ -27,6 +27,15 @@ private fun backendHost(): String? =
 val PrivacyGate = createClientPlugin("PolyPlusPrivacyGate") {
     onRequest { request, _ ->
         if (!isPolyfrostHost(request.url.host, backendHost())) return@onRequest
+        if (org.polyfrost.polyplus.LunaryaOnline.SOCIAL) {
+            // Lunarya: barát/party módban csak a Központ által kiszolgált útvonalak mennek ki
+            val encoded = request.url.build().encodedPath
+            if (!encoded.startsWith("/api/plus/")) return@onRequest
+            if (!org.polyfrost.polyplus.LunaryaOnline.allowsSocialPath(encoded.removePrefix("/api/plus"))) {
+                throw OnlineServicesDisabledException(request.url.buildString())
+            }
+            return@onRequest
+        }
         if (!PrivacyConsent.allowsOnlineServices()) {
             throw OnlineServicesDisabledException(request.url.buildString())
         }

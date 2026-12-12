@@ -331,7 +331,7 @@ class OneConfigUIScreen @JvmOverloads constructor(
         try {
             shell.session.updatePlayerName(Minecraft.getInstance().user.name)
         } catch (t: Throwable) {
-            UiErrors.warn("Failed to read the player name for the OneConfig UI", t)
+            UiErrors.warn("Failed to read the player name for the Lunarya menu", t)
             shell.session.updatePlayerName("Player")
         }
         val keepFocus = if (shell.search.fieldFocused) SearchFocus.Focus else SearchFocus.Unfocus
@@ -351,7 +351,7 @@ class OneConfigUIScreen @JvmOverloads constructor(
                 shell.session.updateVersionLabel(loaderStr)
             }
         } catch (t: Throwable) {
-            UiErrors.warn("Failed to build the version label for the OneConfig UI", t)
+            UiErrors.warn("Failed to build the version label for the Lunarya menu", t)
             shell.session.updateVersionLabel("Lunarya")
         }
 

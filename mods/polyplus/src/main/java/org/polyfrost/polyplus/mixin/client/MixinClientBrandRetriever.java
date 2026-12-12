@@ -12,6 +12,6 @@ public abstract class MixinClientBrandRetriever {
         // some 1.8.9 servers block "fabric" because of ViaFabricPlus
         //? if = 1.8.9
         //if ("fabric".equals(original)) return "oneclient";
-        return "oneclient (" + original + ")";
+        return "LunaryaClient (" + original + ")";
     }
 }

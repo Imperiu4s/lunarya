@@ -3883,7 +3883,7 @@ checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
 
 [[package]]
 name = "lunarya_app"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -3942,7 +3942,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_auth"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -3966,7 +3966,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_cli"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "anyhow",
  "cargo-packager-updater",
@@ -4001,7 +4001,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_cluster"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "bytes 1.12.1",
  "chrono",
@@ -4025,7 +4025,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_common"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "directories",
  "interfrost",
@@ -4038,7 +4038,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_content"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "async-trait",
  "async_zip",
@@ -4067,7 +4067,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_core"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "anyhow",
  "async-compression",
@@ -4135,7 +4135,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_db"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "async-tempfile",
  "chrono",
@@ -4150,7 +4150,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_discord"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "chrono",
  "discord-rich-presence",
@@ -4162,7 +4162,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_events"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "thiserror 2.0.21",
  "tokio",
@@ -4172,7 +4172,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_java"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "astral-tokio-tar",
  "async-tempfile",
@@ -4197,7 +4197,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_macro"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4206,7 +4206,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_mc"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -4228,7 +4228,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_net"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -4250,7 +4250,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_polyplus"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "async-tungstenite 0.35.0",
  "bytes 1.12.1",
@@ -4278,7 +4278,7 @@ dependencies = [
 
 [[package]]
 name = "lunarya_protocol"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "anyhow",
  "directories",
@@ -5550,7 +5550,7 @@ checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
 
 [[package]]
 name = "polyio"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "astral-tokio-tar",
  "async-compression",

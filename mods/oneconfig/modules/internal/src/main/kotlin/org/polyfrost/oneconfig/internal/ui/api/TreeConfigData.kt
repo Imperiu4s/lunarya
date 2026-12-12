@@ -7,8 +7,9 @@ import org.polyfrost.oneconfig.api.platform.v1.ModInfo
 import org.polyfrost.oneconfig.api.toggle.v1.ModToggle
 import org.polyfrost.oneconfig.api.ui.v1.ModCardIcons
 import org.polyfrost.oneconfig.api.ui.v1.ModToggles
+import org.polyfrost.oneconfig.internal.ui.components.LunaryaText
 import org.polyfrost.oneconfig.internal.ui.components.asRenderText
-import org.polyfrost.oneconfig.internal.ui.components.localizedValue
+import org.polyfrost.oneconfig.internal.ui.components.localizedName
 
 class TreeConfigData(
     val tree: Tree,
@@ -17,7 +18,13 @@ class TreeConfigData(
 ) : ConfigData {
     override val id: String get() = tree.id ?: ""
     override val title: Any
-        get() = localizedValue(tree.getMetadata<Any>("mod_card_title") ?: tree.title ?: id) ?: id
+        get() = localizedName(tree.getMetadata<Any>("mod_card_title") ?: tree.title ?: id) ?: id
+
+    init {
+        // a mod neve a menü minden helyén (oldalcím, keresés) eredeti alakjában marad
+        LunaryaText.name(tree.title)
+        LunaryaText.name(tree.getMetadata<Any>("mod_card_title"))
+    }
 
     /**
      * Explicit open handler or the tree's "on_click" metadata used by compat entries that open a mod's

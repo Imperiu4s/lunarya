@@ -1,0 +1,220 @@
+preferences.ui_sounds.title	Felülethangok
+preferences.ui_sounds.description	Hangeffektusok a Lunarya menü és a HUD-szerkesztő használatakor.
+preferences.menu_sounds.title	Menühangok
+preferences.menu_sounds.description	Hang a Lunarya képernyőinek megnyitásakor és bezárásakor.
+preferences.click_sounds.title	Kattintáshangok
+preferences.click_sounds.description	Hang a Lunarya vezérlőire kattintáskor.
+preferences.slider_sounds.title	Csúszkahangok
+preferences.slider_sounds.description	Kattogó hang csúszkák és rendezhető listák húzásakor.
+preferences.hud_editor_sounds.title	HUD-szerkesztő hangjai
+preferences.hud_editor_sounds.description	Hang a HUD-elemek kijelölésekor, húzásakor és átméretezésekor.
+preferences.ui_ambience.title	Háttérhang
+preferences.ui_ambience.description	Lágy háttérzene szól, amíg a Lunarya menü vagy a HUD-szerkesztő nyitva van.
+preferences.duck_music.title	Halkabb zene a háttérhang alatt
+preferences.duck_music.description	Lehalkítja a Minecraft zenéjét, amíg a Lunarya háttérhangja szól.
+preferences.ui_sound_volume.title	Felülethangok hangereje
+preferences.ui_sound_volume.description	A Lunarya felület-hangeffektusainak hangereje.
+preferences.ui_ambience_volume.title	Háttérhang hangereje
+preferences.ui_ambience_volume.description	A Lunarya háttérhangjának hangereje.
+preferences.page_animation_duration.title	Oldalanimáció hossza
+preferences.page_animation_duration.description	Az oldalak közötti átmenet hossza másodpercben.
+preferences.category.general	Általános
+preferences.show_first_launch_message.title	Üdvözlő üzenet
+preferences.show_first_launch_message.description	Megjeleníti az üdvözlő üzenetet a Lunarya első indításakor.
+preferences.profile_switch_toast.title	Értesítés profilváltáskor
+preferences.profile_switch_toast.description	Értesítést mutat, amikor egy profilbillentyű átváltja a profilodat.
+notification.first_launch.title	Üdv a Lunaryán!
+notification.first_launch.message	Nyomd meg a(z) „%s” billentyűt: egy helyen éred el az összes mod beállítását.
+notification.first_launch.message_controller	A szünetmenüből nyisd meg a Lunaryát: egy helyen éred el az összes mod beállítását.
+pause_menu.open	Lunarya
+hud.tour.menu	A szerkesztő bemutatója
+hud.tour.next	Tovább
+hud.tour.back	Vissza
+hud.tour.skip	Bemutató kihagyása
+hud.tour.finish	Kész
+hud.tour.welcome.title	Üdv a HUD-szerkesztőben
+hud.tour.welcome.body	Itt helyezheted el és formázhatod a HUD-jaidat. Nézzük meg röviden az alapokat.
+hud.tour.adding.title	HUD-ok hozzáadása
+hud.tour.adding.body	Kattints egy HUD-ra a könyvtárban, és a képernyő közepére kerül, vagy húzd oda, ahová szeretnéd. A legtöbb HUD többször is hozzáadható, mindegyik saját beállításokkal.
+hud.tour.adding.body_controller	Válassz egy HUD-ot a könyvtárban, és az A gombbal a képernyő közepére kerül. A legtöbb HUD többször is hozzáadható, mindegyik saját beállításokkal.
+hud.tour.dragging.title	Mozgatás és átméretezés
+hud.tour.dragging.body	Húzással mozgathatod a HUD-ot; a képernyő széléhez és más HUD-okhoz igazodik. Az Alt nyomva tartásával szabadon teheted le. A sarkát húzva átméretezheted. Üres területen húzva egyszerre több HUD-ot jelölhetsz ki.
+hud.tour.dragging.body_controller	A vállgombokkal választhatsz HUD-ot. A jobb karral mozgathatod, a képernyő széléhez és más HUD-okhoz igazodik. A d-pad apránként tolja, a ravaszok átméretezik. Többet úgy jelölhetsz ki, hogy a Start gombbal megtartod a mostanit, majd a vállgombokkal hozzáadod a következőt.
+hud.tour.merging.title	HUD-ok összevonása
+hud.tour.merging.body	Tedd a HUD-okat egymás fölé vagy egymás mellé, és a hátterük egy alakzattá olvad össze. Bármelyiket húzva együtt mozognak. Ha egyet ki akarsz venni, előbb kattints rá, aztán húzd el.
+hud.tour.merging.body_controller	Tedd a HUD-okat egymás fölé vagy egymás mellé, és a hátterük egy alakzattá olvad össze. A jobb kar csak a kijelölt HUD-okat mozgatja, így ha egyet külön mozgatsz, kiválik. Együtt mozgatáshoz a Start gombbal tarts meg egyet kijelölve, majd a vállgombokkal add hozzá a többit.
+hud.tour.merging.task	Próbáld ki: tegyél egy HUD-ot közvetlenül egy másik fölé vagy alá, amíg a hátterük össze nem olvad.
+hud.tour.merging.task_add	Próbáld ki: adj hozzá még egy szöveges HUD-ot a könyvtárból, és tedd közvetlenül az első fölé vagy alá.
+hud.tour.merging.task_done	Szép, a hátterük összeolvadt.
+hud.tour.anchoring.title	HUD-ok rögzítése
+hud.tour.anchoring.body	Jobb kattintással nyisd meg ezt a menüt egy HUD-on, és válaszd a Rögzítést. Kattints egy pontra a HUD-odon, majd egy másik HUD egy pontjára. Ezután követi azt a HUD-ot, bárhová kerül.
+hud.tour.anchoring.body_controller	Az X gombbal nyisd meg ezt a menüt egy HUD-on, és válaszd a Rögzítést. A d-paddel és az A gombbal válassz egy pontot a HUD-odon, majd egy másik HUD-on. A vállgombokkal válthatsz a HUD-ok között. Ezután követi azt a HUD-ot, bárhová kerül.
+hud.tour.settings.title	Beállítások
+hud.tour.settings.body	Egy HUD-ra kattintva nyílik meg ez a panel. A Beállítások fülön a HUD saját opciói és a megjelenési helyei vannak.
+hud.tour.settings.body_controller	Jelölj ki egy HUD-ot, és az A gombbal nyílik meg ez a panel. A Beállítások fülön a HUD saját opciói és a megjelenési helyei vannak.
+hud.tour.style.title	Stílus
+hud.tour.style.body	A Stílus fülön a HUD megjelenését állíthatod: a szövegét, színeit, árnyékát és hátterét, az összevonást is.
+hud.tour.fonts.title	Betűk és szöveg
+hud.tour.fonts.body	A Stílus Szöveg részén válthatsz a Minecraft és a Poppins betűtípus között, és állíthatod a méretet, a vastagságot, a stílust és a kis- és nagybetűket.
+hud.tour.layout.title	Elrendezés
+hud.tour.layout.body	Az Elrendezés fülön a helyzet, a méretarány, a méret, az igazítás és a belső margó állítható.
+hud.tour.done.title	Minden készen áll
+hud.tour.done.body	Ha újra látni szeretnéd, kattints jobb gombbal egy üres területre, és válaszd A szerkesztő bemutatóját.
+hud.tour.done.body_controller	Ha újra látni szeretnéd, nyomd meg az X gombot, és válaszd A szerkesztő bemutatóját.
+combat	Harc
+qol	Kényelem
+hypixel	Hypixel
+other	Egyéb
+performance	Teljesítmény
+visuals	Látvány
+hud	HUD
+utility	Hasznos
+info	Információ
+player	Játékos
+compat	Kompatibilitás
+textinput.placeholder	Írj be szöveget…
+numberinput.placeholder	Írj be egy számot…
+filepicker.placeholder	Válassz fájlt…
+filepicker.browse	Tallózás
+picker.title	Kiválasztás
+picker.search	Keresés név vagy azonosító alapján
+picker.empty	Nincs találat
+picker.unavailable	Nem elérhető
+effectlist.add	Effektek kiválasztása
+effectlist.title	Effektek kiválasztása
+effectlist.search	Keresés név vagy azonosító alapján
+effectlist.empty	Nincs ilyen effekt
+effectlist.unavailable	Nem elérhető effekt
+itemlist.add	Tárgyak kiválasztása
+itemlist.title	Tárgyak kiválasztása
+itemlist.search	Keresés név vagy azonosító alapján
+itemlist.empty	Nincs ilyen tárgy
+itemlist.unavailable	Nem elérhető tárgy
+itemlist.catalog_unavailable	A Minecraft tárgylistája nem érhető el
+pagegroup.mods_and_options	Modok és beállítások
+pagegroup.personalization	Testreszabás
+pagegroup.oneconfig	Lunarya
+page.mods.title	Modok
+page.mods.search	Modok szűrése
+page.profiles.title	Profilok
+page.profiles.search	Profilok szűrése
+page.keybinds.title	Billentyűk
+page.keybinds.search	Billentyűk szűrése
+page.themes.title	Témák
+page.themes.search	Témák szűrése
+page.preferences.title	Beállítások
+page.preferences.search	Beállítások szűrése
+page.changelog.title	Változásnapló
+page.changelog.search	Változásnapló szűrése
+page.credits.title	Készítők
+page.credits.search	Készítők szűrése
+page.hotwire.title	Hotwire (béta)
+page.hotwire.search	Keresés a Hotwire-ben…
+page.hotwire.add.as_planned	Hozzáadás
+page.hotwire.add.back	Vissza
+page.hotwire.add.cancel	Mégse
+page.hotwire.add.downloading	Letöltés… %s%%
+page.hotwire.add.hint	Válassz egy mod-jar fájlt. A Hotwire előbb megmutatja, mit változtatna, és ha a mod már telepítve van, frissíti.
+page.hotwire.add.next_start	Hozzáadás a következő indításkor
+page.hotwire.add.now	Hozzáadás most
+page.hotwire.add.pause	Szünet
+page.hotwire.add.paused	Szüneteltetve: %s%%
+page.hotwire.add.pick	Mod-jar kiválasztása
+page.hotwire.add.pick_filter	Mod-jar fájlok
+page.hotwire.add.reopen	Mentés és hozzáadás
+page.hotwire.add.resume	Folytatás
+page.hotwire.add.save	Mentés a Letöltésekbe
+page.hotwire.add.search	Modok keresése…
+page.hotwire.add.title	Mod hozzáadása vagy frissítése
+page.hotwire.add.waiting	Várakozás a Hotwire-re…
+page.hotwire.add.working	A Hotwire dolgozik rajta… %s%%
+page.hotwire.add_mods	Modok hozzáadása
+page.hotwire.applied.next_start	A következő indításkor érvényes: %s.
+page.hotwire.applied.now	Most érvényesítve: %s.
+page.hotwire.change.as_planned	Alkalmazás
+page.hotwire.change.next_start	Alkalmazás a következő indításkor
+page.hotwire.change.now	Alkalmazás most
+page.hotwire.change.reopen	Mentés és alkalmazás
+page.hotwire.downloads_folder	Letöltések mappa
+page.hotwire.filter.updates	Van frissítés
+page.hotwire.filter.libraries	Könyvtárak
+page.hotwire.hint	Az itt kikapcsolt modok minden profilból kikerülnek. A mod kártyáján lévő kapcsoló csak az aktuális profilban szünetelteti.
+page.hotwire.layout.grid	Rács
+page.hotwire.layout.list	Lista
+page.hotwire.modrinth.downloads	%s letöltés
+page.hotwire.modrinth.failed	Nem sikerült elérni a Modrinthot
+page.hotwire.modrinth.install	Telepítés
+page.hotwire.modrinth.install_named	%s telepítése
+page.hotwire.modrinth.open_named	%s megnyitása a Modrinthon
+page.hotwire.modrinth.loading	Keresés a Modrinthon…
+page.hotwire.modrinth.more	Továbbiak betöltése
+page.hotwire.modrinth.more_failed	Nem sikerült többet betölteni: %s
+page.hotwire.modrinth.none	Nincs mit hozzáadni. A meglévő és a következő indításkor hozzáadandó modok nem szerepelnek itt.
+page.hotwire.modrinth.update	Frissítés
+page.hotwire.modrinth.update_named	%s frissítése
+page.hotwire.no_match	Nincs találat.
+page.hotwire.report.copied	Hibajelentés kimásolva. Illeszd be oda, ahol segítséget kérsz.
+page.hotwire.report.copy	Hibajelentés másolása
+page.hotwire.report.failed	Nem sikerült megírni a hibajelentést: %s
+page.hotwire.report.path_copied	A hibajelentés elkészült, a helyét kimásoltuk.
+page.hotwire.report.written	A hibajelentésed itt van: %s.
+page.hotwire.result.done	Kész.
+page.hotwire.result.failed	Ez nem sikerült.
+page.hotwire.result.reopen	A befejezéshez nyisd meg újra a világodat.
+page.hotwire.source.file	Fájlból
+page.hotwire.source.modrinth	Modrinth
+page.hotwire.source.updates	Frissítések
+page.hotwire.switch.checking	Annak ellenőrzése, mit változtat…
+page.hotwire.switch.clear	Törlés
+page.hotwire.switch.mixed	%s átváltása
+page.hotwire.switch.off	%s kikapcsolása
+page.hotwire.switch.on	%s bekapcsolása
+page.hotwire.switch.reopen	Mentés és %s átváltása
+page.hotwire.switch.reopen.title	A befejezéshez nyisd meg újra a világodat
+page.hotwire.switch.leave	Kilépés és %s átváltása
+page.hotwire.switch.leave.title	A befejezéshez lépj ki a szerverről
+page.hotwire.switch.running	Átváltás… %s%%
+page.hotwire.switch.selected	%s kijelölve
+page.hotwire.switch.starting	A Hotwire még indul, ezért a modok még nem válthatók.
+page.hotwire.switch.pick_limit	Egyszerre legfeljebb %s modot választhatsz. Előbb váltsd át ezeket, aztán válassz többet.
+page.hotwire.tile.off	kikapcsolva
+page.hotwire.unavailable	A Hotwire nem érhető el.
+page.hotwire.update.as_planned	Frissítés
+page.hotwire.update.next_start	Frissítés a következő indításkor
+page.hotwire.update.now	Frissítés most
+page.hotwire.update.reopen	Mentés és frissítés
+page.hotwire.update.self	A Hotwire játék közben nem tudja frissíteni önmagát, ezért a következő indításkor frissül.
+page.hotwire.update_available	Frissítés érhető el
+page.hotwire.updates.bar	%s frissítése
+page.hotwire.updates.check	Frissítések keresése
+page.hotwire.updates.checking	Frissítések keresése…
+page.hotwire.updates.downloading	%s letöltése… %s%%
+page.hotwire.updates.failed	Nem sikerült frissítéseket keresni
+page.hotwire.updates.none	Minden naprakész.
+page.hotwire.updates.off	A frissítéskeresés ki van kapcsolva
+page.hotwire.updates.off.text	A Hotwire beállításai szerint csak kérésre keres.
+page.hotwire.updates.reopen	Ehhez menteni és újranyitni kell a világodat, ezért külön frissítsd.
+page.hotwire.updates.review	Frissítések áttekintése
+page.hotwire.updates.running	%s frissítése…
+changelog.installed	Telepítve
+changelog.developers	Mod-fejlesztőknek
+changelog.empty	Ehhez a kiadáshoz nem tartozik változásnapló
+changelog.loading	Változásnapló betöltése
+changelog.nomatch	Egy kiadás sem illik erre: „%s”
+changelog.modrinth.loading	Változásnapló betöltése
+changelog.modrinth.failed	Nem sikerült betölteni a változásnaplót
+changelog.modrinth.retry	Újra
+changelog.modrinth.empty	Ehhez a verzióhoz nincs változásnapló
+changelog.modrinth.open	Megnyitás a Modrinthon
+changelog.kind.added	Új
+changelog.kind.changed	Változott
+changelog.kind.deprecated	Elavult
+changelog.kind.removed	Eltávolítva
+changelog.kind.fixed	Javítva
+changelog.kind.security	Biztonság
+credits.people	Készítők
+credits.nomatch	Senki sem illik erre: „%s”
+sidebar.edit_hud	HUD szerkesztése
+sidebar.about	Változásnapló és készítők
+sidebar.more	+%s további
+header.search	Keresés…

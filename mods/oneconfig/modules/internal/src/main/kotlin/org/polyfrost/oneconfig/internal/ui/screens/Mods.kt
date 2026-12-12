@@ -687,7 +687,8 @@ fun ModCard(
                 if (preview != null) {
                     preview(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp))
                 } else if (icon != null) {
-                    Icon(icon, color = theme.textColor, modifier = Modifier.size(48.dp))
+                    // Lunarya: a Lunarya-jelvény (fekete alapon fehér hold) a saját színeivel jelenik meg
+                    Icon(icon, color = if (icon.endsWith("/lunarya.svg")) Color.Unspecified else theme.textColor, modifier = Modifier.size(48.dp))
                 } else {
                     Text(
                         remember(mod.title) { mod.title.asRenderText() },

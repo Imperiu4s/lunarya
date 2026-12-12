@@ -154,6 +154,8 @@ object PolyPlusClient {
                 if (status.value < HttpStatusCode.BadRequest.value) return@validateResponse
                 if (status == HttpStatusCode.Unauthorized) return@validateResponse
                 if (response.request.url.host != apiHost()) return@validateResponse
+                // Lunarya: barát/party módban a Központnak csak a /api/plus része a PolyPlus-szerver
+                if (org.polyfrost.polyplus.LunaryaOnline.SOCIAL && !response.request.url.encodedPath.startsWith("/api/plus/")) return@validateResponse
 
                 val text = runSuspendCatching { response.bodyAsText() }.getOrDefault("")
                 throw if (status.value >= 500) {

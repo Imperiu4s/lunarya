@@ -298,10 +298,11 @@ class OneClientPauseScreen(
         PolyPlusOneConfigIntegration.openMods()
     }
 
-    internal val online: Boolean get() = PrivacyConsent.allowsOnlineServices()
+    // Lunarya: a közösségi rész (barátok, parti) a Központon is működik, a világmegosztás csak a teljes online móddal
+    internal val online: Boolean get() = PrivacyConsent.allowsSocial()
 
     internal val canHost: Boolean
-        get() = online && PauseWorldAccess.singleplayer && capture.entry(PauseSlot.WORLD) == null
+        get() = PrivacyConsent.allowsOnlineServices() && PauseWorldAccess.singleplayer && capture.entry(PauseSlot.WORLD) == null
 
     @Composable
     override fun Content() {

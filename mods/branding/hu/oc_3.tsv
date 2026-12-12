@@ -1,0 +1,220 @@
+header.filter	Szűrés
+header.filter.page	%s szűrése
+header.filter.mod	Szűrés ebben a modban
+header.more	További műveletek
+header.mod.copy_code	Beállításkód másolása
+header.mod.paste_code	Beállításkód beillesztése
+header.mod.paste_code.none	Előbb másold ki ennek a modnak egy beállításkódját.
+header.mod.original_menu	Eredeti menü megnyitása
+header.mod.copied	Beállításkód kimásolva
+header.mod.copied.text	Egy másik telepítésben illeszd be a(z) %s modba, és ugyanezek a beállítások lesznek.
+header.mod.copy_failed	Nem sikerült kimásolni a beállításokat
+header.mod.paste.title	Beilleszted a beállításokat ebbe: %s?
+header.mod.paste.text	A kódban lévő beállítások felülírják a mostaniakat. Amit a kód nem tartalmaz, az változatlan marad.
+header.mod.paste.confirm	Beállítások beillesztése
+header.mod.paste_failed	Nem sikerült beilleszteni a beállításokat
+header.mod.pasted	Beállítások beillesztve
+header.mod.pasted.one	1 beállítás érvényesítve.
+header.mod.pasted.text	%s beállítás érvényesítve.
+header.mod.paste.wrong_mod	Ez a kód egy másik modhoz tartozik.
+header.mod.paste.corrupt	Ez a kód sérült vagy hiányos.
+sidebar.search	Keresés
+palette.placeholder	Modok, beállítások, billentyűk és oldalak keresése
+palette.empty	Nincs találat erre: „%s”
+palette.group.pages	Oldalak
+palette.group.mods	Modok
+palette.group.mod_settings	Modbeállítások
+palette.group.oneconfig	Lunarya-beállítások
+palette.group.keybinds	Billentyűk
+palette.key.escape	Esc
+palette.key.enter	Enter
+palette.hint.move	Mozgás
+palette.hint.open	Megnyitás
+palette.hint.scope	Keres a modok, beállítások, billentyűk és oldalak között
+header.byline	készítette: %s
+header.byline.more	készítette: %s és még %s…
+header.author	Szerző: %s
+header.credits	Közreműködők: %s
+header.version	Verzió: %s
+search.searching	Keresés…
+search.no_results	Nincs találat erre: „%s”
+search.mods_header	MODOK
+search.no_settings	Nincsenek beállítások.
+search.no_settings_match	Egy beállítás sem illik erre: „%s”
+search.no_keybinds	Nincsenek billentyűk.
+search.no_keybinds_match	Egy billentyű sem illik erre: „%s”
+key.mouse	%1$s. gomb
+key.mouse.left	Bal gomb
+key.mouse.middle	Középső gomb
+key.mouse.right	Jobb gomb
+ui.search.clear	Keresés törlése
+ui.select.expanded	kinyitva
+ui.select.collapsed	becsukva
+ui.number.increase	Növelés
+ui.number.decrease	Csökkentés
+ui.confirm.armed	Kattints újra: %s
+ui.toast.dismiss	Elvetés
+ui.dialog.save	Mentés
+colour	Szín
+control.on	Be
+control.off	Ki
+control.mixed	Vegyes
+keybind.none	Nincs
+keybind.recording	Nyomj meg billentyűket…
+controller.category	Lunarya
+controller.open_menu	Lunarya megnyitása
+controller.open_hud_editor	HUD szerkesztése
+controller.options	Beállítások
+controller.turn_on	Bekapcsolás
+controller.turn_off	Kikapcsolás
+controller.toggle	Váltás
+ui.loading	Betöltés
+ui.retry	Újra
+ui.selection.count	%s kijelölve
+ui.selection.clear	Kijelölés törlése
+ui.image.previous	Előző kép
+ui.image.next	Következő kép
+ui.image.position	%s / %s
+ui.select.placeholder	Válassz
+ui.select.none	Nincs
+ui.select.count	%s kijelölve
+ui.splitbutton.more	További lehetőségek
+ui.more_actions	További műveletek
+ui.range.start	Kezdet
+ui.range.end	Vég
+ui.selection.select	Kijelölés
+ui.selection.deselect	Kijelölés megszüntetése
+ui.image.thumbnail	%s. kép
+ui.filmstrip.previous	Korábbiak
+ui.filmstrip.next	Későbbiek
+ui.panel.close	Bezárás
+ui.panel.back	Vissza
+ui.radial.hint.pointer	Esc: mégse
+ui.radial.hint.steered	Jobb kattintás: mégse
+ui.radial.hint.numbers	%s billentyűk: választás, Esc: mégse
+ui.radial.page	%s. oldal / %s
+ui.shortcuts.title	Gyorsbillentyűk
+ui.shortcuts.close	Bezárás
+menu.text.cut	Kivágás
+menu.text.copy	Másolás
+menu.text.paste	Beillesztés
+menu.text.select_all	Az összes kijelölése
+menu.option.reset	Visszaállítás alapértékre
+menu.option.copy_value	Érték másolása
+menu.option.paste_value	Érték beillesztése
+menu.option.copy_hex	Hex kód másolása
+menu.option.paste_hex	Hex kód beillesztése
+group.menu.reset	Visszaállítás alapértékekre
+group.menu.reset.title	Visszaállítod: %s?
+group.menu.reset.text	A csoport minden beállítása visszaáll az alapértékére. Ez nem vonható vissza.
+group.menu.reset.confirm	Beállítások visszaállítása
+group.menu.reset.disabled	Ebben a csoportban nincs visszaállítható alapérték.
+group.menu.reset.locked	Ezek a beállítások kikapcsolt állapotban nem állíthatók vissza.
+mods.toggle.locked	Ezt a modot máshol kapcsolják be és ki.
+format.time.just_now	épp most
+format.time.moment	mindjárt
+format.time.seconds_ago	%s másodperce
+format.time.minute_ago	%s perce
+format.time.minutes_ago	%s perce
+format.time.hour_ago	%s órája
+format.time.hours_ago	%s órája
+format.time.day_ago	%s napja
+format.time.days_ago	%s napja
+format.time.month_ago	%s hónapja
+format.time.months_ago	%s hónapja
+format.time.year_ago	%s éve
+format.time.years_ago	%s éve
+format.time.in_seconds	%s másodperc múlva
+format.time.in_minute	%s perc múlva
+format.time.in_minutes	%s perc múlva
+format.time.in_hour	%s óra múlva
+format.time.in_hours	%s óra múlva
+format.time.in_day	%s nap múlva
+format.time.in_days	%s nap múlva
+format.time.in_month	%s hónap múlva
+format.time.in_months	%s hónap múlva
+format.time.in_year	%s év múlva
+format.time.in_years	%s év múlva
+format.time.today_at	Ma, %s
+format.time.yesterday_at	Tegnap, %s
+format.count.thousand	%sE
+format.count.million	%sM
+format.count.billion	%sMrd
+format.count.trillion	%sB
+format.size.bytes	%s B
+format.size.kilobytes	%s KB
+format.size.megabytes	%s MB
+format.size.gigabytes	%s GB
+format.size.terabytes	%s TB
+themes.empty	Nincsenek témabeállítások
+themes.no_backdrop_glass	Az Üveg téma matt üveg nélkül jelenik meg, amíg a VulkanMod telepítve van ezen a Minecraft-verzión.
+themes.menu.activate	Bekapcsolás
+themes.menu.edit	Szerkesztés
+themes.custom.delete_title	Törlöd: „%s”?
+themes.custom.delete_text	Ez a saját téma végleg törlődik. Ha meg akarod tartani, előbb másold ki a kódját.
+hud.locked.title	A HUD-elem zárolva van
+hud.locked.message	A helyének módosításához oldd fel a beállításokban.
+hud.placement.another_mod	egy másik mod
+hud.placement.moved_scaled	Mozgatta és méretezte: %s
+hud.placement.scaled	Méretezte: %s
+hud.placement.moved	Mozgatta: %s
+hud.menu.settings	Beállítások
+hud.menu.show	Megjelenítés
+hud.menu.hide	Elrejtés
+hud.menu.lock	Zárolás
+hud.menu.unlock	Feloldás
+hud.menu.delete	HUD törlése
+hud.hint.anchor_self	Kattints a HUD azon pontjára, amelyet rögzíteni szeretnél  ·  Esc: mégse
+hud.hint.anchor_target	Kattints arra a pontra, amelyhez rögzíted  ·  Jobb kattintás: rögzítés törlése  ·  Esc: vissza
+hud.hint.locked	Ez a HUD zárolva van  ·  A mozgatáshoz vagy átméretezéshez használd a fölötte lévő lakat gombot
+hud.hint.group	Húzással mozgatod a csoportot  ·  A sarkát húzva méretezed  ·  Dupla kattintással belül szerkesztheted
+hud.hint.group_editing	Szerkesztés a csoporton belül  ·  Esc: kilépés
+hud.hint.group_editing_controller	Szerkesztés a csoporton belül  ·  B gomb: kilépés
+hud.hint.merged	Húzással együtt mozgatod az összevont HUD-okat  ·  A(z) %s nyomva tartásával és húzással ezt kiveheted
+hud.tab.settings	Beállítások
+hud.tab.style	Stílus
+hud.tab.layout	Elrendezés
+hud.panel.search	Beállítások keresése…
+hud.panel.search_button	Beállítások keresése
+hud.library.title	HUD-ok
+hud.library.search	HUD-ok keresése…
+hud.library.hint	Kattints a hozzáadáshoz  ·  Húzd, ha magad helyeznéd el
+hud.library.empty	Nincs ilyen HUD
+hud.library.none_installed	Nincs telepített HUD
+hud.library.evergreen_body	Telepítsd az EvergreenHUD-ot az FPS, CPS, koordináták, ping és sok más HUD-hoz.
+hud.library.evergreen_action	EvergreenHUD letöltése
+hud.library.other	Egyéb
+hud.library.add	Hozzáadás a képernyőhöz
+hud.library.add_preset	Mind hozzáadása a képernyőhöz
+hud.library.preset_count	%d HUD
+hud.library.mod_settings	Modbeállítások megnyitása
+hud.legacy	Régi HUD
+mods.category.all	Összes
+mods.category.favorited	Kedvencek
+mods.category.hypixel	Hypixel
+mods.category.performance	Teljesítmény
+mods.category.visuals	Látvány
+mods.category.hud	HUD
+mods.category.utility	Hasznos
+mods.category.qol	Kényelem
+mods.category.other	Egyéb
+mods.category.hidden	Rejtett
+mods.empty.hidden	Nincsenek rejtett modok
+mods.empty.hidden.text	A kártyájukon elrejtett modok itt jelennek meg.
+mods.empty.favorites	Nincsenek kedvenc modok
+mods.empty.favorites.text	Csillagozz meg egy modot a kártyáján, és itt lesz.
+mods.empty.filter	Egy mod sem illik erre: „%s”
+mods.menu.open	Beállítások megnyitása
+mods.menu.favorite	Hozzáadás a kedvencekhez
+mods.menu.unfavorite	Eltávolítás a kedvencek közül
+mods.menu.hide	Mod elrejtése
+mods.menu.show	Mod megjelenítése
+mods.menu.enable	Bekapcsolás
+mods.menu.disable	Kikapcsolás
+mods.menu.hud_editor	HUD-szerkesztő megnyitása
+mods.menu.reset	Visszaállítás alapértékekre
+mods.menu.reset.title	Visszaállítod: %s?
+mods.menu.reset.text	A mod minden beállítása visszaáll az alapértékére. Ez nem vonható vissza.
+mods.menu.reset.confirm	Beállítások visszaállítása
+mods.menu.copy_id	Mod azonosítójának másolása
+mods.toggle.available	Ez a mod be- és kikapcsolható.

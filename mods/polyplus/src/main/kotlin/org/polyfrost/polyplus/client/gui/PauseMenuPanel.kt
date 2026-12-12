@@ -117,7 +117,7 @@ object PauseMenuPanel {
     fun layout(screenWidth: Int, screenHeight: Int, menuLeft: Int, menuRight: Int, menuRowsY: List<Int>, onLeft: Boolean = false): Layout? {
         if (!PolyPlusPauseConfig.vanillaPausePlayerPanel) return null
         val lastRow = menuRowsY.maxOrNull() ?: return null
-        val social = PrivacyConsent.allowsOnlineServices()
+        val social = PrivacyConsent.allowsSocial()
         // the host flow only ever opens the local world
         //? if > 1.8.9 {
         val singleplayer = Minecraft.getInstance().hasSingleplayerServer()

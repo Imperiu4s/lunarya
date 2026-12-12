@@ -3,6 +3,7 @@ import { config, isProduction } from './config.js';
 import { openDb } from './db.js';
 import { createApp } from './app.js';
 import { runCommand } from './commands.js';
+import { attachPlusSockets } from './plus.js';
 import readline from 'node:readline';
 
 openDb();
@@ -17,6 +18,8 @@ const app = createApp();
 const server = app.listen(config.port, config.host, () => {
   console.log(`Lunarya Központ fut: ${config.publicUrl} (port ${config.port})`);
 });
+// a kliens barát- és partirendszerének élő értesítései
+attachPlusSockets(server);
 
 function shutdown() {
   server.close(() => process.exit(0));

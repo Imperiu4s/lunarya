@@ -4,23 +4,23 @@
       "fabric": [
         {
           "path": "/lunarya/bundles/stable/modules-1.21.1-fabric.mrpack",
-          "sha1": "671fab90b3830c59e4141beb9ba2662ef74995ae"
+          "sha1": "8153876b91648e6337f23c2d03c71ec96808e1f8"
         },
         {
           "path": "/lunarya/bundles/stable/hud-1.21.1-fabric.mrpack",
-          "sha1": "c3ded20d0fd2c3e207283094b658f8e8ca77daf7"
+          "sha1": "75c35925a1e45af6135b1764fe2bc5fead51115c"
         },
         {
           "path": "/lunarya/bundles/stable/performance-1.21.1-fabric.mrpack",
-          "sha1": "ae370f08a42ec5116350879b55871f066ca46a68"
+          "sha1": "28d7556ca128f56e124e7ab5ae1dd678b271ab83"
         },
         {
           "path": "/lunarya/bundles/stable/qol-1.21.1-fabric.mrpack",
-          "sha1": "87bed636547d65c7b4d845acc7eef2fb2ac41ef6"
+          "sha1": "db2348bd59a4dff60d84e202c1bd722d1b7007b8"
         },
         {
           "path": "/lunarya/bundles/stable/utility-1.21.1-fabric.mrpack",
-          "sha1": "694d34746ac6c0ff55db2aed60f8bdcd8c96078e"
+          "sha1": "76024b5f93a148dfebbb29d6de7596aa3634b32c"
         }
       ]
     },
@@ -28,23 +28,23 @@
       "fabric": [
         {
           "path": "/lunarya/bundles/stable/modules-1.21.11-fabric.mrpack",
-          "sha1": "9117cb3d16e68404b5d653d791c092b1532a71ca"
+          "sha1": "24f490658f3b8bf339006b159895c2159e876b10"
         },
         {
           "path": "/lunarya/bundles/stable/hud-1.21.11-fabric.mrpack",
-          "sha1": "2d72acaf14f466dbf9747742555caea7c84abd92"
+          "sha1": "d5418ae860291e24f61502c10bd40c6d7db51e50"
         },
         {
           "path": "/lunarya/bundles/stable/performance-1.21.11-fabric.mrpack",
-          "sha1": "699e84844ee1abfc63d7d83a155650ec6cb4346f"
+          "sha1": "f3ac6293ab2599287482ecd027cedbfb319c721c"
         },
         {
           "path": "/lunarya/bundles/stable/qol-1.21.11-fabric.mrpack",
-          "sha1": "4a78fcff248473ac21197c337a9d3e1aa0a48c27"
+          "sha1": "e7a7488f59e5f1d0ca5447aaf7601b22053decdc"
         },
         {
           "path": "/lunarya/bundles/stable/utility-1.21.11-fabric.mrpack",
-          "sha1": "91194252e0bd4e127f85a3b0c853134de8678632"
+          "sha1": "0328445fd283b456364dcddaf2080c09ab4b1fc1"
         }
       ]
     },
@@ -52,23 +52,23 @@
       "fabric": [
         {
           "path": "/lunarya/bundles/stable/modules-26.1.2-fabric.mrpack",
-          "sha1": "16420c6a84823cfccae4a8bdf30f893aac072c23"
+          "sha1": "4bc1267e53a2cd07acea05031b4b44ae4316ad32"
         },
         {
           "path": "/lunarya/bundles/stable/hud-26.1.2-fabric.mrpack",
-          "sha1": "353f9fc7b8e21d7d7e8050f3168cacda6de4803d"
+          "sha1": "a7660113fd106329c864417e2d2df12dcbf05087"
         },
         {
           "path": "/lunarya/bundles/stable/performance-26.1.2-fabric.mrpack",
-          "sha1": "afce0085a3438e1d0a41a195e2e5e491f4511169"
+          "sha1": "5635974f6be856102ba21507d4b322b6d1be95da"
         },
         {
           "path": "/lunarya/bundles/stable/qol-26.1.2-fabric.mrpack",
-          "sha1": "c75b61d749cca9f84abe6b86c4eda2b69a6df047"
+          "sha1": "3c021c40a9ed63f17d91b297eee41fa9510b7b03"
         },
         {
           "path": "/lunarya/bundles/stable/utility-26.1.2-fabric.mrpack",
-          "sha1": "248d4771fdc8daf846cf7c2584e28d1d0ecbaa94"
+          "sha1": "b5759335596eb4bc1d771034b808f08072f60acd"
         }
       ]
     },
@@ -76,27 +76,27 @@
       "fabric": [
         {
           "path": "/lunarya/bundles/stable/modules-26.2-fabric.mrpack",
-          "sha1": "19b61e392aa3deb173d1dc6ea2caaf06159132e2"
+          "sha1": "a9a619498c5949aa6e49008797e8216863045b92"
         },
         {
           "path": "/lunarya/bundles/stable/hud-26.2-fabric.mrpack",
-          "sha1": "d07d846739f38c2a8ddaa9d6f6d720be4eebb4cf"
+          "sha1": "bb50260a98640e5d0e0eed2069f560e9d3fffe45"
         },
         {
           "path": "/lunarya/bundles/stable/performance-26.2-fabric.mrpack",
-          "sha1": "8a9359fc6521115da3b487b46ba21ce8df4528f4"
+          "sha1": "0dd25293508432d1a72d8bc9f2a19d7f3a74b434"
         },
         {
           "path": "/lunarya/bundles/stable/qol-26.2-fabric.mrpack",
-          "sha1": "4113e881508f8a872ecd22c4827e8735879161bf"
+          "sha1": "7ea6607b7b0b4ec36e3351391aec3acae1bb931d"
         },
         {
           "path": "/lunarya/bundles/stable/skyblock-26.2-fabric.mrpack",
-          "sha1": "848968f8dcb9de013ffaa651e1a8c2b9e8c4c24b"
+          "sha1": "1a2ed5144ff9e6d834c04d60d4a929f3c233f47e"
         },
         {
           "path": "/lunarya/bundles/stable/utility-26.2-fabric.mrpack",
-          "sha1": "3e3b23d92c994af8c5e763b09c633d7994aee5a2"
+          "sha1": "2e9e0d843ad3c6339da97b6dff969cac9a90b908"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "fabric": [
         {
           "path": "/lunarya/bundles/stable/modules-26.3-fabric.mrpack",
-          "sha1": "5068cf3bcf4ab6b5194fc6bac53858af7cc615b9"
+          "sha1": "ca3261cb9f837a6affc397a6803b8731bae8efef"
         },
         {
           "path": "/lunarya/bundles/stable/hud-26.3-fabric.mrpack",

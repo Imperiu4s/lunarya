@@ -318,7 +318,7 @@ function Sidebar({ onNavigate }) {
             aria-expanded={adminOpen}
           >
             <ShieldCheck style={inAdmin ? { color: 'var(--accent-2)' } : undefined} />
-            <span style={inAdmin ? { color: '#fff' } : undefined}>Adminfelület</span>
+            <span style={inAdmin ? { color: 'var(--text)' } : undefined}>Adminfelület</span>
             <ChevronRight className="chev" />
           </button>
           {adminOpen && (
@@ -530,7 +530,7 @@ export function AuthLayout() {
   }
   return (
     <div className="auth">
-      <section className="auth-art">
+      <section className="auth-art dark-scope">
         <Link to="/bolt" className="brand">
           <img src="/logo.png" alt="" />
           <span>

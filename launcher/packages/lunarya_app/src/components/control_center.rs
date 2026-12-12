@@ -120,6 +120,9 @@ impl Component for AccountHeader {
             (Some(account), false) if account.is_microsoft() => {
                 t("lunarya.components.control_center.microsoft_account")
             }
+            (Some(account), false) if account.is_kozpont() => {
+                t("lunarya.components.control_center.lunarya_account")
+            }
             (Some(_), false) => t("lunarya.components.control_center.offline_account"),
             (None, false) if loading => t("lunarya.components.control_center.checking_accounts"),
             (None, false) => t("lunarya.components.control_center.no_account"),
@@ -468,12 +471,12 @@ impl Component for PanelFooter {
         rect()
             .vertical()
             .width(Size::fill())
+            // Lunarya: a két művelet külön sorban, hogy a hosszú feliratok ne csússzanak egymásba
             .child(
                 rect()
-                    .horizontal()
+                    .vertical()
                     .width(Size::fill())
-                    .content(Content::Flex)
-                    .cross_align(Alignment::Center)
+                    .spacing(2.)
                     .child(
                         footer_action(
                             IconType::Folder,
@@ -487,7 +490,6 @@ impl Component for PanelFooter {
                             }
                         }),
                     )
-                    .child(rect().width(Size::flex(1.0)))
                     .map(account_id, |el, _| {
                         el.child(
                             footer_action(
@@ -621,6 +623,7 @@ impl Component for FooterAction {
             .horizontal()
             .cross_align(Alignment::Center)
             .spacing(8.)
+            .width(Size::fill())
             .height(Size::px(34.))
             .padding(Gaps::new_symmetric(0., 8.))
             .corner_radius(rounded(8.))

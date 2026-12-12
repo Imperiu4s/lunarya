@@ -444,11 +444,71 @@ impl CachedProfile {
     }
 }
 
+/// Lunarya: a Központ-fiókok UUID-ja a név alapján képzett (3-as verziójú) offline UUID, ezeket a Mojang nem
+/// ismeri; a skinjük és a köpenyük a Központban van
+fn is_offline_uuid(uuid: &str) -> bool {
+    let hex: String = uuid.chars().filter(|c| *c != '-').collect();
+    hex.len() == 32 && hex.as_bytes()[12] == b'3'
+}
+
+fn kozpont_base() -> String {
+    let local = cfg!(debug_assertions)
+        .then(|| std::env::var("LUNARYA_CENTER").ok())
+        .flatten()
+        .filter(|url| !url.trim().is_empty());
+    local
+        .as_deref()
+        .unwrap_or(lunarya_common::constants::KOZPONT_URL)
+        .trim_end_matches('/')
+        .to_string()
+}
+
+/// A Lunarya-játékos profilja a Központból
+async fn fetch_kozpont_profile(client: &RequestClient, uuid: &str) -> McResult<PlayerProfileView> {
+    #[derive(Deserialize)]
+    struct Texture {
+        url: String,
+        #[serde(default)]
+        model: Option<String>,
+    }
+
+    #[derive(Deserialize)]
+    struct Response {
+        uuid: String,
+        username: String,
+        skin: Option<Texture>,
+        cape: Option<Texture>,
+    }
+
+    let hex: String = uuid.chars().filter(|c| c.is_ascii_hexdigit()).collect();
+    let url = format!("{}/api/profile/{hex}", kozpont_base())
+        .parse()
+        .map_err(McError::Url)?;
+    let response = client
+        .send_as::<Response>(reqwest::Request::new(Method::GET, url))
+        .await?;
+    Ok(PlayerProfileView {
+        uuid: response.uuid,
+        username: response.username,
+        is_slim: response
+            .skin
+            .as_ref()
+            .is_some_and(|s| s.model.as_deref() == Some("slim")),
+        skin_url: response.skin.map(|s| s.url),
+        cape_url: response.cape.map(|c| c.url),
+        skins: Vec::new(),
+        capes: Vec::new(),
+    })
+}
+
 async fn fetch_profile_view(
     client: &RequestClient,
     uuid: &str,
     access_token: Option<&str>,
 ) -> McResult<PlayerProfileView> {
+    if is_offline_uuid(uuid) {
+        return fetch_kozpont_profile(client, uuid).await;
+    }
     if let Some(token) = access_token.filter(|t| !t.is_empty()) {
         let full = fetch_logged_in_profile(client, token).await?;
         return Ok(PlayerProfileView::from(full));

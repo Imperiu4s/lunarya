@@ -12,6 +12,7 @@ import ticketRoutes from './routes/tickets.js';
 import adminRoutes from './routes/admin.js';
 import manageRoutes from './routes/manage.js';
 import communityRoutes from './routes/community.js';
+import plusRoutes from './plus.js';
 import { gameRouter, profileRouter, serverRouter } from './routes/game.js';
 import { launcherRouter, newsRouter, siteRouter, statusRouter } from './routes/content.js';
 import { handleWebhook, verifySignature } from './tebex.js';
@@ -102,6 +103,7 @@ export function createApp() {
   app.use('/api/status', statusRouter);
   app.use('/api/launcher', launcherRouter);
   app.use('/api/site', siteRouter);
+  app.use('/api/plus', plusRoutes);
   app.use('/api', communityRoutes);
   app.use('/api', profileRouter);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));

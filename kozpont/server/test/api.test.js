@@ -413,6 +413,13 @@ test('skin feltöltése és nyilvános profil', async () => {
   assert.equal(r.json.profiles.length, 2);
   const a = r.json.profiles.find((p) => p.username === 'Alicia');
   assert.equal(a.skin.model, 'slim');
+  // a launcher a fiók UUID-jával (kötőjelek nélkül) kéri le a skint
+  r = await anon('GET', `/api/profile/${a.uuid.replaceAll('-', '')}`);
+  assert.equal(r.status, 200);
+  assert.equal(r.json.username, 'Alicia');
+  assert.equal(r.json.skin.url, a.skin.url);
+  r = await anon('GET', '/api/profile/alicia');
+  assert.equal(r.json.uuid, a.uuid);
   const tex = await fetch(base + new URL(a.skin.url).pathname);
   assert.equal(tex.status, 200);
   assert.equal(tex.headers.get('content-type'), 'image/png');

@@ -155,7 +155,7 @@ class PartyVoiceHud : Hud(id = "party_voice.json", title = "Party Voice", catego
 
     override fun update(): Boolean {
         val live = visible(liveRows())
-        val next = if (!isReal || (live.isEmpty() && HudManager.isEditing)) visible(sampleRows()) else live
+        val next = if (!isReal || (live.isEmpty() && HudManager.isEditorOpen)) visible(sampleRows()) else live
         if (next == rows.value) return false
         rows.value = next
         return true

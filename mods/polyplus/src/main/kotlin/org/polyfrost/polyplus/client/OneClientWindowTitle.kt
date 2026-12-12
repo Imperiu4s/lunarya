@@ -8,9 +8,8 @@ import net.minecraft.client.Minecraft
 *///?}
 
 object OneClientWindowTitle {
-    private const val BRAND = "Lunarya"
-    private const val BRAND_PROPERTY = "minecraft.launcher.brand"
-    private const val VERSION_PROPERTY = "minecraft.launcher.version"
+    // Lunarya: az ablakcímben a kliens neve áll, verziószám nélkül
+    private const val CLIENT_NAME = "LunaryaClient"
 
     private val title: String? by lazy {
         runCatching { build() }.getOrNull()
@@ -39,15 +38,10 @@ object OneClientWindowTitle {
     }
 
     private fun build(): String {
-        val client = launcherVersion()?.let { "$BRAND $it" } ?: BRAND
+        val client = CLIENT_NAME
         val minecraft = FabricLoader.getInstance().getModContainer("minecraft")
             .map { it.metadata.version.friendlyString }
             .orElse("")
         return if (minecraft.isBlank()) client else "$client - Minecraft $minecraft"
-    }
-
-    private fun launcherVersion(): String? {
-        if (!System.getProperty(BRAND_PROPERTY)?.trim().equals(BRAND, ignoreCase = true)) return null
-        return System.getProperty(VERSION_PROPERTY)?.trim()?.takeIf { it.isNotEmpty() && !it.startsWith("$") }
     }
 }

@@ -1,0 +1,132 @@
+hud.panel.show_in_screens	Megjelenítés a menükben
+hud.panel.show_in_chat	Megjelenítés a chatben
+hud.panel.reset_card	%s visszaállítása
+hud.menu.anchor	Rögzítés
+hud.menu.remove_anchor	Rögzítés törlése
+hud.step_out	Vissza
+hud.menu.group	Csoportosítás
+hud.menu.ungroup	Csoport bontása
+hud.island.mods	Modok
+hud.island.add	HUD hozzáadása
+hud.island.search	Keresés
+hud.island.preferences	Beállítások
+hud.island.collapse	Sáv elrejtése
+hud.island.expand	Sáv megjelenítése
+hud.island.remove	Eltávolítás
+hud.island.alt	Alt
+hud.island.stop_snapping	Igazítás kikapcsolása
+hud.island.show_grid	Rács megjelenítése
+hud.island.hide_grid	Rács elrejtése
+hud.island.show_vanilla	Alap HUD megjelenítése
+hud.island.hide_vanilla	Alap HUD elrejtése
+hud.island.group_title	%d HUD
+hud.island.all	Összes
+hud.island.on_screen	A képernyőn
+hud.island.mods_heading	Modok
+hud.island.library_hint	Kattints egy HUD-ra a hozzáadáshoz, vagy húzd oda, ahová szeretnéd
+hud.island.library_hint_controller	Egy HUD-on az A gombbal a képernyő közepére teheted
+hud.island.placed_hint	Az áttetsző HUD-ok már a képernyőn vannak, és csak egyszer adhatók hozzá
+hud.island.search_placeholder	HUD-ok, modok és beállítások keresése
+hud.island.no_results	Nincs találat.
+hud.island.group.huds	HUD-ok
+hud.island.group.mods	Modok
+hud.island.group.settings	Beállítások
+hud.island.group.keybinds	Billentyűk
+hud.menu.add_to_group	Hozzáadás ehhez: %s
+hud.menu.remove_from_group	Eltávolítás a csoportból
+hud.menu.duplicate	Megkettőzés
+hud.menu.undo	Visszavonás
+hud.menu.undo_all	Minden visszavonása
+hud.menu.redo	Újra
+hud.menu.reset_position	Helyzet visszaállítása
+hud.menu.reset_settings	HUD-beállítások visszaállítása
+hud.panel.merge_colours	Összevonás eltérő színekkel is
+hud.menu.detach	Leválasztás a csoportról
+hud.menu.allow_merging	Összevonás engedélyezése
+hud.menu.canvas	Vászon
+hud.hint.drop_to_merge	Engedd el az összevonáshoz  ·  Az Alt nyomva tartásával kikapcsolod az igazítást
+hud.hint.dragging	Az Alt nyomva tartásával kikapcsolod az igazítást
+hud.hint.merge_off	A(z) %s nem vonható össze, mert nála ki van kapcsolva az összevonás
+hud.hint.merge_no_background	A(z) %s nem vonható össze, mert ki van kapcsolva a háttere
+hud.hint.merge_border	A(z) %s nem vonható össze, mert kerete van
+hud.hint.merge_colour	Ezek a HUD-ok nem vonhatók össze, mert eltér a háttérszínük  ·  Kapcsold be mindkettőn az Összevonás eltérő színekkel is beállítást
+hud.hint.merge_diagonal	Ezek a HUD-ok nem vonhatók össze, mert a széleik nem esnek egy vonalba  ·  Kapcsold be mindkettőn az átlós összevonást
+hud.hint.anchor_self_controller	A d-paddel válaszd ki a HUD rögzítendő pontját  ·  A: jóváhagyás  ·  B: mégse
+hud.hint.anchor_target_controller	A d-paddel válaszd ki a pontot, amelyhez rögzíted  ·  Vállgombok: HUD váltása  ·  A: rögzítés  ·  B: vissza
+hud.hint.anchor_target_multi	Kattints arra a pontra, amelyhez rögzíted őket  ·  Jobb kattintás: rögzítés törlése  ·  Esc: mégse
+hud.hint.anchor_target_multi_controller	A d-paddel válaszd ki a pontot, amelyhez rögzíted őket  ·  Vállgombok: HUD váltása  ·  A: rögzítés  ·  B: mégse
+hud.hint.empty_controller	Nincs HUD a képernyőn  ·  Adj hozzá egyet a könyvtárból, vagy az X gombbal vond vissza
+hud.shortcuts.pill	Gyorsbillentyűk
+hud.shortcuts.moving	Mozgatás
+hud.shortcuts.selecting	Kijelölés
+hud.shortcuts.editing	Szerkesztés
+hud.shortcuts.gesture.drag	Húzás
+hud.shortcuts.gesture.click	Kattintás
+hud.shortcuts.gesture.drag_corner	Sarok húzása
+hud.shortcuts.gesture.drag_empty	Húzás üres területen
+hud.shortcuts.gesture.hover	Rámutatás
+hud.shortcuts.nudge	Mozgatás 1 pixellel
+hud.shortcuts.nudge_far	Mozgatás 10 pixellel
+hud.shortcuts.no_snap	Mozgatás igazítás nélkül
+hud.shortcuts.detach	Kivétel az összevont csoportból
+hud.shortcuts.free_resize	Szélesség és magasság szabad átméretezése
+hud.shortcuts.grid	Rács megjelenítése vagy elrejtése
+hud.shortcuts.vanilla	Az alap HUD körvonalainak megjelenítése vagy elrejtése
+hud.shortcuts.marquee	Több HUD kijelölése
+hud.shortcuts.add_select	Hozzáadás a kijelöléshez
+hud.shortcuts.toggle_select	Egy HUD hozzáadása vagy eltávolítása
+hud.shortcuts.measure	Távolság mérése egy HUD-ig
+hud.shortcuts.select_all	Az összes kijelölése
+hud.shortcuts.deselect	Kijelölés törlése
+hud.shortcuts.settings	Beállítások megnyitása
+hud.shortcuts.toggle_hide	Megjelenítés vagy elrejtés játékban
+hud.shortcuts.toggle_lock	Zárolás vagy feloldás
+hud.shortcuts.open_sheet	Gyorsbillentyűk megjelenítése
+hud.controller.previous	Előző HUD
+hud.controller.next	Következő HUD
+hud.controller.smaller	Kisebb
+hud.controller.bigger	Nagyobb
+hud.controller.narrower	Keskenyebb
+hud.controller.wider	Szélesebb
+hud.controller.actions	HUD-műveletek
+hud.controller.show_grid	Rács megjelenítése
+hud.controller.hide_grid	Rács elrejtése
+hud.controller.show_vanilla	Alap körvonalak megjelenítése
+hud.controller.hide_vanilla	Alap körvonalak elrejtése
+hud.controller.keep_selected	Kijelölve marad
+hud.controller.deselect	Kijelölés megszüntetése
+hud.align.left	Igazítás balra
+hud.align.centerx	Igazítás középre
+hud.align.right	Igazítás jobbra
+hud.align.top	Igazítás felülre
+hud.align.centery	Igazítás függőlegesen középre
+hud.align.bottom	Igazítás alulra
+option.button.default	Kattintás
+list.add	Hozzáadás
+colour.picker	Színválasztó
+colour.picker.close	Bezárás
+colour.opacity	Átlátszatlanság
+colour.chroma	Szivárvány
+colour.gradient	Színátmenet
+colour.speed	Sebesség
+option.multi_select.deselect_all	Kijelölések törlése
+button.back	Vissza
+button.forward	Előre
+button.close	Bezárás
+button.browse	Tallózás
+hud.panel.bold	Félkövér
+hud.panel.italic	Dőlt
+hud.panel.underline	Aláhúzott
+hud.panel.visibility_keybind	Láthatóság billentyűje
+hud.panel.key	Billentyű
+hud.panel.key_mode	Billentyű módja
+hud.panel.hold_threshold	Nyomva tartási küszöb
+hud.all_hidden.title	Minden HUD rejtve
+hud.all_hidden.message	A Minden HUD elrejtése billentyű be van kapcsolva, így a szerkesztő bezárása után minden HUD rejtve marad.
+hud.all_hidden.show	HUD-ok megjelenítése
+profiles.switched.title	Profil váltva
+profiles.switched.text	Most ez van használatban: %s.
+profiles.switch_failed	Nem sikerült profilt váltani
+credits.by	készítette:
+credits.role.lunarya	Lunarya
+credits.legal.lunarya	Nyílt forráskódú szoftver GPL-3.0 licenc alatt. Forráskód és szerzői jogi közlemények: github.com/Imperiu4s/lunarya

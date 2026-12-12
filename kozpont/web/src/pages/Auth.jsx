@@ -145,7 +145,7 @@ export function Register() {
         <div className="head">
           <h1>Nézd meg a leveleid!</h1>
           <p>
-            Elküldtük a megerősítő levelet ide: <strong style={{ color: '#fff' }}>{done.email}</strong>. Kattints a benne lévő
+            Elküldtük a megerősítő levelet ide: <strong style={{ color: 'var(--text)' }}>{done.email}</strong>. Kattints a benne lévő
             linkre, és utána beléphetsz a launcherbe is. Ha nem találod, nézd meg a spam mappát.
           </p>
         </div>

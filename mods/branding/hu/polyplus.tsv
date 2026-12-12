@@ -1,0 +1,38 @@
+polyplus.hostWorld	Világ megosztása
+polyplus.mainmenu.switchToOneClient	Lunarya menü
+polyplus.mainmenu.oneClientUnavailable	A Lunarya menü nem indult el. Indítsd újra a játékot; az ok a latest.log fájlban van.
+polyplus.mainmenu.hideInterface	Felület elrejtése
+polyplus.mainmenu.interfaceHidden	A felület rejtve. Az Escape megnyomásával jelenik meg újra.
+polyplus.featured.sponsored	Szponzorált
+polyplus.featured.restore	Visszaállítás
+polyplus.reconnect	Újracsatlakozás
+polyplus.serverFolder	Mappa
+polyplus.serverFolder.hint	Mappa (nem kötelező)
+polyplus.serverFolder.pick	Meglévő mappa kiválasztása
+polyplus.serverSort	Rendezés: %s
+polyplus.serverSort.custom	Saját
+polyplus.mmc.debugifyNote	Lunarya-megjegyzés: a Debugify tiltott funkcióit automatikusan kikapcsoljuk, így nyugodtan játszhatsz tovább.
+polyplus.session.refresh	Munkamenet frissítése
+polyplus.session.refreshing	Munkamenet frissítése…
+polyplus.session.reconnecting	Újracsatlakozás…
+polyplus.session.refreshFailed	A frissítés nem sikerült, kattints az újrapróbáláshoz
+polyplus.signIn.paused	A Minecraft most korlátozza a bejelentkezéseket. A Lunarya hamarosan újra próbálkozik.
+polyplus.signIn.stopped	A Minecraft még mindig korlátozza a bejelentkezéseket, ezért a Lunarya abbahagyta a próbálkozást. Várj néhány percet, majd a Közösség oldalon nyomd meg az Újra gombot.
+polyplus.signIn.limited.title	A bejelentkezés szünetel
+polyplus.signIn.limited	A Minecraft most korlátozza a bejelentkezéseket. Várj néhány percet, majd próbáld újra.
+polyplus.page.wardrobe	Ruhatár
+polyplus.soundTweaks	SoundTweaks…
+polyplus.soundTweaks.row	Hangonkénti hangerő
+polyplus.soundTweaks.tooltip	A SoundTweaksben minden hang hangereje külön állítható.
+polyplus.options.shaderPacks	Shadercsomagok…
+polyplus.sodium.options.view_bobbing.tooltip	Bekapcsolva a nézet mozgás közben ringatózik. Ha játék közben émelyegsz, segíthet a kikapcsolása.
+polyplus.controller.category	Lunarya
+polyplus.controller.openSocials	Közösség megnyitása
+polyplus.controller.openWardrobe	Ruhatár megnyitása
+polyplus.controller.emoteWheel	Emote-kerék
+polyplus.controller.emoteWheelNext	Következő emote-kerék
+polyplus.controller.ping	Jelzés
+polyplus.controller.pushToTalk	Nyomd és beszélj
+polyplus.controller.toggleMute	Némítás be/ki
+polyplus.controller.toggleDeafen	Hang kikapcsolása be/ki
+polyplus.controller.joinLeaveVoice	Belépés a hangcsatornába vagy kilépés

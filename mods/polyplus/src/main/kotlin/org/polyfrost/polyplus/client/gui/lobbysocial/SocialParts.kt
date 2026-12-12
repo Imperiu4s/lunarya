@@ -382,7 +382,7 @@ internal fun worldInviteItem(state: SocialPageState, person: SocialPerson, hosti
 }
 
 internal fun friendRowItems(state: SocialPageState, person: SocialPerson): List<MenuAction> = listOfNotNull(
-    MenuAction("Message", { state.source.message(person) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg"),
+    MenuAction("Message", { state.source.message(person) }, icon = SOCIAL_ASSETS + "message-chat-circle.svg").takeUnless { org.polyfrost.polyplus.LunaryaOnline.SOCIAL },
     partyInviteItem(person.id).takeIf { person.online },
     worldInviteItem(state, person),
 ) + friendMenuItems(state, person)
@@ -418,7 +418,8 @@ internal fun FriendDetailPanel(state: SocialPageState, snapshot: SocialSnapshot,
             IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close", onClick = { state.selected = null }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         }
         person.since?.let { Text("Friends since $it", color = PolyTheme.current.mutedText, style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
-        TextButton(
+        // Lunarya: az üzenetek a Központon még nem érhetők el
+        if (!org.polyfrost.polyplus.LunaryaOnline.SOCIAL) TextButton(
             text = "Message",
             icon = SOCIAL_ASSETS + "message-chat-circle.svg",
             onClick = { state.source.message(person) },

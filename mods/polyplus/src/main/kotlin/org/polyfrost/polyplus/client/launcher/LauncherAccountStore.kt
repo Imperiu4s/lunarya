@@ -80,8 +80,6 @@ object LauncherAccountStore {
     private fun authFile(): File? {
         // Lunarya: a launcher auth.json-je Központ-fiókokat tárol, ahhoz a játék nem nyúl
         if (!org.polyfrost.polyplus.LunaryaOnline.ENABLED) return null
-        // Lunarya: a launcher auth.json-je Központ-fiókokat tárol, ahhoz a játék nem nyúl
-        if (!org.polyfrost.polyplus.LunaryaOnline.ENABLED) return null
         walkUpForAuth()?.let { return it }
         for (dir in platformLauncherDirs()) {
             val candidate = File(dir, AUTH_FILE)

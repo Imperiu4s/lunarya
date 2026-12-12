@@ -607,10 +607,10 @@ object PartyVoice {
         if (!micBlocked) {
             return "Your microphone hasn't picked up any sound yet. If you're talking, macOS may not be giving $name " +
                 "your microphone. Allow it in System Settings > Privacy & Security > Microphone if $name is listed there, " +
-                "or play through OneLauncher. This goes away as soon as you're heard."
+                "or play through the Lunarya launcher. This goes away as soon as you're heard."
         }
         return "macOS isn't giving $name your microphone. Allow it in System Settings > Privacy & Security > Microphone " +
-            "if $name is listed there, or play through OneLauncher to talk. You can still hear your party."
+            "if $name is listed there, or play through the Lunarya launcher to talk. You can still hear your party."
     }
 
     private var selfSpeakingBase: Set<String>? = null

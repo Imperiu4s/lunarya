@@ -122,7 +122,10 @@ public object HudManager {
 
     /** Whether [hud] should render example content right now, see [isEditing] and [Hud.previewsBehindMenu] */
     @JvmStatic
-    public fun isPreviewing(hud: Hud): Boolean = isEditorOpen || isConfigUiOpen && hud.previewsBehindMenu
+    // Lunarya: a menü mögött a HUD-ok a valódi tartalmukat mutatják; mintatartalom csak a HUD-szerkesztőben van,
+    // különben a ritkán megjelenő HUD-ok (parti, média, képernyőkép) mintái a bal felső sarokban egymásra rajzolódnak
+    @Suppress("UNUSED_PARAMETER")
+    public fun isPreviewing(hud: Hud): Boolean = isEditorOpen
 
     /** `true` only while the HUD editor screen itself is open */
     @Volatile public var isEditorOpen: Boolean = false

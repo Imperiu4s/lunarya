@@ -10,12 +10,17 @@ internal fun translationKeyOrNull(value: Any?): String? {
     return if (Platform.i18n().hasTranslation(text)) text else null
 }
 
+/** Mod-, modul- vagy HUD-név: fordítási kulcs esetén a fordítás, különben az eredeti név ([LunaryaText.name]) */
+internal fun localizedName(value: Any?): Any? =
+    translationKeyOrNull(value)?.let { Platform.i18n().translate(it) } ?: LunaryaText.name(value)
+
 fun translated(key: String, fallback: String): String =
-    if (Platform.i18n().hasTranslation(key)) Platform.i18n().translateString(key) else fallback
+    if (Platform.i18n().hasTranslation(key)) Platform.i18n().translateString(key) else LunaryaText.of(fallback)
 
 fun localizedText(key: String?, fallback: Any?): Any {
     val translationKey = key?.trim()?.takeIf { it.isNotEmpty() }
-        ?: return translationKeyOrNull(fallback)?.let { Platform.i18n().translate(it) } ?: fallback ?: ""
+        ?: return translationKeyOrNull(fallback)?.let { Platform.i18n().translate(it) } ?: LunaryaText.ofAny(fallback) ?: ""
+    if (!Platform.i18n().hasTranslation(translationKey)) LunaryaText.ofAny(fallback)?.let { return it }
     return Platform.i18n().translate(translationKey, fallback ?: translationKey)
 }
 
@@ -25,7 +30,7 @@ fun localizedString(key: String?, fallback: Any?): String {
         return Platform.i18n().translateString(translationKey)
     }
     translationKeyOrNull(fallback)?.let { return Platform.i18n().translateString(it) }
-    return fallback?.asRenderText() ?: translationKey.orEmpty()
+    return fallback?.asRenderText()?.let(LunaryaText::of) ?: translationKey.orEmpty()
 }
 
 /**
@@ -35,11 +40,11 @@ fun localizedString(key: String?, fallback: Any?): String {
  * Use at any display site reading a raw string that mods may have filled with a translation key
  */
 fun localizedValue(value: Any?): Any? =
-    translationKeyOrNull(value)?.let { Platform.i18n().translate(it) } ?: value
+    translationKeyOrNull(value)?.let { Platform.i18n().translate(it) } ?: LunaryaText.ofAny(value)
 
 /** [localizedValue] for sites which need a plain string */
 fun localizedLabel(text: String?): String? =
-    translationKeyOrNull(text)?.let { Platform.i18n().translateString(it) } ?: text
+    translationKeyOrNull(text)?.let { Platform.i18n().translateString(it) } ?: text?.let(LunaryaText::of)
 
 fun Node.localizedTitle(): Any = localizedText(getMetadata("titleKey"), title ?: id ?: "")
 
@@ -66,7 +71,7 @@ private fun formatArgs(value: Any?): Array<Any?>? = when (value) {
 
 fun translated(key: String, fallback: String, vararg args: Any?): String =
     if (Platform.i18n().hasTranslation(key)) Platform.i18n().translateString(key, *args)
-    else if (args.isEmpty()) fallback
+    else if (args.isEmpty()) LunaryaText.of(fallback)
     else fallback.format(*args)
 
 fun PageText.resolve(): String {

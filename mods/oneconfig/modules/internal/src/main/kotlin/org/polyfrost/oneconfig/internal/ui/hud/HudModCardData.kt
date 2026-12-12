@@ -13,7 +13,7 @@ import org.polyfrost.oneconfig.internal.ui.api.ConfigData
 import org.polyfrost.oneconfig.internal.ui.api.ConfigRegistry
 import org.polyfrost.oneconfig.internal.ui.api.ConfigSource
 import org.polyfrost.oneconfig.internal.ui.components.asRenderText
-import org.polyfrost.oneconfig.internal.ui.components.localizedValue
+import org.polyfrost.oneconfig.internal.ui.components.localizedName
 import org.polyfrost.oneconfig.internal.ui.hud.components.HudPreview
 
 private const val HUD_CARD_ID_PREFIX = "oneconfig.hud:"
@@ -89,7 +89,7 @@ internal class HudModCardData(
     override val id: String,
 ) : ConfigData {
     override val title: Any
-        get() = withHudSuffix(localizedValue(hud.title) ?: hud.title)
+        get() = withHudSuffix(localizedName(hud.title) ?: hud.title)
 
     override val description: String? = hud.description
 

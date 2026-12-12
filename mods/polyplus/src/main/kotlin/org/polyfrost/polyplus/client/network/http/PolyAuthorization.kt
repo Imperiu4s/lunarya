@@ -125,6 +125,8 @@ object PolyAuthorization {
 
     suspend fun current(): String {
         requireOnlineServices()
+        // Lunarya: a barátok és a parti a Központ launcher-tokenjével mennek, Mojang-bejelentkezés nélkül
+        org.polyfrost.polyplus.LunaryaOnline.socialToken()?.let { return it }
 
         val profileId = localProfileId()
         val job = LOCK.withLock {
@@ -143,6 +145,7 @@ object PolyAuthorization {
     /** A fresh Mojang-backed login, for when the current token was refused. */
     suspend fun refresh(): String {
         requireOnlineServices()
+        org.polyfrost.polyplus.LunaryaOnline.socialToken()?.let { return it }
 
         val profileId = localProfileId()
         val job = LOCK.withLock {
@@ -162,7 +165,7 @@ object PolyAuthorization {
     }
 
     private fun requireOnlineServices() {
-        if (!PrivacyConsent.allowsOnlineServices()) {
+        if (!PrivacyConsent.allowsSocial()) {
             throw OnlineServicesDisabledException("${PolyPlusConfig.apiUrl}/account/login")
         }
     }

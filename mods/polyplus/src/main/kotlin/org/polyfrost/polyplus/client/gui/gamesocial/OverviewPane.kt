@@ -145,7 +145,7 @@ private fun FriendCell(state: SocialPageState, person: SocialPerson, modifier: M
             Text(person.name, color = SelectionDefaults.itemContentColor(false), style = PolyTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Text(person.status, color = SelectionDefaults.itemSecondaryColor(false, rest = PolyTheme.current.mutedText), style = PolyTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
-        IconButton(icon = SOCIAL_ASSETS + "message-chat-circle.svg", contentDescription = "Message", onClick = { state.source.message(person) }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+        if (!org.polyfrost.polyplus.LunaryaOnline.SOCIAL) IconButton(icon = SOCIAL_ASSETS + "message-chat-circle.svg", contentDescription = "Message", onClick = { state.source.message(person) }, modifier = Modifier.size(34.dp), tint = PolyTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
     }
 }
 

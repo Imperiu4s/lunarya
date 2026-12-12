@@ -11,6 +11,7 @@ import { addCredits, assertShopOpen, currentRank, queueCommands } from '../store
 import { applyRewards } from '../rewards.js';
 import { dayKey, isOnline, playtimeDays, totalPlaytime } from '../playtime.js';
 import { audit, fail, int, limit, parseJson, text, USERNAME_RE } from '../util.js';
+import { friendRequestAccepted, friendRequestSent, friendRowsRemoved } from '../plus.js';
 
 const router = Router();
 const DAY = 86_400_000;
@@ -166,6 +167,9 @@ router.post('/friends', requireUser, (req, res) => {
   limit(`friend|${req.user.id}`, 30, 600_000);
   const other = byName(req.body?.username);
   if (other.id === req.user.id) fail(400, 'Magadat nem jelölheted barátnak.', { field: 'username' });
+  if (q.get('SELECT 1 FROM blocks WHERE (user_id = ? AND blocked_id = ?) OR (user_id = ? AND blocked_id = ?)', req.user.id, other.id, other.id, req.user.id)) {
+    fail(403, 'Ennek a játékosnak nem küldhetsz jelölést.', { field: 'username' });
+  }
   const result = tx(() => {
     const mine = q.get('SELECT * FROM friends WHERE from_id = ? AND to_id = ?', req.user.id, other.id);
     const theirs = q.get('SELECT * FROM friends WHERE from_id = ? AND to_id = ?', other.id, req.user.id);
@@ -181,6 +185,9 @@ router.post('/friends', requireUser, (req, res) => {
     q.run("INSERT INTO friends (from_id, to_id, status, created_at) VALUES (?, ?, 'pending', ?)", req.user.id, other.id, now());
     return 'pending';
   });
+  // a játékban is azonnal megjelenik
+  if (result === 'accepted') friendRequestAccepted(other.id, req.user.id);
+  else friendRequestSent(req.user.id, other.id);
   res.json({ ok: true, status: result, username: other.username });
 });
 
@@ -188,13 +195,16 @@ router.post('/friends/:id/accept', requireUser, (req, res) => {
   const id = int(req.params.id, { min: 1 });
   const r = q.run("UPDATE friends SET status = 'accepted', created_at = ? WHERE from_id = ? AND to_id = ? AND status = 'pending'", now(), id, req.user.id);
   if (!r.changes) fail(404, 'Nincs ilyen jelölés.');
+  friendRequestAccepted(id, req.user.id);
   res.json({ ok: true });
 });
 
 /** Jelölés visszavonása, elutasítása vagy barát törlése. */
 router.delete('/friends/:id', requireUser, (req, res) => {
   const id = int(req.params.id, { min: 1 });
+  const rows = q.all('SELECT rowid AS id, * FROM friends WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)', id, req.user.id, req.user.id, id);
   q.run('DELETE FROM friends WHERE (from_id = ? AND to_id = ?) OR (from_id = ? AND to_id = ?)', id, req.user.id, req.user.id, id);
+  friendRowsRemoved(rows, req.user.id);
   res.json({ ok: true });
 });
 

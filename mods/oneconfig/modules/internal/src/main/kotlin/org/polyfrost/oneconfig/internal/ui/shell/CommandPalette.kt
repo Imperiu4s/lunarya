@@ -101,7 +101,7 @@ private enum class PaletteGroup(val key: String, val title: String) {
     Pages("pages", "Pages"),
     Mods("mods", "Mods"),
     ModSettings("mod_settings", "Mod settings"),
-    OneConfig("oneconfig", "OneConfig settings"),
+    OneConfig("oneconfig", "Lunarya settings"),
     Keybinds("keybinds", "Keybinds"),
     ;
 

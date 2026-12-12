@@ -37,6 +37,21 @@ object SocialErrors {
 private val SERVER_TEXT = Regex("Text: \"(.*)\"$", RegexOption.DOT_MATCHES_ALL)
 
 fun Throwable.toUserMessage(fallback: String): String {
+    // Lunarya: a Központ {"error": kód, "message": szöveg} választ ad; a szöveg a felhasználónak szól
+    if (this is org.polyfrost.polyplus.client.network.http.PartyApiException) {
+        val text = message
+        if (!text.isNullOrBlank() && text != code && !text.startsWith("HTTP ")) return text
+    }
     val extracted = message?.let { SERVER_TEXT.find(it)?.groupValues?.get(1)?.trim() }
-    return if (!extracted.isNullOrBlank()) extracted else fallback
+    if (extracted.isNullOrBlank()) return fallback
+    return serverMessage(extracted) ?: extracted
+}
+
+private fun serverMessage(text: String): String? {
+    if (!text.startsWith("{")) return null
+    return runCatching {
+        val body = org.polyfrost.polyplus.client.PolyPlusClient.JSON.parseToJsonElement(text) as? kotlinx.serialization.json.JsonObject
+        val field = body?.get("message") ?: body?.get("error")
+        (field as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
+    }.getOrNull()?.takeIf { it.isNotBlank() }
 }

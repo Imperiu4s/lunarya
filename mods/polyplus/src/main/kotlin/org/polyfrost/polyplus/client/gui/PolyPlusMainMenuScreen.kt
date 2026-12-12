@@ -587,7 +587,7 @@ private fun RightColumn(modifier: Modifier, screen: Screen, onAccounts: () -> Un
         if (!PolyPlusMainMenuConfig.hideMainMenuHostWorld && PrivacyConsent.allowsOnlineServices()) {
             HostWorldButton(screen)
         }
-        if (!PolyPlusMainMenuConfig.hideMainMenuSocial && PrivacyConsent.allowsOnlineServices()) {
+        if (!PolyPlusMainMenuConfig.hideMainMenuSocial && PrivacyConsent.allowsSocial()) {
             SocialPill(screen, Modifier.fillMaxWidth())
         }
         if (!PolyPlusMainMenuConfig.hideMainMenuCosmetics) {

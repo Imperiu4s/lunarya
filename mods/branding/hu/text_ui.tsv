@@ -1,0 +1,1623 @@
+"Received unknown passenger" - Entities with differing render distances as passengers outputs error	„Received unknown passenger” – a különböző látótávolságú lények utasként hibát írnak ki
+"bad packet id 26" disconnect after first-login after a temporary ban expires	„bad packet id 26” lecsatlakozás az ideiglenes kitiltás lejárta utáni első belépéskor
+"minecraft.used:minecraft.<POTTABLE_PLANT>" doesn't increase when placing plants into flower pots	A „minecraft.used:minecraft.<POTTABLE_PLANT>” nem nő, ha növényt teszel virágcserépbe
+3D Perspective	3D nézet
+A color field	Színmező
+A cool toggle	Egy menő kapcsoló
+A line at the height the entity sees from.	Vonal a lény szemmagasságában.
+A line in the direction the entity is looking.	Vonal abba az irányba, amerre a lény néz.
+A list of Doubles	Tört számok listája
+A list of Longs	Egész számok listája
+A list of Strings	Szövegek listája
+API URL	API-cím
+Accent Color	Kiemelőszín
+Accept Duo Emote	Páros emote elfogadása
+Accept Terms of Service & Privacy Policy	Felhasználási feltételek és adatvédelmi szabályzat elfogadása
+Action Bar	Akciósáv
+Activate Freelook	Szabad nézelődés bekapcsolása
+Add Border	Keret hozzáadása
+Add timestamps before a message.	Időbélyeg az üzenetek elé.
+Adds a 1px black border around the text when neither a shadow nor a background is included.	1 képpontos fekete keretet tesz a szöveg köré, ha nincs se árnyék, se háttér.
+Adds a namespace to all GammaUtils commands. \nEnable this to prevent conflicts with \nother mods or server commands	Névteret ad az összes GammaUtils-parancshoz.\nKapcsold be, ha ütközik más modok\nvagy a szerver parancsaival
+Adds a soft glow around the snow. Menu blur must be on!	Lágy ragyogást tesz a hó köré. A menü elmosásának bekapcsolva kell lennie!
+Adds a title screen button that rejoins the last server you played on.	Gombot tesz a címképernyőre, amellyel visszaléphetsz az utoljára használt szerverre.
+Adds commands sent from clicking chat messages to the chat history.	A chatüzenetekre kattintva küldött parancsok is bekerülnek a chat előzményeibe.
+Adds moving particles in inventory screens.	Mozgó részecskék a tárgylista-képernyőkön.
+Adds the vanilla text shadow to screenshots even if it is disabled in General.	A vanilla szövegárnyékot a képernyőképekre is ráteszi, akkor is, ha az Általános részben ki van kapcsolva.
+Adult striders can spawn with saddles in peaceful mode	A felnőtt lávalépegetők békés módban is nyereggel jelenhetnek meg
+Affect Hand FOV	A kéz látószögét is módosítja
+After breaking a shield, the player's off-hand can't finish using some items	Pajzstörés után a játékos másik keze nem tud befejezni bizonyos tárgyhasználatokat
+Air	Levegő
+Allow filtering chat messages by a tab.	A chatüzenetek fülekre szűrhetők.
+Allow you to zoom in and out more with scroll wheel.	Görgővel jobban ki- és benagyíthatsz.
+Allows particles to no clip through blocks by simply not checking for collisions.	A részecskék átmehetnek a blokkokon: egyszerűen nem vizsgálja az ütközést.
+Allows sounds to bypass Minecraft's 100%% volume limit.\nAlready played sounds require a restart to become louder.	A hangok túlléphetik a Minecraft 100%%-os hangerőkorlátját.\nA már lejátszott hangok csak újraindítás után lesznek hangosabbak.
+Allows you to view / scroll chat while moving around.	Mozgás közben is nézheted és görgetheted a chatet.
+Also blurs when you walk around, not only when you turn the camera.	Akkor is elmos, ha sétálsz, nem csak a kamera forgatásakor.
+Always Show Critical	Kritikus mindig látszik
+Always Show Dividers	Elválasztók mindig látszanak
+Always Show Sharpness	Élesség mindig látszik
+Always Show When Ready	Mindig látszik, ha kész
+Always Sprint	Mindig futás
+Always Visible in Spectator	Néző módban mindig látszik
+Always pan camera	A kamera mindig pásztáz
+Amount of layers of leaves before the inside of the leaves is culled.\n1 = Fastest but least good-looking.\n2 = Recommended.\n4 = Slowest but most good-looking.	Hány levélréteg után rejtse el a lombok belsejét.\n1 = leggyorsabb, de a legcsúnyább.\n2 = ajánlott.\n4 = leglassabb, de a legszebb.
+An alpha color field	Átlátszó színmező
+Angry Villager	Dühös falusi
+Animate the camera between perspectives	Animált kameraváltás a nézetek között
+Animated Names	Animált nevek
+Animated Sprite Order	Animált sprite-ok sorrendje
+Animation Scale	Animáció mérete
+Animation Settings	Animációs beállítások
+Animation Speed	Animáció sebessége
+Animation Time (secs)	Animáció ideje (mp)
+Animations	Animációk
+Another example...	Még egy példa…
+Appearance	Megjelenés
+Applies these settings to the vanilla crosshair whenever it's showing instead of your custom one.	Ezeket a beállításokat a vanilla célkeresztre alkalmazza, amikor az látszik a saját helyett.
+Applying a preset will immediately apply changes and undo any pending changes.	Az előbeállítás azonnal életbe lép, és visszavonja a függő módosításokat.
+Armor	Páncél
+Armor Stand	Páncéltartó
+Armor Stand renders itself and armor dark if its head is in a solid block\nOverrides the light level passed to the armour stand renderer with a maximum of: the block below the armor stand, bottom of the armor stand, top of the armor stand and the block above of the armor stand.	A páncéltartó és páncélja sötét, ha a feje szilárd blokkban van\nA páncéltartó fényerejét a legnagyobb értékre állítja a következők közül: az alatta lévő blokk, a páncéltartó alja, teteje és a fölötte lévő blokk.
+Armor Status	Páncél állapota
+Armor stands destroyed by explosions/lava/fire don't produce particles\nSpawns breaking particles when armour stands are hurt.	A robbanás, láva vagy tűz által elpusztított páncéltartók nem adnak részecskéket\nTörésrészecskéket ad, amikor a páncéltartó sérül.
+Arrow	Nyílvessző
+Ash	Hamu
+Ask for confirmation before enabling a resource pack made for a different Minecraft version. Turn this off to enable such packs right away.	Megerősítést kér, mielőtt más Minecraft-verzióhoz készült forráscsomagot bekapcsolnál. Kapcsold ki, ha az ilyen csomagokat azonnal be akarod kapcsolni.
+Ask for confirmation before opening a link from chat.	Megerősítést kér, mielőtt megnyitna egy chatben kapott linket.
+Attack Cooldown	Támadás töltődése
+Attack Indicator	Támadásjelző
+Attack Indicator Gap	Támadásjelző távolsága
+Attacking a shield-blocking player always plays the player hurts sound\nMake shield break sound a local sound.	A pajzzsal védekező játékos megtámadásakor mindig a sérülés hangja szól\nA pajzstörés hangja helyi hang lesz.
+Auras	Aurák
+Automatic Scene Limit	Automatikus jelenetkorlát
+Automatic Sensitivity	Automatikus érzékenység
+Automatically Refresh Session	Munkamenet automatikus frissítése
+Automatically hide boots cosmetics when boots are equipped to avoid clipping.	Automatikusan elrejti a lábbeli-kozmetikumokat, ha csizmát viselsz, hogy ne lógjanak át rajta.
+Automatically hide hat cosmetics when a helmet is equipped to avoid clipping.	Automatikusan elrejti a fejkozmetikumokat, ha sisakot viselsz, hogy ne lógjanak át rajta.
+Automatically refresh your Microsoft account session when it expires.	Automatikusan frissíti a Microsoft-fiókod munkamenetét, amikor lejár.
+Averaging Light Level Range	Átlagolt fényszint tartománya
+Axes	Tengelyek
+Axis Outline Width	Tengely körvonalának vastagsága
+Axis Width	Tengely vastagsága
+Back	Vissza
+Back View Animation	Hátranézés animációja
+Back View Distance	Hátranézés távolsága
+Back View FOV	Hátranézés látószöge
+Back View Handle Mode	Hátranézés kezelése
+Back View Keybind	Hátranézés billentyűje
+Background	Háttér
+Background Color	Háttérszín
+Background Vertex Copy	Háttér csúcspontjainak másolása
+Background color	Háttérszín
+Backward Key Bind	Hátrafelé billentyű
+Bad Omen is considered a positive effect in potion item tooltips	A Rossz ómen pozitív hatásnak számít a bájital-tárgyak leírásában
+Bar	Sáv
+Bar Color	Sáv színe
+Basic Fixes	Alapvető javítások
+Beacon beams are transparent from the inside	A jelzőfény sugara belülről átlátszó
+Behavior	Viselkedés
+Behind Items	Tárgyak mögött
+Biome	Életrajz
+Blackbar	Fekete sáv
+Blending Color	Keverőszín
+Block Above	Fenti blokk
+Block Breaking	Blokktörés
+Block Crumble	Blokk morzsolódása
+Block Highlight	Blokkkiemelés
+Block Marker	Blokkjelölő
+Block Place Count	Lerakott blokkok száma
+Block breaking can be delayed by dropping/throwing the tool while breaking a block\nCancels destroying block when the client drops an item.	A blokktörés késleltethető, ha törés közben eldobod a szerszámot\nMegszakítja a blokk lebontását, amikor a kliens eldob egy tárgyat.
+Block entity frustum culling	Blokk-entitások látómező szerinti kivágása
+Block of Raw Copper uses stone sounds instead of copper sounds	A nyers rézblokk kő hangot ad réz helyett
+Blur Hand	Kéz elmosása
+Blur Strength	Elmosás erőssége
+Blur Type	Elmosás típusa
+Blurs your held item along with the world.	A kezedben lévő tárgyat is elmossa a világgal együtt.
+Bold	Félkövér
+Book GUI is not vertically centered\nDisabled by default because some players or mods might prefer the original book GUI position.	A könyv felülete nincs függőlegesen középen\nAlapból ki van kapcsolva, mert néhány játékos vagy mod az eredeti helyet szereti.
+Boss Bar	Főellenség-sáv
+Bow Charge	Íj feszítése
+Breaking particles, sounds, and block cracks can be created in spectator mode	Néző módban is keletkeznek törésrészecskék, hangok és blokkrepedések
+Breaking process resets when a pickaxe enchanted with Mending mends by XP / Mending slows down breaking blocks again\nDoes not consider item durability when comparing a change in item when checking if block breaking should reset.	A törés újrakezdődik, ha a Javítással elvarázsolt csákányt XP javítja / a Javítás újra lelassítja a blokktörést\nA tárgyváltozás vizsgálatakor nem veszi figyelembe a tartósságot, amikor eldönti, hogy újrakezdődjön-e a törés.
+Brighten Fog Color	Köd színének világosítása
+Brightness	Fényerő
+Bubble Column Down	Lefelé tartó buborékoszlop
+Bubble Column Up	Felfelé tartó buborékoszlop
+Bubble Pop	Buborék pukkanása
+Bubbles appear at the feet of drowning mobs\nAdds the eye height to the particle spawn location.	A fulladó lények lábánál jelennek meg a buborékok\nA részecskék helyéhez hozzáadja a szemmagasságot.
+Builds the screens shown before the title screen without waiting for the session server profile.	A címképernyő előtti képernyőket a munkamenet-szerver profiljának megvárása nélkül építi fel.
+Builds the shape and light caches of all block states on all cores at startup.	Induláskor az összes blokkállapot alak- és fénytárát minden processzormagon előre felépíti.
+Burp sound does not play after drinking or after eating cake	Ivás vagy tortaevés után nem szól a böfögés hangja
+Button Background Color	Gomb háttérszíne
+Button Hovered Background Color	Gomb háttérszíne rámutatáskor
+Button Icon Color	Gomb ikonjának színe
+Button Icon Hovered Color	Gomb ikonjának színe rámutatáskor
+Button Shadow	Gomb árnyéka
+Buttons	Gombok
+Bypass Command Length Limit	Parancshossz-korlát megkerülése
+C Counter	C számláló
+Caches Xaero's Minimap and redraws it at most 60 times per second, or 20 while the camera is still.	A Xaero's Minimapot gyorsítótárazza, és legfeljebb másodpercenként 60-szor rajzolja újra, álló kameránál 20-szor.
+Camera Settings	Kamerabeállítások
+Campfire Signal Smoke	Tábortűz jelzőfüstje
+Campfire Smoke	Tábortűz füstje
+Capes	Köpenyek
+Capture-Friendly Borderless	Felvételbarát keret nélküli ablak
+Case	Kis- és nagybetű
+Cave spiders spin around when walking	A barlangi pókok forognak járás közben
+Center Chat Heads	Chatfejek középre igazítása
+Centers the crosshair on the screen's exact middle pixel. Vanilla can sit half a pixel off depending on window size and GUI scale.	A célkeresztet a képernyő pontos középső képpontjára igazítja. A vanilla az ablakmérettől és a felület méretétől függően fél képponttal elcsúszhat.
+Change how the counter appended to compacted messages is formatted.	A tömörített üzenetekhez fűzött számláló formátuma.
+Change the amount of time old messages take to stop being compacted. Measured in seconds.	Mennyi idő után ne tömörüljenek a régi üzenetek. Másodpercben.
+Change the brackets that surround Chat Timestamps.	A chat időbélyegeit körülvevő zárójelek.
+Change the color of Chat Timestamps.	A chat időbélyegeinek színe.
+Change the color of the counter appended to compacted messages.	A tömörített üzenetekhez fűzött számláló színe.
+Change the time format of Chat Timestamps.	A chat időbélyegeinek időformátuma.
+Charge Colors	Töltési színek
+Charging Color	Töltődés színe
+Chat Background Color	Chat háttérszíne
+Chat Copying Button	Chatmásoló gomb
+Chat Delay	Chatkésleltetés
+Chat Emoji	Chat-emojik
+Chat Head Shadow	Chatfej árnyéka
+Chat Heads	Chatfejek
+Chat Peek	Chat bekukkantás
+Chat Peek Scrolling	Görgetés chat-bekukkantáskor
+Chat Screenshot Button	Chat-képernyőkép gomb
+Chat Searching	Keresés a chatben
+Chat Shortcuts	Chat-rövidítések
+Chat Tabs	Chatfülek
+Chat Timestamps	Chat időbélyegei
+Chat Timestamps Brackets	Időbélyeg zárójelei
+Chat Timestamps Color	Időbélyeg színe
+Chat Timestamps Format	Időbélyeg formátuma
+Chat Timestamps Style	Időbélyeg stílusa
+Chat Tweaks	Chatfinomítások
+Chat Visibility	Chat láthatósága
+Chat Visuals	Chat megjelenése
+Chat Width (px)	Chat szélessége (px)
+Chat Window	Chatablak
+Check Invulnerability	Sebezhetetlenség vizsgálata
+Check how much memory this pack actually needs and suggest a change when the current allocation is hurting performance. Shown at most once every two days.	Megnézi, mennyi memória kell valójában ehhez a csomaghoz, és javasol változtatást, ha a mostani beállítás rontja a teljesítményt. Legfeljebb kétnaponta egyszer jelenik meg.
+Checks map regions with nothing to upload every 8 frames instead of every frame.	A feltöltendő tartalom nélküli térképrégiókat csak minden 8. képkockánál vizsgálja, nem mindegyiknél.
+Cherry Leaves	Cseresznyelevelek
+Chickens, blazes and the wither emit particles when landing from a height, despite falling slowly\nAdds edge-case checks for chicken, blaze and the wither to fall damage spawn particles to not spawn them.	A csirkék, őrlángok és a wither részecskéket adnak, amikor magasról érnek földet, pedig lassan esnek\nKülön vizsgálja a csirkét, az őrlángot és a withert, hogy ne keletkezzenek esési részecskék.
+Choose how Chat Timestamps should appear.	A chat időbélyegeinek megjelenése.
+Choose how the lobby frame cap is selected.	A lobbi képkockakorlátjának módja.
+Choose how the lobby scene appears when the menu opens.	A lobbi jelenetének megjelenése a menü megnyitásakor.
+Choose the music that plays in the lobby.	A lobbiban szóló zene.
+Choose the time of day in the lobby scene.	A napszak a lobbi jelenetében.
+Choose what appears behind the Lunarya v1 main menu.	Mi látszódjon a Lunarya v1 főmenü mögött.
+Choose which main menu the game starts on.	Melyik főmenüvel induljon a játék.
+Choose who can ask you to do a duo emote. Requests from players you blocked are always turned down.	Kik kérhetnek tőled páros emote-ot. A letiltott játékosok kérését mindig elutasítja.
+Choose whose auras you can see.	Kiknek az auráit lásd.
+Choose whose back cosmetics you can see.	Kiknek a hátkozmetikumait lásd.
+Choose whose capes you can see.	Kiknek a köpenyét lásd.
+Choose whose effects you can see.	Kiknek az effektjeit lásd.
+Choose whose event effects you can see. These play when something happens to a player.	Kiknek az eseményeffektjeit lásd. Ezek akkor szólnak, ha valami történik egy játékossal.
+Choose whose feet cosmetics you can see.	Kiknek a lábkozmetikumait lásd.
+Choose whose glove cosmetics you can see.	Kiknek a kesztyűkozmetikumait lásd.
+Choose whose head cosmetics you can see.	Kiknek a fejkozmetikumait lásd.
+Choose whose nameplates you can see.	Kiknek a névtábláját lásd.
+Choose whose pets yours can greet, nap and play with when you stand near each other.	Kiknek a kisállataival köszönhet, szundíthat és játszhat a tiéd, ha egymás közelében álltok.
+Choose whose shoulder cosmetics you can see.	Kiknek a vállkozmetikumait lásd.
+Choose whose tails you can see.	Kiknek a farkát lásd.
+Choose whose wings you can see.	Kiknek a szárnyait lásd.
+Cinematic Camera	Filmszerű kamera
+Cinematic Camera (%%)	Filmszerű kamera (%%)
+Clean View	Tiszta nézet
+Clean up the chat by stacking duplicate messages.	Rendet tesz a chatben: az ismétlődő üzeneteket egymásra halmozza.
+Cleanup	Tisztítás
+Click	Kattintás
+Click Twice to Quit	Kilépés dupla kattintással
+Client	Kliens
+Clock	Óra
+Clock Format	Óra formátuma
+Close	Bezárás
+Close the game as soon as you press the X button in the lobby, without asking first.	A lobbi X gombjára azonnal bezárja a játékot, kérdés nélkül.
+Closed Captioning	Feliratok
+Closes the level loading screen as soon as the world is ready instead of waiting an extra half second on new worlds.	Új világnál nem vár még fél másodpercet: a betöltőképernyő bezárul, amint kész a világ.
+Collects large particle groups for drawing on several threads.	A nagy részecskecsoportokat több szálon gyűjti össze a rajzoláshoz.
+Color	Szín
+Color Saturation	Színtelítettség
+Color of the watermark logo and text.	A vízjel logójának és szövegének színe.
+Color: 0 - 100	Szín: 0–100
+Color: < 0	Szín: < 0
+Color: > 100	Szín: > 100
+Color: Disabled	Szín: kikapcsolva
+Color: Enabled	Szín: bekapcsolva
+Colors	Színek
+Colors each line with the particle colors instead of Line Color.	A vonalakat a részecskék színével színezi a vonalszín helyett.
+Colors may be inaccurate on some servers	Egyes szervereken a színek pontatlanok lehetnek
+Colors the indicator one way while it fills up and another once it's full.	Töltődés közben egy, teljes állapotban egy másik színt kap a jelző.
+Combo	Kombó
+Comma separated sites that load previews on hover without asking first. Subdomains are included. Every redirect must also stay on these sites.	Vesszővel elválasztott oldalak, amelyek rámutatáskor kérdés nélkül betöltik az előnézetet. Az aldomainek is beleértendők. Minden átirányításnak is ezeken az oldalakon kell maradnia.
+Command Suggestions	Parancsjavaslatok
+Command block minecarts do not save execution cooldown to NBT\nAdds NBT tag 'LastExecuted' to command blocks to save and load their last executed property.	A parancsblokkos csillék nem mentik a végrehajtási várakozást az NBT-be\nA parancsblokkok „LastExecuted” NBT-címkét kapnak, amelyben mentik és betöltik az utolsó végrehajtást.
+Command suggestions for reloadable content are not affected by /reload	Az újratölthető tartalmak parancsjavaslatait nem frissíti a /reload
+Commands	Parancsok
+Compact Chat	Tömör chat
+Compact Chat Color	Tömör chat színe
+Compact Chat Format	Tömör chat formátuma
+Compact Chat Time	Tömör chat ideje
+Compact buttons	Kompakt gombok
+Compatibility mode	Kompatibilitási mód
+Completely separate from all other settings of Zoomify. Secondary zoom is toggle-only with a separate keybinding in controls.	A Zoomify többi beállításától teljesen független. A másodlagos nagyítás csak kapcsolóként működik, saját billentyűvel az Irányításban.
+Conduit (Nautilus)	Csatorna (nautilus)
+Connecting	Csatlakozás
+Connects particles with lines.	Vonalakkal köti össze a részecskéket.
+Consecutive Compact Chat	Egymást követő üzenetek tömörítése
+Consumables	Fogyóeszközök
+Contrast	Kontraszt
+Controls the sensitivity based on the zoom level.	Az érzékenységet a nagyítás mértékéhez igazítja.
+Cool Key	Menő billentyű
+Cool Modifier Key	Menő módosítóbillentyű
+Cooldown indicator flashes when switching items with high attack speed attribute	A támadásjelző villog, ha nagy támadási sebességű tárgyra váltasz
+Copies every setting from the Normal crosshair and pastes it over the Elytra one, replacing what's here.	A Normál célkereszt minden beállítását átmásolja az Elytra célkeresztre, felülírva az itteni értékeket.
+Copies every setting from the Normal crosshair and pastes it over the Enemy one, replacing what's here.	A Normál célkereszt minden beállítását átmásolja az Ellenséges célkeresztre, felülírva az itteni értékeket.
+Copies every setting from the Normal crosshair and pastes it over the Friendly one, replacing what's here.	A Normál célkereszt minden beállítását átmásolja a Baráti célkeresztre, felülírva az itteni értékeket.
+Copy Normal and Paste Here	Normál másolása ide
+Corner Radius	Saroklekerekítés
+Cosmetic Motion	Kozmetikumok mozgása
+Cosmetic Physics	Kozmetikumok fizikája
+Cosmetic Sounds	Kozmetikumok hangjai
+Cosmetics	Kozmetikumok
+Cosmetics (Lunarya)	Kozmetikumok (Lunarya)
+Create and edit world	Világ létrehozása és szerkesztése
+Create, edit, and delete chat shortcut aliases.	Chat-rövidítések létrehozása, szerkesztése és törlése.
+Creepers do not defuse when switching from Survival to Creative/Spectator\nChecks if the entity the creeper sees is an enemy before igniting.	A kúszók nem csillapodnak le, ha Túlélőből Kreatív vagy Néző módba váltasz\nGyújtás előtt megnézi, hogy a kúszó által látott lény ellenség-e.
+Crimson Spore	Karmazsin spóra
+Critical	Kritikus
+Critical Hit Color	Kritikus találat színe
+Crosshair Editor	Célkereszt-szerkesztő
+Cured baby zombie villagers stay as jockey variant\nDismounts baby villagers from chickens upon conversion.	A gyógyított kisbaba zombifalusiak zsoké változatban maradnak\nÁtváltozáskor leszállítja a kisbaba falusiakat a csirkékről.
+Cursor Range	Kurzor hatótávolsága
+Cursor Repel	Kurzor taszítása
+Cursor on Disconnect	Kurzor lecsatlakozáskor
+Custom Block Highlight	Egyéni blokkkiemelés
+Custom Chat Height	Egyéni chatmagasság
+Custom Chat Width	Egyéni chatszélesség
+Custom Color	Egyéni szín
+Custom Crosshair	Egyéni célkereszt
+Custom Hand FOV	Egyéni kéz-látószög
+Custom Image	Egyéni kép
+Custom Left Bracket	Egyéni bal zárójel
+Custom Main Menu FPS Limit	Egyéni FPS-korlát a főmenüben
+Custom Panorama	Egyéni panoráma
+Custom Right Bracket	Egyéni jobb zárójel
+Custom Scale	Egyéni méret
+Custom Text	Egyéni szöveg
+Customize Attack Indicator	Támadásjelző testreszabása
+Customize Debug Crosshair	Hibakereső célkereszt testreszabása
+Customize Vanilla Crosshair	Vanilla célkereszt testreszabása
+Damage Indicator	Sebzésjelző
+Damage Tint	Sebzés színezése
+Damage Tint Color	Sebzés színe
+Darken the edges of the lobby background.	A lobbi hátterének széleit sötétíti.
+Darkens the top and bottom edges behind the menu.	A menü mögött a felső és alsó szélt sötétíti.
+Dash Factor	Iramodási szorzó
+Day	Nap
+Deafen or undeafen yourself in party voice	Saját magad némítása vagy visszahangosítása a parti hangcsevegésében
+Debug Crosshair	Hibakereső célkereszt
+Debug Entry Cache	Hibakereső bejegyzések gyorsítótára
+Decline Duo Emote	Páros emote elutasítása
+Decrease Gamma	Gamma csökkentése
+Decrease Night Vision	Éjjellátás csökkentése
+Default Gamma Percentage	Alapértelmezett gamma-százalék
+Default new bug fixes to be disabled rather than enabled.	Az új hibajavítások alapból kikapcsolva legyenek, ne bekapcsolva.
+Default to Disabled	Alapból kikapcsolva
+Deferred Sky	Ég késleltetett rajzolása
+Delay before received messages are shown, in seconds.	Mennyi idő múlva jelenjenek meg a kapott üzenetek, másodpercben.
+Delete Chat History Button	Chatelőzmény törlése gomb
+Delete Chat Message Button	Chatüzenet törlése gomb
+Dependencies	Függőségek
+Depth	Mélység
+Detail	Részletesség
+Detail Distance	Részletek távolsága
+Different Color in I-Frames	Más szín sebezhetetlenség alatt
+Different Color on Hover	Más szín rámutatáskor
+Digital Clock	Digitális óra
+Dimension Preference	Dimenzióbeállítás
+Direct Model Part Rendering	Modellrészek közvetlen rajzolása
+Direction	Irány
+Disable Hand Bobbing	Kéz ringásának kikapcsolása
+Disable Hand Damage Tilt	Kéz sebzéskori billenésének kikapcsolása
+Disable Hand View Sway	Kéz egérmozgáskori kilengésének kikapcsolása
+Disable Horizontal Bobbing	Vízszintes ringás kikapcsolása
+Disable Map Bobbing	Térkép ringásának kikapcsolása
+Disable Narrator While Muted	Narrátor kikapcsolása némításkor
+Disable Night Vision when Minecraft closes	Éjjellátás kikapcsolása a Minecraft bezárásakor
+Disable Screen Bobbing	Képernyő ringásának kikapcsolása
+Disable Screen Damage Tilt	Képernyő sebzéskori billenésének kikapcsolása
+Disable W-Tap Sprint	W-koppintásos futás kikapcsolása
+Disable particle lighting checks each frame.	Nem vizsgálja minden képkockánál a részecskék megvilágítását.
+Disables horizontal bobbing for both the screen and hand.	A képernyő és a kéz vízszintes ringását is kikapcsolja.
+Disables the hand shake when holding a map. Does nothing if "Disable Hand Bobbing" is turned on.	Kikapcsolja a kéz rázkódását, amikor térkép van benne. Nincs hatása, ha a „Kéz ringásának kikapcsolása” be van kapcsolva.
+Disables the hand shake when moving.	Kikapcsolja a kéz rázkódását mozgás közben.
+Disables the hand shake when taking damage.	Kikapcsolja a kéz rázkódását sebzéskor.
+Disables the hand view sway when moving your mouse.	Kikapcsolja a kéz kilengését egérmozgatáskor.
+Disables the screen shake when moving.	Kikapcsolja a képernyő rázkódását mozgás közben.
+Disables the screen shake when taking damage.	Kikapcsolja a képernyő rázkódását sebzéskor.
+Display Mode	Megjelenítési mód
+Distance Settings	Távolságbeállítások
+Divider Color	Elválasztó színe
+Divider Height	Elválasztó magassága
+Divider Thickness	Elválasztó vastagsága
+Dividers	Elválasztók
+Dividers Behind Bar	Elválasztók a sáv mögött
+Does a depth-1 cull on mangrove roots, any more is useless as roots generate in single layers. This doesn't do much.	1 mélységig rejti el a mangrovegyökereket, többnek nincs értelme, mert a gyökerek egy rétegben nőnek. Nem sokat számít.
+Dolphin	Delfin
+Don't Clear Chat History	Chatelőzmény megtartása
+Don't Compact Screenshots	Képernyőképek tömörítése nélkül
+Dragon Breath	Sárkánylehelet
+Draw Above Dimming	Rajzolás a sötétítés fölé
+Draw Lines	Vonalak rajzolása
+Draw Over Entity	Rajzolás a lény fölé
+Draw a drop shadow behind the chat head. Normal darkens the head texture, Legacy uses a single averaged color.	Árnyékot rajzol a chatfej mögé. A Normál sötétíti a fej textúráját, a Régi egyetlen átlagszínt használ.
+Draw hitboxes for arrows stuck in blocks.	A blokkokba fúródott nyílvesszők hitboxát is rajzolja.
+Draw the hitbox on top of the entity it belongs to instead of letting the entity cover it. Blocks and other entities in the way still cover it.	A hitboxot a hozzá tartozó lény fölé rajzolja, hogy a lény ne takarja el. Az útban lévő blokkok és más lények továbbra is eltakarják.
+Draw the watermark in your Lunarya accent color.	A vízjel a Lunarya kiemelőszínével jelenik meg.
+Draws a border around the crosshair.	Keretet rajzol a célkereszt köré.
+Draws all dividers on top of the selection instead of hiding covered ones.	Minden elválasztót a kijelölés fölé rajzol, nem rejti el a letakartakat.
+Draws each underlined or strikethrough run of text as one quad instead of one per character.	Az aláhúzott vagy áthúzott szövegrészeket egyetlen négyszögként rajzolja, nem betűnként.
+Draws interpolated animated textures before frame-switching ones so each atlas pass binds each pipeline once. Applies from the next resource reload.	Az interpolált animált textúrákat a képkockaváltósak előtt rajzolja, így atlaszonként minden folyamat egyszer kötődik. A következő erőforrás-újratöltéstől érvényes.
+Draws slot frames from other mods in the bar's style.	Más modok tárgyhely-kereteit is a sáv stílusában rajzolja.
+Draws the axes like vanilla: they grow with your GUI scale and window height, and axes pointing at you look longer. Turn this off to measure Length in screen pixels.	A tengelyeket a vanillához hasonlóan rajzolja: a felület méretével és az ablak magasságával nőnek, a feléd mutatók hosszabbnak látszanak. Kapcsold ki, ha a hosszt képernyőpontban akarod mérni.
+Draws the crosshair at exactly the scale you pick. Turn this off to round its size to whole GUI pixels.	A célkeresztet pontosan a választott méretben rajzolja. Kapcsold ki, ha egész felületpontra akarod kerekíteni.
+Draws the crosshair at the scale you pick here, whatever the game's GUI scale is.	A célkeresztet az itt választott méretben rajzolja, a játék felületméretétől függetlenül.
+Draws the dividers under the bar, so the bar's color tints them.	Az elválasztókat a sáv alá rajzolja, így a sáv színe átszínezi őket.
+Draws the indicator at the scale you pick here, whatever the game's GUI scale is.	A jelzőt az itt választott méretben rajzolja, a játék felületméretétől függetlenül.
+Draws the labels under the items instead of over them.	A feliratokat a tárgyak alá rajzolja, nem föléjük.
+Draws the sky after terrain so hidden sky pixels are skipped.	Az eget a terep után rajzolja, így a takart égpontokat kihagyja.
+Draws the snow over the darkening	A havat a sötétítés fölé rajzolja
+Drift Speed	Sodródás sebessége
+Dripstone Lava Drip	Csepegőkőről csöpögő láva
+Dripstone Water Drip	Csepegőkőről csöpögő víz
+Duo Emote Requests	Páros emote-kérések
+Dust Pillar	Poroszlop
+Dust Plume	Porfelhő
+Dying puffed pufferfish can still sting players\nChecks if the pufferfish is alive before attempting to sting the player.	A haldokló, felfújt gömbhal még megszúrhatja a játékost\nSzúrás előtt megnézi, hogy él-e még a gömbhal.
+Dynamic Attack	Dinamikus támadás
+Dynamic Bow	Dinamikus íj
+Dynamic Gamma	Dinamikus gamma
+Dynamic Night Vision	Dinamikus éjjellátás
+Dynamic transition speed in \npercentage per second when \nthe light level changes	Átmenet sebessége\nszázalék per másodpercben,\nha változik a fényszint
+Early Swapchain Acquire	Korai swapchain-lekérés
+Echo Cancellation	Visszhangszűrés
+Edit Chat Shortcuts	Chat-rövidítések szerkesztése
+Effects	Effektek
+Egg Crack	Tojás repedése
+Electric Spark	Elektromos szikra
+Elements	Elemek
+Elytra	Elytra
+Emote Wheel	Emote-kerék
+Emotes	Emote-ok
+Enable BehindYou	BehindYou bekapcsolása
+Enable Damage Tint	Sebzés színezésének bekapcsolása
+Enable Dimension Preference	Dimenzióbeállítás bekapcsolása
+Enable Dynamic Gamma	Dinamikus gamma bekapcsolása
+Enable Dynamic Night Vision	Dinamikus éjjellátás bekapcsolása
+Enable In Multiplayer	Bekapcsolás többjátékos módban
+Enable Limiter	Korlátozó bekapcsolása
+Enable Party Voice	Parti hangcsevegésének bekapcsolása
+Enable PolyWeather	Weather bekapcsolása
+Enable Scroll Zoom	Görgős nagyítás bekapcsolása
+Enable Shortcuts Only on Hypixel	Rövidítések csak Hypixelen
+Enable Smooth Transition	Fokozatos átmenet bekapcsolása
+Enable Sounds	Hangok bekapcsolása
+Enable Tabs Only on Hypixel	Fülek csak Hypixelen
+Enable Toggle Sneak	Lopakodás kapcsolóként
+Enable Toggle Sprint	Futás kapcsolóként
+Enable copying chat messages via a button.	Chatüzenetek másolása gombbal.
+Enable deleting chat history via a button.	Chatelőzmény törlése gombbal.
+Enable deleting individual chat messages via a button.	Egyes chatüzenetek törlése gombbal.
+Enable fly boost (singleplayer only).	Repülés gyorsítása (csak egyjátékos módban).
+Enable for Minecraft Perspective Key	A Minecraft nézetváltó billentyűjére is
+Enable hitbox rendering.	Hitboxok megjelenítése.
+Enable right clicking on a chat message to copy it.	Jobb kattintással lemásolhatod a chatüzenetet.
+Enable searching through chat messages.	Keresés a chatüzenetekben.
+Enable shadow for message buttons.	Árnyék az üzenetgombokon.
+Enable taking a screenshot of the chat via a button.	Képernyőkép a chatről gombbal.
+Enabled	Bekapcsolva
+Enables Cull Fewer Leaves mod.	A Cull Fewer Leaves mod bekapcsolása.
+Enabling this will make the \ntoggle value remember the last \nnon default value you've used	Ha bekapcsolod, a kapcsoló\nemlékszik az utoljára használt,\nnem alapértelmezett értékre
+Enabling this will make the \ntoggle value remember the last \nnon zero value you've used	Ha bekapcsolod, a kapcsoló\nemlékszik az utoljára használt,\nnem nulla értékre
+Enchantment Rune	Varázslatrúna
+End Crystal	End-kristály
+End Preference	End-beállítás
+End Rod	End-rúd
+End crystals try to heal dying Ender dragons	Az End-kristályok megpróbálják gyógyítani a haldokló Ender-sárkányt
+Ender Dragon flies down in the void when the exit portal is destroyed\nSets the dragon landing Y position to 65 if the center spawn has been destroyed.	Az Ender-sárkány lerepül az ürességbe, ha a kijárati portál elpusztult\nA sárkány leszállási magasságát 65-re állítja, ha a középső kezdőpont elpusztult.
+Ender Dragon incorrect vertical velocity causes erratic behavior\nFixes the dragon's velocity when traveling to path nodes, making it able to properly traverse to its destination and not circle above it.\nPrevents zero and one-cycling the dragon as the dragon will no longer slowly perch on the end fountain or above travel nodes.	Az Ender-sárkány hibás függőleges sebessége kiszámíthatatlan viselkedést okoz\nJavítja a sárkány sebességét az útvonalpontok felé haladva, így rendesen eljut a céljához, és nem köröz fölötte.\nMegakadályozza, hogy a sárkányt nulla vagy egy ciklus alatt le lehessen győzni, mert többé nem száll le lassan az End-kút vagy az útvonalpontok fölé.
+Ender dragon produces regular hurt sound on final hit	Az Ender-sárkány az utolsó találatnál a szokásos sérüléshangot adja
+Enemy	Ellenséges
+Entities' shaders are applied when beginning to spectate them in third person	A lények shaderei életbe lépnek, amikor külső nézetben elkezded megfigyelni őket
+Entity Counter	Lényszámláló
+Entity Outline Scissor	Lénykörvonalak kivágása
+Even lists!	Még listák is!
+Event Effects	Eseményeffektek
+Everything else, including an empty hand.	Minden más, az üres kéz is.
+Example entry	Példabejegyzés
+Experience Bar	Tapasztalatsáv
+Experience Level	Tapasztalati szint
+Experience Orbs treat flowing lava as a full block\nUses XP Orbs' eye height to determine if it is inside lava.\nXP Orbs are killed shortly upon touching lava instead of bouncing.	A tapasztalatgömbök a folyó lávát teljes blokknak veszik\nA gömb szemmagasságával dönti el, hogy lávában van-e.\nA gömbök lávához érve rövid időn belül megsemmisülnek, nem pattannak vissza.
+Explosion	Robbanás
+Explosion Damage Color	Robbanási sebzés színe
+Extend Chat Background	Chat hátterének kiterjesztése
+Extends the chat background if buttons are enabled.	Kiterjeszti a chat hátterét, ha a gombok be vannak kapcsolva.
+Eye Height	Szemmagasság
+FOV Settings	Látószög-beállítások
+FPS-grafikonok	FPS-grafikonok
+Facing	Irány
+Fade	Halványítás
+Fade Duration (ticks)	Halványítás ideje (tick)
+Fade In	Beúszás
+Fade Out Damage Tint	Sebzés színének elhalványítása
+Fade Out Dead Entities	Halott lények elhalványítása
+Fade Out Start	Halványítás kezdete
+Fade With Distance	Halványítás a távolsággal
+Fade out chat messages after a period of time.	A chatüzenetek egy idő után elhalványulnak.
+Fade out the lobby music and Lunarya's ambience while music or a video plays on your computer.	Halkítja a lobbi zenéjét és a Lunarya háttérhangjait, amíg zene vagy videó szól a gépeden.
+Fade out the lobby music while the game window isn't focused.	Halkítja a lobbi zenéjét, amíg nem a játékablak van előtérben.
+Fades and slides the menu in when you pause.	Szüneteltetéskor beúszik és becsúszik a menü.
+Fades everything in when a screen opens.	Képernyő megnyitásakor minden beúszik.
+Falling Dripstone Lava	Csepegőkőről hulló láva
+Falling Dripstone Water	Csepegőkőről hulló víz
+Falling Honey	Hulló méz
+Falling Nectar	Hulló nektár
+Falling Obsidian Tear	Hulló obszidiánkönny
+Falling Spore Blossom	Hulló spóravirág
+Fast Mangrove Roots Culling	Gyors mangrovegyökér-elrejtés
+Fast Time	Gyors idő
+Features	Funkciók
+Feet	Láb
+Fewer Framebuffer Switches	Kevesebb framebuffer-váltás
+Fill the faces of the hitbox.	A hitbox lapjainak kitöltése.
+Fills up as the block you're mining breaks.	Megtelik, ahogy a bányászott blokk törik.
+Fills up as you draw a bow or load a crossbow.	Megtelik, ahogy megfeszíted az íjat vagy megtöltöd a számszeríjat.
+Fills up while you eat or drink.	Megtelik evés vagy ivás közben.
+Fills up while you fall asleep in a bed.	Megtelik, amíg elalszol az ágyban.
+Filter out fans, typing and other background noise before your party hears you.	Kiszűri a ventilátor, a gépelés és más háttérzajok hangját, mielőtt a partid meghallana.
+Fireball	Tűzgolyó
+Firework Spark	Tűzijáték-szikra
+Firework boosting on elytra continues in spectator mode\nTells firework entities that players are not elytra flying if in spectator.	Néző módban is folytatódik az elytrás tűzijátékos gyorsítás\nNéző módban jelzi a tűzijátéknak, hogy a játékos nem elytrával repül.
+Fishing line appears in opposite hand when switching slots	Slotváltáskor a horgászzsinór a másik kézben jelenik meg
+Fishing line not attached to fishing rod in third person while crouching	Guggolás közben külső nézetben a horgászzsinór nem kapcsolódik a horgászbothoz
+Fit to Hotbar	Gyorssávhoz igazítás
+Fix Centering	Középre igazítás javítása
+Flakes near the cursor shift more, rather than evenly.	A kurzor közelében lévő pelyhek jobban elmozdulnak, nem egyenletesen.
+Flame	Láng
+Fly Boost	Repülés gyorsítása
+Fly Boost Amount	Repülésgyorsítás mértéke
+Flying	Repülés
+Focused Height (px)	Magasság fókuszban (px)
+Font	Betűtípus
+Force Shadow	Árnyék kényszerítése
+Force display culling	Megjelenítés-kivágás kényszerítése
+Force style	Stílus kényszerítése
+Force the text color above, ignoring color codes and team/rank colors in the name	A fenti szövegszínt kényszeríti, figyelmen kívül hagyva a színkódokat és a névben lévő csapat- vagy rangszíneket
+Forward Key Bind	Előre billentyű
+Frame cap used when Main Menu FPS Limit is set to Custom.	Képkockakorlát, ha a főmenü FPS-korlátja Egyéni.
+Frames	Képkockák
+Free Sprite Mipmaps	Sprite-mipmapek felszabadítása
+Frees generated sprite mipmaps from the CPU once atlas is uploaded. Applies on next resource reload.	Az atlasz feltöltése után felszabadítja a generált sprite-mipmapeket a processzor memóriájából. A következő erőforrás-újratöltéstől érvényes.
+Fresh installations print NoSuchFileException when attempting to load server.properties	Friss telepítésnél NoSuchFileException jelenik meg a server.properties betöltésekor
+Friendly	Baráti
+Front View Animation	Elölnézet animációja
+Front View Distance	Elölnézet távolsága
+Front View FOV	Elölnézet látószöge
+Front View Handle Mode	Elölnézet kezelése
+Front View Keybind	Elölnézet billentyűje
+Full Detail Players	Teljes részletességű játékosok
+Fullbright	Teljes fényerő
+Fuzzy Autocomplete	Rugalmas automatikus kiegészítés
+GUI Item Baking	Felületi tárgyak előrenderelése
+GUI Item Glint Overlay	Tárgyak csillogása a felületen
+Game does not count the distance properly if you locate a structure from more than 46340 blocks away	A játék rosszul számolja a távolságot, ha 46340 blokknál messzebbről keresel meg egy építményt
+Gameplay Fixes	Játékmenet-javítások
+Gamma	Gamma
+Gamma Percentage Step	Gamma-százalék lépésköze
+Gamma percentage change for \nevery increase or decrease	Gamma változása százalékban\nminden növelésnél vagy csökkentésnél
+Gamma percentage for when \nGamma is toggled off	Gamma százaléka,\nha a gamma ki van kapcsolva
+Gamma percentage for when \nGamma is toggled on	Gamma százaléka,\nha a gamma be van kapcsolva
+Gamma strength at light level 0	Gamma erőssége 0-s fényszintnél
+Gamma strength at light level 15	Gamma erőssége 15-ös fényszintnél
+Gamma will automatically be \nset to the preferred strength \nwhen switching dimensions	Dimenzióváltáskor a gamma\nautomatikusan a választott\nerősségre áll
+General	Általános
+Gives the lines a glow. Needs menu blur!	Ragyogást ad a vonalaknak. A menü elmosása kell hozzá!
+Global Mod Toggle	Mod globális kapcsolója
+Gloves	Kesztyűk
+Glow	Ragyogás
+Glow Squid Ink	Világító tintahal tintája
+Glowing is considered a positive effect in potion item tooltips	A Ragyogás pozitív hatásnak számít a bájital-tárgyak leírásában
+Gravity Strength	Gravitáció erőssége
+Grid Resize Stretch	Rács nyújtása átméretezéskor
+Grid Size	Rács mérete
+Group AI of some mobs breaks when their target dies\nWhen a mob is ticked, it checks to see if its target is dead, and removes it if so. This fix also applies to a long list of entities that have group attacks, not just silverfish.	Néhány lény csoportos MI-je elromlik, amikor a célpontjuk meghal\nA lény minden tickben megnézi, hogy halott-e a célpontja, és ha igen, elengedi. A javítás nem csak az ezüstmolyokra, hanem a csoportosan támadó lények hosszú listájára vonatkozik.
+Grow In	Belenövés
+Guardian laser attack sound ignores distance	Az őrszem lézertámadásának hangja nem függ a távolságtól
+Gust	Széllökés
+Gust Emitter (Large)	Széllökés-forrás (nagy)
+Gust Emitter (Small)	Széllökés-forrás (kicsi)
+HUD Elements	HUD-elemek
+HUD Message	HUD-üzenet
+Hand	Kéz
+Hand Blur Strength	Kéz elmosásának erőssége
+Hand FOV	Kéz látószöge
+Happy Villager	Boldog falusi
+Head	Fej
+Health	Életerő
+Health Color Shift	Életerő szerinti színváltás
+Health Threshold	Életerő-küszöb
+Hear My Sounds	Halljam a saját hangjaimat
+Heart	Szív
+Height offset	Magasságeltolás
+Held Item Tooltip	Kézben tartott tárgy leírása
+Hide Alt Manager	Fiókváltó elrejtése
+Hide Block Digging Particles	Bányászási részecskék elrejtése
+Hide Chat Head on Consecutive Messages	Chatfej elrejtése egymást követő üzeneteknél
+Hide Crosshair	Célkereszt elrejtése
+Hide Entity Running / Falling Particles	Lények futási és esési részecskéinek elrejtése
+Hide Feet Cosmetics With Boots	Lábkozmetikumok elrejtése csizmával
+Hide Footer	Lábléc elrejtése
+Hide Fully	Teljes elrejtés
+Hide HUD On Zoom	HUD elrejtése nagyításkor
+Hide Head Cosmetics With Helmet	Fejkozmetikumok elrejtése sisakkal
+Hide Host World Button	Világmegosztás gomb elrejtése
+Hide Matched Names	Egyező nevek elrejtése
+Hide Mod Buttons	Modgombok elrejtése
+Hide My IP in Voice	IP-címem elrejtése a hangcsevegésben
+Hide Panorama Overlay	Panoráma-réteg elrejtése
+Hide Quickplay	Gyorsjáték elrejtése
+Hide Realms Button	Realms gomb elrejtése
+Hide Reload Overlay	Újratöltési réteg elrejtése
+Hide Social Button	Közösség gomb elrejtése
+Hide Title Fade	Cím elhalványulásának elrejtése
+Hide Wardrobe Button	Gardrób gomb elrejtése
+Hide armor stand nametags when HUD hidden	Páncéltartók névtáblájának elrejtése rejtett HUD-nál
+Hide armor stand nametags while the HUD is hidden (F1)	Páncéltartók névtáblájának elrejtése, amíg a HUD rejtve van (F1)
+Hide entity nametags when HUD hidden	Lények névtáblájának elrejtése rejtett HUD-nál
+Hide hitboxes while the HUD is hidden with F1.	Hitboxok elrejtése, amíg a HUD F1-gyel rejtve van.
+Hide in Chat	Elrejtés a chatben
+Hide messages from players hidden by the social interactions screen, even when the server changes their name.	Elrejti a közösségi interakciók képernyőjén elrejtett játékosok üzeneteit, akkor is, ha a szerver megváltoztatja a nevüket.
+Hide non-player, non-armor stand nametags while the HUD is hidden (F1)	A nem játékos és nem páncéltartó névtáblák elrejtése, amíg a HUD rejtve van (F1)
+Hide player nametags when HUD hidden	Játékosok névtáblájának elrejtése rejtett HUD-nál
+Hide player nametags while the HUD is hidden (F1)	Játékosok névtáblájának elrejtése, amíg a HUD rejtve van (F1)
+Hide the Host World button in the lobby.	Elrejti a Világmegosztás gombot a lobbiban.
+Hide the Quickplay recent servers panel in the lobby.	Elrejti a Gyorsjáték legutóbbi szerverek paneljét a lobbiban.
+Hide the Realms button in the lobby.	Elrejti a Realms gombot a lobbiban.
+Hide the Social tab in the lobby.	Elrejti a Közösség fület a lobbiban.
+Hide the Wardrobe tab in the lobby.	Elrejti a Gardrób fület a lobbiban.
+Hide the account/alt manager in the lobby.	Elrejti a fiókváltót a lobbiban.
+Hide the buttons for supported mods in the lobby.	Elrejti a támogatott modok gombjait a lobbiban.
+Hide the chat head if the previous message was from the same player.	Elrejti a chatfejet, ha az előző üzenet is ugyanattól a játékostól jött.
+Hide the footer row at the bottom of the lobby.	Elrejti a lobbi alján lévő lábléc-sort.
+Hide with HUD (F1)	Elrejtés a HUD-dal (F1)
+Hides the normal crosshair when the debug crosshair is visible.	Elrejti a normál célkeresztet, amikor a hibakereső célkereszt látszik.
+History	Előzmények
+Hit Particle	Találati részecske
+Hitboxes	Hitboxok
+Hold Threshold	Nyomvatartási küszöb
+Hold to mute yourself when Input Mode is Push to mute.	Nyomva tartva némít, ha a bemeneti mód „Nyomd a némításhoz”.
+Hold to open the soundboard wheel, then let go to play the sound you picked.	Nyomva tartva megnyílik a hangtábla-kerék, felengedéskor lejátssza a kiválasztott hangot.
+Hold to talk when Input Mode is Push to talk.	Nyomva tartva beszélhetsz, ha a bemeneti mód „Nyomd a beszédhez”.
+Honey Drip	Méz csöpögése
+Horizontal Offset	Vízszintes eltolás
+Horizontal padding around the text	Vízszintes térköz a szöveg körül
+Host World button	Világmegosztás gomb
+Hotbar	Gyorssáv
+Hover Message Background Color	Rámutatott üzenet háttérszíne
+How Zoomify interacts with spyglass zoom.	Hogyan működjön együtt a Zoomify a messzelátó nagyításával.
+How close to the cursor a particle must be to draw a line.	Milyen közel kell lennie egy részecskének a kurzorhoz, hogy vonalat húzzon.
+How close two particles must be to connect.	Milyen közel kell lennie két részecskének, hogy összekapcsolódjanak.
+How each frame blends with the last one. Changes how the trail looks and how long it sticks around.	Hogyan keveredjen minden képkocka az előzővel. Ettől függ a nyom kinézete és hogy meddig marad meg.
+How far below its vanilla spot the indicator is drawn, in GUI pixels.	Mennyivel a vanilla helye alatt jelenjen meg a jelző, felületpontban.
+How far below the crosshair this is drawn, in crosshair pixels.	Mennyivel a célkereszt alatt jelenjen meg, célkereszt-képpontban.
+How far from the crosshair this circles, in crosshair pixels.	Milyen messze köröz a célkereszttől, célkereszt-képpontban.
+How far into the lifespan of the particle before it starts to fade.	A részecske élettartamának mekkora része után kezdjen halványulni.
+How far right of its vanilla spot the indicator is drawn, in GUI pixels.	Mennyivel a vanilla helyétől jobbra jelenjen meg a jelző, felületpontban.
+How far right of the crosshair this is drawn, in crosshair pixels.	Mennyivel a célkereszttől jobbra jelenjen meg, célkereszt-képpontban.
+How far the crosshair spreads apart.	Mennyire nyíljon szét a célkereszt.
+How far the outline extends, in crosshair pixels.	Milyen messzire nyúlik a körvonal, célkereszt-képpontban.
+How far the particles shift.	Mennyire mozduljanak el a részecskék.
+How far the watermark sits from the left or right edge of the screen.	Milyen messze legyen a vízjel a képernyő bal vagy jobb szélétől.
+How far the watermark sits from the top or bottom edge of the screen.	Milyen messze legyen a vízjel a képernyő felső vagy alsó szélétől.
+How fast the parallax eases.	Milyen gyorsan csillapodjon a parallaxis.
+How long the chat message animation lasts, in milliseconds (0 = instant, 1000 = slowest).	Mennyi ideig tartson a chatüzenetek animációja, ezredmásodpercben (0 = azonnali, 1000 = leglassabb).
+How long the scrolling animation lasts, in milliseconds (0 = instant, 1000 = slowest).	Mennyi ideig tartson a görgetési animáció, ezredmásodpercben (0 = azonnali, 1000 = leglassabb).
+How long this axis is. With 3D Perspective on, 10 matches vanilla. With it off, this is in screen pixels.	A tengely hossza. Bekapcsolt 3D nézetnél a 10 felel meg a vanillának. Kikapcsolva képernyőpontban értendő.
+How loud the lobby music plays, in percent.	A lobbi zenéjének hangereje, százalékban.
+How loud you hear your own soundboard sounds, in percent. Set it to 0 to stay silent on your end.	Milyen hangosan hallod a saját hangtábla-hangjaidat, százalékban. 0-nál nálad nem szól.
+How loud you need to be before your voice is sent.	Milyen hangosan kell beszélned, hogy a hangod továbbmenjen.
+How loud your party's soundboard sounds are for you, in percent.	Milyen hangosan hallod a partid hangtábla-hangjait, százalékban.
+How loud your soundboard sounds are for your party, in percent.	Milyen hangosan hallja a partid a hangtábla-hangjaidat, százalékban.
+How many automatic captures to keep. 0 keeps them all. Favourites are never removed.	Hány automatikus felvételt őrizzen meg. 0-nál mindet. A kedvenceket sosem törli.
+How many flakes can be on screen.	Hány pehely lehet egyszerre a képernyőn.
+How many nearby players show every cosmetic detail at once. Lower it if busy places feel slow.	Hány közeli játékosnál látszik egyszerre minden kozmetikai részlet. Csökkentsd, ha zsúfolt helyeken lassú a játék.
+How many samples the blur is built from. Higher is smoother but costs more FPS.	Hány mintából áll az elmosás. Nagyobb érték simább, de több FPS-be kerül.
+How many scroll steps in each direction. You can scroll to zoom in or out from the initial zoom.	Hány görgetési lépés legyen mindkét irányban. A kezdő nagyításból görgetéssel nagyíthatsz vagy kicsinyíthetsz.
+How many seconds to complete zooming in.	Hány másodperc alatt nagyítson be.
+How many seconds to complete zooming out.	Hány másodperc alatt nagyítson ki.
+How many times to divide the current FOV once transition completes.	Hányszor ossza el a jelenlegi látószöget, amikor véget ér az átmenet.
+How much background noise to remove, in percent. Lower it if your voice sounds robotic.	Mennyi háttérzajt szűrjön ki, százalékban. Csökkentsd, ha robotikus a hangod.
+How much cosmetics move. Reduced turns off particles, trails and flashing. Off keeps every cosmetic still.	Mennyire mozogjanak a kozmetikumok. A Csökkentett kikapcsolja a részecskéket, nyomokat és villogást. A Ki minden kozmetikumot mozdulatlanul hagy.
+How much of the screen the Social menu takes up.	Mekkora részt foglaljon el a képernyőből a Közösség menü.
+How much the camera glides once moved.	Mennyit sikljon a kamera mozgatás után.
+How much to offset the nametag vertically	Mennyivel tolja el függőlegesen a névtáblát
+How much to scale the nametag	Mekkorára méretezze a névtáblát
+How nameplate effects are drawn. Try CPU if they look wrong with your graphics card or shaders. Off hides them.	Hogyan rajzolja a névtábla-effekteket. Próbáld a CPU-t, ha rosszul néznek ki a videókártyáddal vagy a shaderekkel. A Ki elrejti őket.
+How often the chat is written to disk. Measured in seconds.	Milyen gyakran írja lemezre a chatet. Másodpercben.
+How often the lobby saves scenes while you play. You can still capture a spot by hand.	Milyen gyakran mentsen jeleneteket a lobbi játék közben. Egy helyet kézzel is rögzíthetsz.
+How quickly the snow moves around.	Milyen gyorsan mozogjon a hó.
+How smooth/how long it takes to scroll-zoom.	Mennyire sima, mennyi ideig tartson a görgős nagyítás.
+How strong the blur is on your held item in Hybrid mode.	Mennyire erős a kézben tartott tárgy elmosása Hibrid módban.
+How strong the blur is.	Mennyire erős az elmosás.
+How thick each axis is, in screen pixels.	Milyen vastag minden tengely, képernyőpontban.
+How thick each axis outline is, in screen pixels.	Milyen vastag minden tengely körvonala, képernyőpontban.
+Hue Shift	Színárnyalat eltolása
+Hunger	Éhség
+I need a good option AND a cool toggle!	Kell egy jó opció ÉS egy menő kapcsoló!
+I only appear when cool is toggled...	Csak akkor látszom, ha a menő be van kapcsolva…
+I only work when a good option is chosen...	Csak akkor működöm, ha jó opciót választasz…
+I only work when cool is toggled...	Csak akkor működöm, ha a menő be van kapcsolva…
+I only work when cool matches both of these toggles ^^	Csak akkor működöm, ha a menő mindkét kapcsolóval egyezik ^^
+I only work when numbers are extreme!	Csak akkor működöm, ha szélsőségesek a számok!
+IP field in the multiplayer menu will not detect the IP if a space is put at the beginning/end of it	A többjátékos menü IP-mezője nem ismeri fel a címet, ha az elején vagy végén szóköz van
+Idle Block Entity Ticks	Tétlen blokk-entitások tickjei
+If set to 0, you can only see messages by opening chat.	0-nál csak a chat megnyitásakor látod az üzeneteket.
+If you delete your only world, then you are no longer automatically thrown into the menu of creating a new world	Ha törlöd az egyetlen világodat, többé nem kerülsz automatikusan az új világ létrehozása menübe
+Image Preview	Kép előnézete
+Image Preview IP Warning Accepted	Kép-előnézet IP-figyelmeztetése elfogadva
+Image Preview Trusted Sites	Kép-előnézet megbízható oldalai
+Image Preview Width	Kép-előnézet szélessége
+In Game Time	Játékbeli idő
+In proximity mode, how far away in blocks you can still hear a party member.	Közelségi módban hány blokkról hallod még a parti tagjait.
+In-game hours per second while a key bind is held.	Hány játékbeli óra teljen el másodpercenként, amíg a billentyűt nyomva tartod.
+Include Background	Háttérrel együtt
+Includes the chat background in the screenshot.	A chat hátterét is ráteszi a képernyőképre.
+Increase Chat History Limit	Chatelőzmény-korlát növelése
+Increase Gamma	Gamma növelése
+Increase Night Vision	Éjjellátás növelése
+Increase the 100 message cap on chat limit history to a custom amount.	A chatelőzmény 100 üzenetes korlátját tetszőleges értékre növeli.
+Increasing this makes it possible to have a \nlower dynamic Gamma when under skylight. \nGamma Utils uses whatever is higher; \nthis setting or the actual sky brightness. \nThe actual sky brightness is 24%% at midnight \nand 100%% at noon	Ha növeled, égbolt alatt\nalacsonyabb lehet a dinamikus gamma.\nA Gamma Utils a nagyobbat használja:\nezt a beállítást vagy az ég valódi fényerejét.\nAz ég valódi fényereje éjfélkor 24%%,\ndélben 100%%
+Increasing this makes it possible to have a \nlower dynamic NightVision when under skylight. \nGamma Utils uses whatever is higher; \nthis setting or the actual sky brightness. \nThe actual sky brightness is 24%% at midnight \nand 100%% at noon	Ha növeled, égbolt alatt\nalacsonyabb lehet a dinamikus éjjellátás.\nA Gamma Utils a nagyobbat használja:\nezt a beállítást vagy az ég valódi fényerejét.\nAz ég valódi fényereje éjfélkor 24%%,\ndélben 100%%
+Indirect Terrain Draws	Közvetett terep-rajzolás
+Infested	Fertőzött
+Initial Zoom	Kezdő nagyítás
+Input Mode	Bemeneti mód
+Input Volume	Bemeneti hangerő
+Instant Potion	Azonnali bájital
+Inventory	Tárgylista
+Inventory Snow	Hó a tárgylistában
+Inventory opening is detected while in Nether Portal	A tárgylista megnyitását érzékeli a Nether-portálban is
+Invert	Megfordítás
+Invert Colors	Színek megfordítása
+Inverts the colors behind the crosshair so it shows up on any background.	Megfordítja a célkereszt mögötti színeket, így bármilyen háttéren látszik.
+Inverts the colors behind the crosshair, like the vanilla one, so it shows up on any background.	Megfordítja a célkereszt mögötti színeket, mint a vanilla, így bármilyen háttéren látszik.
+Inverts the colors behind the indicator so it shows up on any background.	Megfordítja a jelző mögötti színeket, így bármilyen háttéren látszik.
+Inverts whatever is behind the label.	Megfordítja a felirat mögötti színeket.
+Italic	Dőlt
+Item Cobweb	Pókháló (tárgy)
+Item Cooldown	Tárgy töltődése
+Item Counter	Tárgyszámláló
+Item Eat / Break	Tárgy evése / törése
+Item Lore	Tárgy leírása
+Item Tracker	Tárgykövető
+Item frames play sounds when the item within them is read from NBT	A tárgykeretek hangot adnak, amikor a bennük lévő tárgyat beolvassák az NBT-ből
+Items dropped by entities that are killed by lightning instantly disappear\nItems with an age less than 9 ticks are not removed from lightning strikes.	A villámmal megölt lények által eldobott tárgyak azonnal eltűnnek\nA 9 ticknél fiatalabb tárgyakat nem törli a villámcsapás.
+Join Party Voice Automatically	Automatikus belépés a parti hangcsevegésébe
+Join When My Leader Presses Play Together	Csatlakozás, amikor a vezetőm a Közös játékot nyomja
+Join a duo emote someone asked you to do	Csatlakozás egy páros emote-hoz, amelyre valaki felkért
+Join or leave party voice	Belépés a parti hangcsevegésébe vagy kilépés belőle
+Join strings of glyphs into a single quad. Turn off if issues arise.	A karakterláncokat egyetlen négyszöggé vonja össze. Kapcsold ki, ha gond van vele.
+Join voice as soon as you join a party.	Partiba lépéskor azonnal belép a hangcsevegésbe.
+Join your party leader after a 5 second countdown you can cancel. When off, you get a prompt instead.	5 másodperces, megszakítható visszaszámlálás után követi a parti vezetőjét. Kikapcsolva rákérdez.
+Join/Leave Voice	Hangcsevegés be/ki
+Keep My Own Backdrop in Parties	Saját háttér megtartása partiban
+Keep a copy of the chat on disk for each server and restore it when you connect.	Szerverenként elmenti a chatet a lemezre, és csatlakozáskor visszaállítja.
+Keep an unsent message when the chat is closed.	A chat bezárásakor megtartja az el nem küldött üzenetet.
+Keep chat open while sending a message if Shift is held while pressing Enter.	Nyitva marad a chat, ha küldéskor Shift + Entert nyomsz.
+Keep scroll zoom amount between zooming in and out.	Megtartja a görgős nagyítás mértékét a be- és kinagyítások között.
+Keep the hitbox width consistent across distances.	A hitbox vastagsága a távolságtól függetlenül azonos marad.
+Keep the panorama behind every menu (settings, multiplayer, singleplayer, etc.) instead of the dirt background.	A panorámát minden menü mögött megtartja (beállítások, többjátékos, egyjátékos stb.) a földháttér helyett.
+Keep your own lobby scene and time instead of your party leader's. Party members still stand in it.	A saját lobbijelenetedet és napszakodat tartja meg a parti vezetőjéé helyett. A parti tagjai így is benne állnak.
+Keeps enchanted GUI items cached, instead of redrawing them every frame. Needs GUI Item Baking.	Az elvarázsolt felületi tárgyakat tárolja, nem rajzolja újra minden képkockán. A Felületi tárgyak előrenderelése kell hozzá.
+Keeps more copied chunk sections for meshing. Uses more memory.	Több lemásolt chunkszeletet tart meg a hálóépítéshez. Több memóriát használ.
+Keeps the full indicator on screen once you can attack again, on every item and whether or not you're aiming at a mob.	Amint újra támadhatsz, a teljes jelzőt a képernyőn hagyja, minden tárgynál, akár lényre célzol, akár nem.
+Key Bind Speed	Billentyűs sebesség
+Keybind Scrolling	Görgetés billentyűvel
+Keybind Settings	Billentyűbeállítások
+Keybinds	Billentyűk
+Keystrokes	Billentyűleütések
+Killing entities with a fishing rod doesn't count as a kill\nNotifies the damage tracker of a thrown fishing hook damaging the entity with 0 damage, like snowballs.	A horgászbottal megölt lények nem számítanak ölésnek\nA bedobott horog 0 sebzést jelent a sebzéskövetőnek, mint a hógolyó.
+Label Option	Felirat opció
+Labels	Feliratok
+Landing Honey	Földet érő méz
+Landing Obsidian Tear	Földet érő obszidiánkönny
+Language Reload	Nyelv újratöltése
+Large Explosion	Nagy robbanás
+Large Smoke	Nagy füst
+Larger Section Copy Cache	Nagyobb szeletmásolat-tár
+Last sound clip of eating will still play when Players volume is set to 0%%	Az evés utolsó hangja akkor is szól, ha a Játékosok hangereje 0%%
+Lava	Láva
+Lava Drip	Láva csöpögése
+Layout & Scale	Elrendezés és méret
+Leave screenshot messages alone so each one keeps its own file link.	A képernyőkép-üzeneteket nem tömöríti, így mindegyik megtartja a saját fájllinkjét.
+Left Shift becomes LS, Mouse 4 -> M4	A Bal Shift ebből lesz: LS, Mouse 4 -> M4
+Length	Hossz
+Let Party Members Join My Hosted World	A parti tagjai beléphetnek a megosztott világomba
+Let commands go past the 256 character limit vanilla puts on chat.	A parancsok túlléphetik a chat 256 karakteres vanilla korlátját.
+Let nameplates move and restyle the letters of player names. Off keeps names as plain text.	A névtáblák mozgathatják és átformázhatják a játékosnevek betűit. Kikapcsolva a nevek egyszerű szövegek.
+Let noise suppression tell your voice apart from other sounds instead of using a fixed threshold.	A zajszűrés megkülönbözteti a hangodat más hangoktól, rögzített küszöb helyett.
+Lets chunk meshing read LambDynamicLights' light sources without taking its shared lock for every block, falling back to the lock only when the sources changed during the read.	A chunkhálók építése minden blokknál a megosztott zár nélkül olvassa a LambDynamicLights fényforrásait, és csak akkor vár a zárra, ha a források olvasás közben változtak.
+Lets tails, ears and ribbons swing as players move. Own Only keeps it to your own cosmetics.	A farkak, fülek és szalagok lengenek, ahogy a játékosok mozognak. A Csak saját csak a te kozmetikumaidra vonatkozik.
+Limiter	Korlátozó
+Line Color	Vonal színe
+Line Connection Mode	Vonalkapcsolat módja
+Line Distance	Vonaltávolság
+Line Glow	Vonal ragyogása
+Line Style	Vonalstílus
+Line Width	Vonalvastagság
+Lines	Vonalak
+Lines get less bright if they are starting to go out of range.	A vonalak halványulnak, ahogy közelítenek a hatótáv széléhez.
+Lines get thinner if they are starting to go out of range.	A vonalak vékonyodnak, ahogy közelítenek a hatótáv széléhez.
+Lobby	Lobbi
+Lobby (Lunarya)	Lobbi (Lunarya)
+Lobby Effects	Lobbi-effektek
+Lobby Music	Lobbi zenéje
+Lobby Music Volume	Lobbi zenéjének hangereje
+Lobby Reveal	Lobbi feltárulása
+Lobby Time	Lobbi napszaka
+Lobby/aurora	Lobbi/sarki fény
+Lobby/day	Lobbi/nappal
+Lobby/golden	Lobbi/aranyóra
+Lobby/interior Building	Lobbi/belső tér: épület
+Lobby/interior Cave	Lobbi/belső tér: barlang
+Lobby/nether	Lobbi/Nether
+Lobby/night	Lobbi/éjszaka
+Lobby/startup	Lobbi/indulás
+Lobby/the End	Lobbi/End
+Locator bar shows players above you as being below you when they are high enough\nOnly use horizontal distance when calculating which waypoint transmitter to use, since large distances use azimuthal distance, which guesses pitch via horizon angle.\nThis allows clients to get exact position of players even when they are far away, but only vertically.	A helymeghatározó sáv a fölötted lévő játékosokat alattad mutatja, ha elég magasan vannak\nCsak a vízszintes távolságot használja a jeladó kiválasztásakor, mert nagy távolságnál az azimutális távolság a horizont szögéből becsüli a dőlésszöget.\nÍgy a kliensek messziről is pontosan látják a játékosok helyzetét, de csak függőlegesen.
+Lock	Zárolás
+Lock-Free Particle Light Cache	Zármentes részecskefény-tár
+Lock-free Dynamic Light Reads	Zármentes dinamikusfény-olvasás
+Lunarya Client	Lunarya Client
+Lunarya Client Section in the Menu	Lunarya Client rész a menüben
+Lunarya Startup Screen	Lunarya indítóképernyő
+Lunarya User Indicators	Lunarya-felhasználók jelölése
+Lunarya Watermark	Lunarya vízjel
+Lunarya Window Title	Lunarya ablakcím
+Lyrics	Dalszöveg
+MC-136249 fix is incompatible with the mod 'Lunarya'\nWearing boots enchanted with depth strider decreases the strength of the riptide enchantment\nIgnores the water movement efficiency attribute (granted by depth strider) while the player is riptide spin attacking.	Az MC-136249 javítás nem kompatibilis a „Lunarya” moddal\nA mélységjáró varázslatú csizma gyengíti a hullámlovas varázslatot\nFigyelmen kívül hagyja a vízben mozgás hatékonyságát (a mélységjáró adja), amíg a játékos hullámlovas pörgő támadást végez.
+MC-231097 fix is incompatible with the mod 'Lunarya'\nHolding the "Use" button continues to slow down the player even after the used item has been dropped\nWhen dropping an item, the client will send a "release using item" packet, if the player is currently using an item.\nThis can cause very strict anti-cheats, such as Anti-Gaming-Chair, to flag "invalid packet order", which may result in a ban.	Az MC-231097 javítás nem kompatibilis a „Lunarya” moddal\nA „Használat” gomb nyomva tartása a tárgy eldobása után is lassítja a játékost\nTárgy eldobásakor a kliens „tárgyhasználat vége” csomagot küld, ha a játékos épp használ egy tárgyat.\nEz a nagyon szigorú csalásgátlóknál (pl. Anti-Gaming-Chair) „érvénytelen csomagsorrend” jelzést válthat ki, ami kitiltással járhat.
+Mace Damage Color	Buzogánysebzés színe
+Magic Critical (Sharpness)	Mágikus kritikus (élesség)
+Magic Damage Color	Mágikus sebzés színe
+Main	Fő
+Main Menu	Főmenü
+Main Menu (Lunarya)	Főmenü (Lunarya)
+Main Menu FPS Limit	Főmenü FPS-korlátja
+Main menu	Főmenü
+Make links in chat clickable.	A chatben lévő linkek kattinthatók.
+Make particles fade rather than just disappearing.	A részecskék elhalványulnak, nem csak eltűnnek.
+Make the transition of \ntoggling Gamma smoother	A gamma kapcsolása\nfokozatos átmenettel
+Make the transition of toggling \nNight Vision smoother	Az éjjellátás kapcsolása\nfokozatos átmenettel
+Make view-bobbing less jarring when zoomed in.	Nagyításkor kevésbé zavaró a nézet ringása.
+Makes Gamma dynamically \nadjust itself depending on the \nlight level around the player	A gamma a játékos körüli\nfényszinthez igazodik
+Makes Night Vision dynamically \nadjust itself depending on the \nlight level around the player	Az éjjellátás a játékos körüli\nfényszinthez igazodik
+Makes Zoomify behave like OK Zoomer.	A Zoomify az OK Zoomerhez hasonlóan működik.
+Makes Zoomify behave like OptiFine.	A Zoomify az OptiFine-hoz hasonlóan működik.
+Makes clickable links in chat blue and underlined.	A chatben lévő kattintható linkek kékek és aláhúzottak.
+Makes the bar hotbar-width instead of full width.	A sáv a gyorssáv szélességű, nem teljes szélességű.
+Makes the selection exactly one slot wide.	A kijelölés pontosan egy tárgyhely széles.
+Mark Loaded Chunks Dirty Once	Betöltött chunkok egyszeri frissítésre jelölése
+Master switch to enable/disable the mod	A mod főkapcsolója
+Maximum Gamma Limit	Gamma felső korlátja
+Maximum Gamma Strength	Legnagyobb gammaerősség
+Maximum Gamma percentage the mod will \nallow if the Limit Check is enabled. \n\nWARNING: If you use Sodium make sure to \nrestart when changing this setting!	A legnagyobb gamma-százalék, amelyet a mod\nbekapcsolt korlátvizsgálatnál enged.\n\nFIGYELEM: Sodium használatakor e beállítás\nmódosítása után indítsd újra a játékot!
+Maximum Night Vision Limit	Éjjellátás felső korlátja
+Maximum Night Vision Strength	Legnagyobb éjjellátás-erősség
+Maximum Night Vision percentage the mod will \nallow if the Limit Check is enabled	A legnagyobb éjjellátás-százalék, amelyet a mod\nbekapcsolt korlátvizsgálatnál enged
+Maximum length of book title changed from 16 to 15 characters	A könyvcím leghosszabb hossza 16-ról 15 karakterre változott
+Media Player	Médialejátszó
+Melee Damage Color	Közelharci sebzés színe
+Memory	Memória
+Menu Backdrop	Menü háttere
+Merge Text Decorations	Szövegdíszítések összevonása
+Message Animation Duration (ms)	Üzenetanimáció ideje (ms)
+Message Fade	Üzenetek elhalványulása
+Messages	Üzenetek
+Microphone volume, in percent.	Mikrofon hangereje, százalékban.
+Minimum Gamma Limit	Gamma alsó korlátja
+Minimum Gamma Strength	Legkisebb gammaerősség
+Minimum Gamma percentage the mod will \nallow if the Limit Check is enabled. \n\nWARNING: If you use Sodium make sure to \nrestart when changing this setting!	A legkisebb gamma-százalék, amelyet a mod\nbekapcsolt korlátvizsgálatnál enged.\n\nFIGYELEM: Sodium használatakor e beállítás\nmódosítása után indítsd újra a játékot!
+Minimum Night Vision Limit	Éjjellátás alsó korlátja
+Minimum Night Vision Strength	Legkisebb éjjellátás-erősség
+Minimum Night Vision percentage the mod will \nallow if the Limit Check is enabled	A legkisebb éjjellátás-százalék, amelyet a mod\nbekapcsolt korlátvizsgálatnál enged
+Minimum distance in blocks between your eyes and any visible particle.	Legkisebb távolság blokkban a szemed és bármely látható részecske között.
+Misc	Egyéb
+Mob	Lény
+Mod Menu	Modmenü
+Mode	Mód
+Modify your camera distance	Kameratávolság módosítása
+Modify your field of view	Látószög módosítása
+Monster	Szörny
+Moon phase	Holdfázis
+Motion Blur	Mozgási elmosódás
+Motion Blur Samples	Mozgási elmosódás mintái
+Mouse Strokes	Egérkattintások
+Mouse buttons block all inventory controls that are not default	Az egérgombok minden nem alapértelmezett tárgylista-irányítást blokkolnak
+Move With Camera Angle	Mozgás a kamera szögével
+Move particles around based on cursor position.	A részecskék a kurzor helyzetéhez igazodva mozognak.
+Move the slider...	Mozgasd a csúszkát…
+Moves around the crosshair as you look up and down. Replaces Offset X and Offset Y while on.	A célkereszt fel-le mozog, ahogy fel- és lenézel. Bekapcsolva az X és Y eltolás helyett működik.
+Moves the camera to your player when you pause, even with reduced motion on.	Szüneteltetéskor a kamera a játékosodhoz mozdul, csökkentett mozgásnál is.
+Moves time backwards while held.	Nyomva tartva visszafelé pörgeti az időt.
+Moves time forwards while held.	Nyomva tartva előre pörgeti az időt.
+Multiplayer	Többjátékos
+Multiplier	Szorzó
+Mute During Media	Némítás média közben
+Mute Lobby Music	Lobbizene némítása
+Mute When Unfocused	Némítás, ha nincs előtérben
+Mute or unmute your microphone in party voice	Mikrofon némítása vagy visszakapcsolása a parti hangcsevegésében
+Mycelium	Gombafonal
+NVIDIA Persistent Buffers	NVIDIA állandó pufferek
+Nameplate Effects	Névtábla-effektek
+Nameplates	Névtáblák
+Namespaced commands	Névtérrel ellátott parancsok
+Nametags	Névtáblák
+Nearest Plane Quad Order	Legközelebbi sík négyszögsorrendje
+Nether Preference	Nether-beállítás
+Next Track Key	Következő szám billentyű
+Night Vision	Éjjellátás
+Night Vision Percentage Step	Éjjellátás-százalék lépésköze
+Night Vision percentage change \nfor every increase or decrease	Éjjellátás változása százalékban\nminden növelésnél vagy csökkentésnél
+Night Vision percentage for when \nNight Vision is toggled on	Éjjellátás százaléka,\nha az éjjellátás be van kapcsolva
+Night Vision strength at light level 0	Éjjellátás erőssége 0-s fényszintnél
+Night Vision strength at light level 15	Éjjellátás erőssége 15-ös fényszintnél
+Night Vision will automatically be \nset to the preferred strength \nwhen switching dimensions	Dimenzióváltáskor az éjjellátás\nautomatikusan a választott\nerősségre áll
+No Profile Wait Before Title	Nincs profilvárakozás a cím előtt
+Noise Suppression	Zajszűrés
+Noise Suppression Strength	Zajszűrés erőssége
+Normal	Normál
+Note	Hangjegy
+Obsidian Tear Drip	Obszidiánkönny csöpögése
+Occlusion Culling	Takarás szerinti kivágás
+Off: particles on every hit. Skip Undamageable: no particles on entities that have never taken damage, like holograms. Only When Damaged: particles only on hits that deal damage.	Ki: részecskék minden találatnál. Sebezhetetlenek kihagyása: nincs részecske azokon a lényeken, amelyek sosem sérültek (pl. hologramok). Csak sérüléskor: csak sebző találatnál.
+Offset Non-Player Messages	Nem játékostól jövő üzenetek eltolása
+Offset X	X eltolás
+Offset Y	Y eltolás
+Offset all messages, even if a player has not been detected.	Minden üzenet eltolása, akkor is, ha nem ismert fel játékost.
+Old Animations	Régi animációk
+Ominous Spawning	Baljós megjelenés
+On Cycle Change	Ciklusváltáskor
+On OpenGL with an NVIDIA GPU, keeps the persistently mapped buffers vanilla turns off there, so per-draw data is written straight into GPU memory. Off by default: vanilla turned it off there for lag spikes (MC-307596). Applies after restarting the game.	OpenGL-en NVIDIA videókártyánál megtartja az állandóan leképezett puffereket, amelyeket a vanilla ott kikapcsol, így a rajzolásonkénti adatok közvetlenül a videómemóriába kerülnek. Alapból ki van kapcsolva: a vanilla a szaggatások miatt kapcsolta ki (MC-307596). A játék újraindítása után érvényes.
+On OpenGL, stops clears and screenshots switching back to the screen's framebuffer when they finish; the next pass switches to its own anyway.	OpenGL-en a törlések és képernyőképek után nem vált vissza a képernyő framebufferére; a következő lépés úgyis a sajátjára vált.
+On Vulkan, copies the world's entity, text, item and particle vertices into GPU memory on a separate thread while terrain is prepared.	Vulkanon a világ lény-, szöveg-, tárgy- és részecske-csúcspontjait külön szálon másolja a videómemóriába, amíg a terep készül.
+On Vulkan, draws the deferred sky inside the main render pass instead of closing and reopening it.	Vulkanon a késleltetett eget a fő renderlépésen belül rajzolja, nem zárja le és nyitja újra.
+On Windows with Vulkan and Cubes Without Borders, stops the driver from turning Borderless into exclusive fullscreen so Discord and other screen capture keep working. Turn on if your stream freezes in Borderless. May add slight latency.	Windowson Vulkannal és a Cubes Without Borders moddal megakadályozza, hogy az illesztőprogram a keret nélküli ablakot kizárólagos teljes képernyőre váltsa, így a Discord és más képernyőfelvétel működik. Kapcsold be, ha keret nélküli módban lefagy a streamed. Kicsit növelheti a késleltetést.
+Only Click Copy Chat Message when Holding Shortcut Key	Másolás kattintással csak a gyorsbillentyű nyomva tartásakor
+Only Show New Timestamps	Csak az új időbélyegek látszanak
+Only Show Secure Chat	Csak hitelesített chat
+Only While Clicking	Csak kattintás közben
+Only allow right clicking on a chat message to copy it when holding Ctrl (Cmd on macOS).	Jobb kattintással csak akkor másolhatod a chatüzenetet, ha a Ctrl (macOS-en Cmd) nyomva van.
+Only compact messages if they're consecutive.	Csak az egymást követő üzeneteket tömöríti.
+Only enable chat tabs on Hypixel	Chatfülek csak Hypixelen
+Only pushes while left click is held. Right click still pulls.	Csak a bal egérgomb nyomva tartásakor lök. A jobb gomb továbbra is húz.
+Only show messages that are signed by their sender.	Csak a küldőjük által aláírt üzenetek látszanak.
+Only timestamp the first message of each new time, and align the rest below it. Has no effect when the style is Message Hover.	Minden új időpontnál csak az első üzenet kap időbélyeget, a többi alá igazodik. Üzenetre mutatás stílusnál nincs hatása.
+Open	Megnyitás
+Open Mod Configuration	Modbeállítások megnyitása
+Open Wardrobe	Gardrób megnyitása
+Open animation	Nyitóanimáció
+Open the Lunarya Emote Wheel	Lunarya emote-kerék megnyitása
+Open the Lunarya Socials menu	Lunarya Közösség menü megnyitása
+Open the Lunarya wardrobe	Lunarya gardrób megnyitása
+Opening	Megnyitás
+Opening Speed	Megnyitás sebessége
+Optimized block entities	Optimalizált blokk-entitások
+Other	Egyéb
+Other Items	Egyéb tárgyak
+Other People's Sounds	Mások hangjai
+Outline	Körvonal
+Outline Color	Körvonal színe
+Outline Thickness	Körvonal vastagsága
+Output Volume	Kimeneti hangerő
+Overlapped Particle Ticking	Átfedő részecske-tickelés
+Overlay Tweaks	Rétegfinomítások
+Overlay Visibility	Rétegek láthatósága
+Overlays	Rétegek
+Override text color	Szövegszín felülírása
+Overworld Preference	Felvilág-beállítás
+Padding Bottom	Alsó térköz
+Padding Left	Bal térköz
+Padding Right	Jobb térköz
+Padding Top	Felső térköz
+Padding X	Vízszintes térköz
+Padding Y	Függőleges térköz
+Pale Oak Leaves	Sápadt tölgy levelei
+Panorama In All Menus	Panoráma minden menüben
+Parallax	Parallaxis
+Parallax Falloff Radius	Parallaxis lecsengési sugara
+Parallax Smoothing	Parallaxis simítása
+Parallax Strength	Parallaxis erőssége
+Parallel Block State Caches	Párhuzamos blokkállapot-tárak
+Parallel Particle Extraction	Párhuzamos részecske-kigyűjtés
+Partial blocks break cactus when moved by pistons\nIf cacti encounter a piston head, the block that is being moved by the piston is considered instead of the piston.	A dugattyúval mozgatott részleges blokkok eltörik a kaktuszt\nHa a kaktusz dugattyúfejjel találkozik, a dugattyú helyett a mozgatott blokkot veszi figyelembe.
+Partially generated chunks are not saved in some situations\nAlways saves ProtoChunks even if the chunk save predicate returns false.	A részben generált chunkok bizonyos helyzetekben nem mentődnek\nA ProtoChunkokat mindig menti, akkor is, ha a mentési feltétel hamis.
+Particle Section Culling	Részecskeszeletek kivágása
+Particle Shield	Részecskepajzs
+Particles	Részecskék
+Particles No-Clip	Részecskék átjárása
+Party	Parti
+Party (Lunarya)	Parti (Lunarya)
+Party Voice	Parti hangcsevegése
+Party voice volume, in percent.	A parti hangcsevegésének hangereje, százalékban.
+Pause Screen (Lunarya)	Szünetképernyő (Lunarya)
+Pause media	Média szüneteltetése
+Pause screen	Szünetképernyő
+Pauses music or videos on your computer while the pause menu is open, and plays them again when you go back to the game.	Megállítja a gépeden szóló zenét vagy videót, amíg nyitva van a szünetmenü, és folytatja, amikor visszatérsz a játékba.
+Peek KeyBind	Bekukkantás billentyűje
+Peek Mode	Bekukkantás módja
+Performance	Teljesítmény
+Performing any right-click action silently resets the attack cooldown\nDisplays the crosshair attack cooldown when performing a right click action.\nThis also fixes MC-116510: Attack indicator doesn't indicate (most of the time) that breaking instantly-mineable blocks resets your attack	Bármely jobb kattintásos művelet csendben lenullázza a támadás töltődését\nJobb kattintásos műveletnél is mutatja a célkereszt támadásjelzőjét.\nEz az MC-116510-et is javítja: a támadásjelző (többnyire) nem jelzi, hogy az azonnal kibányászható blokkok törése lenullázza a támadást
+Perspective Type	Nézet típusa
+Pet Interactions	Kisállat-interakciók
+Phosphor Mode	Foszfor mód
+Phosphor smears old frames together. Unity blurs along camera movement. Hybrid uses Unity for the world and Phosphor for your hand.	A Foszfor összemossa a régi képkockákat. A Unity a kamera mozgása mentén mos el. A Hibrid a világhoz Unityt, a kezedhez Foszfort használ.
+Pickaxes, shovels and hoes.	Csákányok, lapátok és kapák.
+Picks how the pause screen looks when the game pauses because you clicked out of the window.	Milyen legyen a szünetképernyő, ha a játék azért áll meg, mert kikattintottál az ablakból.
+Picks how the pause screen looks.	Milyen legyen a szünetképernyő.
+Ping	Ping
+Ping Marker Size	Pingjelölő mérete
+Ping Sound	Ping hangja
+Ping what you're looking at. Your party sees your pings when you play on the same server.	Megjelöli, amire nézel. A partid látja a pingjeidet, ha ugyanazon a szerveren játszotok.
+Pings	Pingek
+Pistons forget update when being reloaded\nProvides a strict save order of tile entities, to match the update order which then allows initial update of tile entities to be in the correct order.	A dugattyúk újratöltéskor elfelejtik a frissítést\nSzigorú mentési sorrendet ad a blokk-entitásoknak a frissítési sorrendhez igazítva, így az első frissítésük a helyes sorrendben történik.
+Pitch	Hangmagasság
+Play / Pause Key	Lejátszás / szünet billentyű
+Play Time	Játékidő
+Play a short sound when you or a party member pings.	Rövid hangot ad, amikor te vagy egy parti tag pingel.
+Play weather sounds matching the visual weather	A látható időjárásnak megfelelő hangokat játssza le
+Player	Játékos
+Player Head	Játékosfej
+Player Preview	Játékos előnézete
+Player preview	Játékos előnézete
+Players within this many blocks show every cosmetic detail. Further away, particles, trails and swinging parts are left out.	Az ennyi blokkon belüli játékosoknál minden kozmetikai részlet látszik. Távolabb a részecskék, nyomok és lengő részek elmaradnak.
+PolyBlur	Blur
+PolyCrosshair	Crosshair
+PolyHitbox	Hitbox
+PolyNametag	Nametag
+PolySprint	Sprint
+PolySprint State	Sprint állapota
+PolyTime	Time
+PolyWeather	Weather
+Poof	Puffanás
+Portal	Portál
+Position	Helyzet
+Potion	Bájital
+Potion Effects	Bájitalhatások
+Preferred Gamma strength \nfor the End	Választott gammaerősség\naz Endben
+Preferred Gamma strength \nfor the Nether	Választott gammaerősség\na Netherben
+Preferred Gamma strength \nfor the Overworld	Választott gammaerősség\na Felvilágban
+Preferred Night Vision strength \nfor the End	Választott éjjellátás-erősség\naz Endben
+Preferred Night Vision strength \nfor the Nether	Választott éjjellátás-erősség\na Netherben
+Preferred Night Vision strength \nfor the Overworld	Választott éjjellátás-erősség\na Felvilágban
+Presets	Előbeállítások
+Press Mode	Lenyomás módja
+Press the X button twice to close the game, with no popup.	Kétszer kell megnyomni az X gombot a játék bezárásához, felugró ablak nélkül.
+Pressing the "Done" button in empty command block minecarts prints the message "Command set: " in chat	Az üres parancsblokkos csillében a „Kész” gomb megnyomása „Command set: ” üzenetet ír a chatbe
+Preview image links when hovering over a supported URL.\nLinks to sites outside the trusted list only load after you hold the key shown in the preview, so senders cannot see your IP address just because you hovered.\nHold Shift to fit the preview to the window.	Előnézetet mutat a képlinkekről, ha egy támogatott címre mutatsz.\nA megbízható listán kívüli oldalak linkjei csak akkor töltődnek be, ha nyomva tartod az előnézetben jelzett billentyűt, így a küldő nem látja az IP-címedet csak attól, hogy rámutattál.\nShift nyomva tartásával az előnézet kitölti az ablakot.
+Previous Track Key	Előző szám billentyű
+Privacy	Adatvédelem
+Problematic Mod Warnings	Problémás modok figyelmeztetései
+Projectile	Lövedék
+Prompt on Links	Rákérdezés linkeknél
+Proximity Range	Közelségi hatótáv
+Punching with a cast fishing rod in the off-hand detaches fishing line from rod	A másik kézben tartott, bedobott horgászbottal ütve leválik a zsinór a botról
+Push particles around. Hold right click to pull them in instead.	Ellöki a részecskéket. Jobb gombot nyomva tartva magadhoz húzod őket.
+Push to Mute	Nyomd a némításhoz
+Push to Talk	Nyomd a beszédhez
+Puts the buttons in rows under the menu instead.	A gombokat inkább sorokban a menü alá teszi.
+Puts the cursor on Disconnect (or Save and Quit) when you pause.	Szüneteltetéskor a kurzort a Lecsatlakozás (vagy Mentés és kilépés) gombra teszi.
+QOL	Kényelem
+Quickly pressing the sneak key causes the sneak animation to play twice\nRemoves pose data from entity data packet handling.\nThis will prevent the client from syncing pose data with the server, and purely uses the client to decide the pose.	A lopakodás gyors lenyomása kétszer játssza le a lopakodás animációját\nKiveszi a testtartás adatait a lényadat-csomagok kezeléséből.\nÍgy a kliens nem szinkronizálja a testtartást a szerverrel, és maga dönt róla.
+Quit Button	Kilépés gomb
+Quit Without Asking	Kilépés kérdés nélkül
+RAM Analysis Notifications	RAM-elemzési értesítések
+RCON output has newlines removed\nAppends a new line to the end of every system message.	Az RCON kimenetéből eltűnnek a sortörések\nMinden rendszerüzenet végére sortörést tesz.
+REDACTION	KITAKARÁS
+Radius	Sugár
+Radius of the rounded chat corners, in chat pixels.	A chat lekerekített sarkainak sugara, chatpontban.
+Raid Omen	Rajtaütés ómene
+Rain Drop	Esőcsepp
+Rain fog calculation can overshoot while game is unresponsive	Az eső ködének számítása túllőhet, amíg a játék nem válaszol
+Rain intensity	Eső erőssége
+Random Rejection	Véletlenszerű elhagyás
+Range Shape	Hatótáv alakja
+Range in blocks around the player \nto average the light level of	Hány blokkos körzetben\nátlagolja a fényszintet a játékos körül
+Ranged Damage Color	Távolsági sebzés színe
+Reach	Hatótáv
+Read Out Voice Joins	Hangcsevegésbe lépők felolvasása
+Reads Particle Core's shared particle light cache without locking it, so particles at the same block on different threads no longer wait for each other's light lookup.	Zár nélkül olvassa a Particle Core közös részecskefény-tárát, így az ugyanabban a blokkban, de más szálon lévő részecskék nem várnak egymás fénylekérésére.
+Reads entity flags, custom names and display view ranges from plain copies instead of the synced entity data table.	A lények jelzőit, egyéni nevét és megjelenítési távolságát egyszerű másolatokból olvassa a szinkronizált lényadat-táblázat helyett.
+Ready Color	Kész szín
+Recolors the crosshair when your health is low.	Átszínezi a célkeresztet, ha kevés az életerőd.
+Redraws animated GUI items only when their animation actually moves.	Az animált felületi tárgyakat csak akkor rajzolja újra, ha az animációjuk valóban mozdul.
+Redstone	Vöröskő
+Refreshes F3 debug entries on an interval instead of every frame.	Az F3 hibakereső bejegyzéseit időközönként frissíti, nem minden képkockán.
+Reject a percentage of inner-layer leaves inside of the accepted depth range randomly.	Az elfogadott mélységen belül a belső levélrétegek egy részét véletlenszerűen elhagyja.
+Rejoin Last Server Button	Utolsó szerverre visszalépés gomb
+Relative Sensitivity	Relatív érzékenység
+Relative View Bobbing	Relatív nézetringás
+Reload Languages	Nyelvek újratöltése
+Reload Mod	Mod újratöltése
+Remember Zoom Steps	Nagyítási lépések megjegyzése
+Remember whether the toggle is on across game restarts, instead of starting every session with it off.	Megjegyzi a kapcsoló állását a játék újraindításai között, nem kikapcsolva indul minden alkalommal.
+Remembers each entity's radar icon for a second instead of looking it up on every minimap redraw.	Minden lény radarikonját egy másodpercig megjegyzi, nem keresi ki minden minitérkép-frissítésnél.
+Remove Blank Messages	Üres üzenetek eltávolítása
+Remove Scroll Bar	Görgetősáv eltávolítása
+Remove Volume Cap	Hangerőkorlát feloldása
+Remove nametags	Névtáblák eltávolítása
+Remove particles that get too close to your eyes.	Eltávolítja a szemedhez túl közel kerülő részecskéket.
+Remove the blue glow and darkening drawn on top of the panorama.	Eltávolítja a panoráma fölé rajzolt kék ragyogást és sötétítést.
+Removes all nametags.	Minden névtáblát eltávolít.
+Removes the vanilla scroll bar from the chat.	Eltávolítja a vanilla görgetősávot a chatből.
+Render :shortcode: and unicode emoji (e.g. :sob:) as Twemoji images in chat, and suggest them as you type.	A :rövidkód: és unicode emojikat (pl. :sob:) Twemoji-képként mutatja a chatben, és gépelés közben fel is ajánlja őket.
+Renders an entity model's child parts directly instead of through each part's full render call.	A lénymodellek alrészeit közvetlenül rajzolja, nem minden rész teljes rajzolási hívásán át.
+Repel	Taszítás
+Repel Radius	Taszítás sugara
+Repel Strength	Taszítás erőssége
+Replaces the hotbar texture with a flat bar.	A gyorssáv textúráját lapos sávra cseréli.
+Replaces the vanilla crosshair attack indicator with this one. The attack cooldown still follows the vanilla Attack Indicator setting.	A vanilla célkereszt támadásjelzőjét erre cseréli. A támadás töltődése továbbra is a vanilla Támadásjelző beállítását követi.
+Replaces the vanilla crosshair with your own.	A vanilla célkeresztet a sajátodra cseréli.
+Replaces the vanilla debug crosshair, the axis cross shown on the debug screen, with this one.	A vanilla hibakereső célkeresztet (a hibakereső képernyő tengelykeresztjét) erre cseréli.
+Required for crash reports and Lunarya's online features, like cosmetics and the client indicator. Minecraft multiplayer still works without it.	A hibajelentésekhez és a Lunarya online funkcióihoz kell, például a kozmetikumokhoz és a kliensjelzéshez. A Minecraft többjátékos mód nélküle is működik.
+Reset On Close	Visszaállítás bezáráskor
+Reset the Gamma value to default \nwhen Minecraft closes	A gamma visszaáll alapértékre\na Minecraft bezárásakor
+Resource Pack	Forráscsomag
+Resource Pack Version Warnings	Forráscsomag-verzió figyelmeztetései
+Respawning causes your hotbar to reset to the first space\nCopies over the selected item slot when generating the new local player after respawn.\nThis also fixes MC-12062: Hotbar selection resets to the far left when exiting the end	Újraéledéskor a gyorssáv kijelölése az első helyre ugrik\nÚjraéledés után az új helyi játékosnak átadja a kijelölt tárgyhelyet.\nEz az MC-12062-t is javítja: az Endből kilépve a gyorssáv kijelölése a bal szélre ugrik
+Retain Toggle State	Kapcsoló állapotának megtartása
+Right Click to Copy Chat Message	Chatüzenet másolása jobb kattintással
+Rotates the crosshair clockwise around its center.	A célkeresztet a középpontja körül az óramutató járásával megegyezően forgatja.
+Rotation	Forgatás
+Round the corners of the background	A háttér sarkainak lekerekítése
+Round the outer corners of the chat message block.	A chatüzenet-blokk külső sarkainak lekerekítése.
+Rounded Chat Corners	Lekerekített chatsarkok
+Rounded Corners	Lekerekített sarkok
+Runs Particle Core's particle tick on its own high-priority threads and lets it keep running while the frame's other rendering work starts, collecting particles for drawing only when they are submitted.	A Particle Core részecske-tickjét saját, nagy prioritású szálakon futtatja, és hagyja tovább futni, amíg a képkocka többi renderelése elindul; a részecskéket csak beküldéskor gyűjti össze rajzoláshoz.
+Runs the glowing outline post passes only over the screen area the outlines can reach.	A ragyogó körvonal utófeldolgozását csak a képernyő azon részén futtatja, ameddig a körvonalak elérhetnek.
+Safe Chat Clicks	Biztonságos chatkattintások
+Safe Chat Clicks History	Biztonságos chatkattintások előzményei
+Saturation	Telítettség
+Saturation Strength	Telítettség erőssége
+Save Chat Drafts	Chatpiszkozatok mentése
+Save Chat History	Chatelőzmény mentése
+Save Chat History Interval	Chatelőzmény mentési időköze
+Say no to a duo emote someone asked you to do	Elutasítasz egy páros emote-ot, amelyre valaki felkért
+Say out loud when someone joins or leaves party voice.	Felolvassa, ha valaki belép a parti hangcsevegésébe vagy kilép belőle.
+Scale	Méret
+Scale HUDs with Minecraft's GUI scale. Turn this off to use a custom scale.	A HUD-ok a Minecraft felületméretével együtt méreteződnek. Kapcsold ki egyéni mérethez.
+Scene Capture	Jelenetrögzítés
+Scene View	Jelenetnézet
+Scoreboard	Eredménytábla
+Scoreboard criteria for using glowstone doesn't increase score when charging a respawn anchor	A izzókő-használat eredménytábla-feltétele nem nő az újraéledési horgony töltésekor
+Scrape	Kaparás
+Screens	Képernyők
+Screens (Lunarya)	Képernyők (Lunarya)
+Screenshot Mode	Képernyőkép mód
+Screenshotting	Képernyőképek
+Scroll Step Count	Görgetési lépések száma
+Scroll Zoom Smoothness	Görgős nagyítás simasága
+Scrolling	Görgetés
+Scrolling Animation Duration (ms)	Görgetési animáció ideje (ms)
+Sculk Charge Pop	Sculk-töltés pukkanása
+Sculk Soul	Sculk-lélek
+Secondary Zoom	Másodlagos nagyítás
+Select a good or bad option	Válassz jó vagy rossz opciót
+Select good or better above	Válaszd fent a jót vagy a jobbat
+Select good or better and also toggle cool	Válaszd a jót vagy a jobbat, és kapcsold be a menőt is
+Select something big or small	Válassz valami nagyot vagy kicsit
+Selection	Kijelölés
+Selection Color	Kijelölés színe
+Selection Random Int	Kijelölés: véletlen egész
+Self	Saját
+Send a saved chat message or command with one key press.	Egy elmentett chatüzenetet vagy parancsot küld el egyetlen gombnyomással.
+Send peer-to-peer voice through Epic relays so party members never see your IP.	A közvetlen hangkapcsolatot Epic továbbítókon át küldi, így a parti tagjai sosem látják az IP-címedet.
+Send your in-game FPS stats, basic hardware info (CPU, GPU, RAM), video settings, installed mods and, while you are AFK, a short spark profile to Lunarya so performance regressions get caught and fixed.	Elküldi a Lunaryának a játékbeli FPS-adataidat, alapvető hardveradataidat (CPU, GPU, RAM), videóbeállításaidat, telepített modjaidat és – amíg AFK vagy – egy rövid spark-profilt, hogy a teljesítményromlásokat észrevegyük és kijavítsuk.
+Send your voice when you speak, only while you hold a key, or whenever you speak except while you hold a key.	A hangod beszédkor megy át, csak egy billentyű nyomva tartásakor, vagy mindig beszédkor, kivéve, amíg egy billentyűt nyomva tartasz.
+Sensitivity (%%)	Érzékenység (%%)
+Separate Colors Per Damage Type	Külön színek sebzéstípusonként
+Separate Keybind for Toggle Sneak	Külön billentyű a lopakodás kapcsolásához
+Separate Keybind for Toggle Sprint	Külön billentyű a futás kapcsolásához
+Separate Unfocused Background	Külön háttér, ha nincs előtérben
+Server Address	Szervercím
+Session Markers	Munkamenet-jelölők
+Set Maximum Gamma	Legnagyobb gamma beállítása
+Set Minimum Gamma	Legkisebb gamma beállítása
+Set an exact width for the chat window instead of using the vanilla chat width option.	Pontos szélességet ad a chatablaknak a vanilla chatszélesség-beállítás helyett.
+Set exact heights for the chat window instead of using the vanilla chat height options.	Pontos magasságot ad a chatablaknak a vanilla chatmagasság-beállítások helyett.
+Settings	Beállítások
+Settings for the Angry Villager particle.	„Dühös falusi” részecske beállításai.
+Settings for the Ash particle.	„Hamu” részecske beállításai.
+Settings for the Block Crumble particle.	„Blokk morzsolódása” részecske beállításai.
+Settings for the Block Marker particle.	„Blokkjelölő” részecske beállításai.
+Settings for the Blocks particle.	„Blokkok” részecske beállításai.
+Settings for the Bubble Column Down particle.	„Lefelé tartó buborékoszlop” részecske beállításai.
+Settings for the Bubble Column Up particle.	„Felfelé tartó buborékoszlop” részecske beállításai.
+Settings for the Bubble Pop particle.	„Buborék pukkanása” részecske beállításai.
+Settings for the Campfire Signal Smoke particle.	„Tábortűz jelzőfüstje” részecske beállításai.
+Settings for the Campfire Smoke particle.	„Tábortűz füstje” részecske beállításai.
+Settings for the Cherry Leaves particle.	„Cseresznyelevelek” részecske beállításai.
+Settings for the Conduit (Nautilus) particle.	„Csatorna (nautilus)” részecske beállításai.
+Settings for the Crimson Spore particle.	„Karmazsin spóra” részecske beállításai.
+Settings for the Critical particle.	„Kritikus” részecske beállításai.
+Settings for the Damage Indicator particle.	„Sebzésjelző” részecske beállításai.
+Settings for the Dolphin particle.	„Delfin” részecske beállításai.
+Settings for the Dragon Breath particle.	„Sárkánylehelet” részecske beállításai.
+Settings for the Dripstone Lava Drip particle.	„Csepegőkőről csöpögő láva” részecske beállításai.
+Settings for the Dripstone Water Drip particle.	„Csepegőkőről csöpögő víz” részecske beállításai.
+Settings for the Dust Pillar particle.	„Poroszlop” részecske beállításai.
+Settings for the Dust Plume particle.	„Porfelhő” részecske beállításai.
+Settings for the Egg Crack particle.	„Tojás repedése” részecske beállításai.
+Settings for the Electric Spark particle.	„Elektromos szikra” részecske beállításai.
+Settings for the Enchantment Rune particle.	„Varázslatrúna” részecske beállításai.
+Settings for the End Rod particle.	„End-rúd” részecske beállításai.
+Settings for the Explosion particle.	„Robbanás” részecske beállításai.
+Settings for the Falling Dripstone Lava particle.	„Csepegőkőről hulló láva” részecske beállításai.
+Settings for the Falling Dripstone Water particle.	„Csepegőkőről hulló víz” részecske beállításai.
+Settings for the Falling Honey particle.	„Hulló méz” részecske beállításai.
+Settings for the Falling Nectar particle.	„Hulló nektár” részecske beállításai.
+Settings for the Falling Obsidian Tear particle.	„Hulló obszidiánkönny” részecske beállításai.
+Settings for the Falling Spore Blossom particle.	„Hulló spóravirág” részecske beállításai.
+Settings for the Firework Spark particle.	„Tűzijáték-szikra” részecske beállításai.
+Settings for the Flame particle.	„Láng” részecske beállításai.
+Settings for the Glow Squid Ink particle.	„Világító tintahal tintája” részecske beállításai.
+Settings for the Glow particle.	„Ragyogás” részecske beállításai.
+Settings for the Gust Emitter (Large) particle.	„Széllökés-forrás (nagy)” részecske beállításai.
+Settings for the Gust Emitter (Small) particle.	„Széllökés-forrás (kicsi)” részecske beállításai.
+Settings for the Gust particle.	„Széllökés” részecske beállításai.
+Settings for the Happy Villager particle.	„Boldog falusi” részecske beállításai.
+Settings for the Heart particle.	„Szív” részecske beállításai.
+Settings for the Honey Drip particle.	„Méz csöpögése” részecske beállításai.
+Settings for the Infested particle.	„Fertőzött” részecske beállításai.
+Settings for the Instant Potion particle.	„Azonnali bájital” részecske beállításai.
+Settings for the Item Cobweb particle.	„Pókháló (tárgy)” részecske beállításai.
+Settings for the Item Eat / Break particle.	„Tárgy evése / törése” részecske beállításai.
+Settings for the Landing Honey particle.	„Földet érő méz” részecske beállításai.
+Settings for the Landing Obsidian Tear particle.	„Földet érő obszidiánkönny” részecske beállításai.
+Settings for the Large Explosion particle.	„Nagy robbanás” részecske beállításai.
+Settings for the Large Smoke particle.	„Nagy füst” részecske beállításai.
+Settings for the Lava Drip particle.	„Láva csöpögése” részecske beállításai.
+Settings for the Lava particle.	„Láva” részecske beállításai.
+Settings for the Magic Critical (Sharpness) particle.	„Mágikus kritikus (élesség)” részecske beállításai.
+Settings for the Mycelium particle.	„Gombafonal” részecske beállításai.
+Settings for the Note particle.	„Hangjegy” részecske beállításai.
+Settings for the Obsidian Tear Drip particle.	„Obszidiánkönny csöpögése” részecske beállításai.
+Settings for the Ominous Spawning particle.	„Baljós megjelenés” részecske beállításai.
+Settings for the Pale Oak Leaves particle.	„Sápadt tölgy levelei” részecske beállításai.
+Settings for the Poof particle.	„Puffanás” részecske beállításai.
+Settings for the Portal particle.	„Portál” részecske beállításai.
+Settings for the Potion particle.	„Bájital” részecske beállításai.
+Settings for the Raid Omen particle.	„Rajtaütés ómene” részecske beállításai.
+Settings for the Rain Drop particle.	„Esőcsepp” részecske beállításai.
+Settings for the Redstone particle.	„Vöröskő” részecske beállításai.
+Settings for the Scrape particle.	„Kaparás” részecske beállításai.
+Settings for the Sculk Charge Pop particle.	„Sculk-töltés pukkanása” részecske beállításai.
+Settings for the Sculk Charge particle.	„Sculk-töltés” részecske beállításai.
+Settings for the Sculk Soul particle.	„Sculk-lélek” részecske beállításai.
+Settings for the Shriek particle.	„Sikoly” részecske beállításai.
+Settings for the Slime particle.	„Nyálka” részecske beállításai.
+Settings for the Smoke particle.	„Füst” részecske beállításai.
+Settings for the Snowball particle.	„Hógolyó” részecske beállításai.
+Settings for the Snowflake particle.	„Hópehely” részecske beállításai.
+Settings for the Sonic Boom particle.	„Hangrobbanás” részecske beállításai.
+Settings for the Soul Fire Flame particle.	„Lélektűz lángja” részecske beállításai.
+Settings for the Spit particle.	„Köpés” részecske beállításai.
+Settings for the Splash Potion particle.	„Dobható bájital” részecske beállításai.
+Settings for the Spore Blossom Air particle.	„Spóravirág a levegőben” részecske beállításai.
+Settings for the Suspended particle.	„Lebegő” részecske beállításai.
+Settings for the Sweep Attack particle.	„Söprő támadás” részecske beállításai.
+Settings for the Totem particle.	„Totem” részecske beállításai.
+Settings for the Vibration particle.	„Rezgés” részecske beállításai.
+Settings for the Warped Spore particle.	„Torz spóra” részecske beállításai.
+Settings for the Water Bubble particle.	„Vízbuborék” részecske beállításai.
+Settings for the Water Drip particle.	„Víz csöpögése” részecske beállításai.
+Settings for the Water Splash particle.	„Vízcsobbanás” részecske beállításai.
+Settings for the Water Wake particle.	„Vízhullám” részecske beállításai.
+Settings for the Wax Off particle.	„Viasz eltávolítása” részecske beállításai.
+Settings for the Wax On particle.	„Viaszolás” részecske beállításai.
+Settings for the White Ash particle.	„Fehér hamu” részecske beállításai.
+Settings for the White Smoke particle.	„Fehér füst” részecske beállításai.
+Settings for the Witch Spell particle.	„Boszorkányvarázslat” részecske beállításai.
+Shadow	Árnyék
+Shadow Color	Árnyék színe
+Shadow Offset X	Árnyék X eltolása
+Shadow Offset Y	Árnyék Y eltolása
+Shadow style	Árnyék stílusa
+Shake Tweaks	Rázkódásfinomítások
+Shape	Alak
+Shapes appear in the end sky with certain distance settings\nFixes skybox getting cut off (i.e. holes/gaps) at low render distances by increasing far plane distance.	Bizonyos látótávolságoknál alakzatok jelennek meg az End egén\nKis látótávolságnál megnöveli a távoli sík távolságát, így az égbolt nem vágódik le (nincsenek lyukak, rések).
+Share My Captured Scenes With My Party	Rögzített jeleneteim megosztása a partimmal
+Share My Server With Party	Szerverem megosztása a partival
+Share Performance Stats	Teljesítményadatok megosztása
+Shield Cooldown	Pajzs töltődése
+Shield Size	Pajzs mérete
+Shift Chat	Chat eltolása
+Short Key Names	Rövid billentyűnevek
+Shortcuts	Rövidítések
+Should the mod enforce the \nminimum and maximum Gamma limits. \n\nWARNING: Disabling this might \ncause issues with Sodium!	Betartassa-e a mod\na legkisebb és legnagyobb gammakorlátot.\n\nFIGYELEM: kikapcsolva\ngondot okozhat a Sodiummal!
+Should the mod enforce the \nminimum and maximum Night Vision limits	Betartassa-e a mod a legkisebb\nés legnagyobb éjjellátás-korlátot
+Shoulders	Vállak
+Show 3D Heads	3D fejek
+Show Background	Háttér megjelenítése
+Show Chat Heads	Chatfejek megjelenítése
+Show Condition	Állapot megjelenítése
+Show Grounded Arrows	Földbe állt nyílvesszők megjelenítése
+Show HUD Message	HUD-üzenet megjelenítése
+Show Keybinds	Billentyűk megjelenítése
+Show Lunarya and your Minecraft version in the game window's title.	A Lunarya és a Minecraft-verziód megjelenik a játékablak címében.
+Show Lunarya's loading screen and first launch card when the game starts. Turn this off to use Minecraft's own loading and accessibility screens.	Indításkor a Lunarya betöltőképernyője és első indítási kártyája látszik. Kapcsold ki, ha a Minecraft saját betöltő- és akadálymentességi képernyőit szeretnéd.
+Show Party Pings	Parti pingjeinek megjelenítése
+Show Quickplay on the right and your player preview on the left in the Lunarya v1 main menu.	A Lunarya v1 főmenüben jobbra a Gyorsjáték, balra a játékos előnézete látszik.
+Show Seconds on Timestamps	Másodpercek az időbélyegekben
+Show Shadow	Árnyék megjelenítése
+Show Sprint Text while Flying	Futás felirat repülés közben
+Show Status Effect	Állapothatás megjelenítése
+Show a badge on the nametag and tab list of players who are using Lunarya.	Jelvény a Lunaryát használó játékosok névtábláján és a játékoslistában.
+Show a divider stamped with the date and time whenever you connect to a server.	Szerverhez csatlakozáskor dátummal és idővel ellátott elválasztó jelenik meg.
+Show a message containing the \nnew Gamma percentage when \nit has changed	Üzenet az új gamma-százalékkal,\namikor megváltozik
+Show a message containing the \nnew Night Vision percentage \nwhen it has changed	Üzenet az új éjjellátás-százalékkal,\namikor megváltozik
+Show a status effect when the Gamma \npercentage is outside normal range \n- "High Gamma" above 100%% \n- "Low Gamma" below 0%%	Állapothatást mutat, ha a gamma-százalék\nkívül esik a szokásos tartományon\n- „Magas gamma” 100%% fölött\n- „Alacsony gamma” 0%% alatt
+Show colored text in chat.	Színes szöveg a chatben.
+Show command suggestions while typing.	Parancsjavaslatok gépelés közben.
+Show how long the game took to load once it finishes starting.	Indulás után kiírja, mennyi ideig töltött a játék.
+Show in Third Person	Megjelenítés külső nézetben
+Show in inventory	Megjelenítés a tárgylistában
+Show own nametag	Saját névtábla megjelenítése
+Show pings from your party members.	A parti tagjainak pingjei is látszanak.
+Show the Lunarya Client pages in the menu sidebar. These settings stay available from the Mods tab and Minecraft's options.	A Lunarya Client oldalai megjelennek a menü oldalsávjában. Ezek a beállítások a Modok fülről és a Minecraft beállításaiból is elérhetők.
+Show the Lunarya logo in inventories and options screens.	A Lunarya logó megjelenik a tárgylistákban és a beállítások képernyőin.
+Show the Night Vision HUD and inventory \nicon just like a normal status effect	Az éjjellátás HUD- és tárgylista-ikonja\núgy látszik, mint egy szokásos állapothatásé
+Show the chat heads of players in chat.	A játékosok chatfeje megjelenik a chatben.
+Show the clock widget in 12-hour or 24-hour time. Automatic uses your system's region format.	Az óra 12 vagy 24 órás formában. Az Automatikus a rendszered területi beállítását követi.
+Show the command or link that is run/opened on click.	Megmutatja a kattintásra futtatott parancsot vagy megnyíló linket.
+Show the hat layer in 3D.	A kalapréteg 3D-ben látszik.
+Show the seconds on a timestamped message.	Az időbélyeges üzeneteken a másodpercek is látszanak.
+Show your party which server you're on, so they can join you.	A partid látja, melyik szerveren vagy, így csatlakozhat hozzád.
+Shows how full the bundle or shulker box you're holding is.	Megmutatja, mennyire tele van a kezedben lévő batyu vagy shulkerláda.
+Shows how long your shield stays disabled after an axe hit.	Megmutatja, meddig marad használhatatlan a pajzsod egy baltacsapás után.
+Shows the X axis.	Megmutatja az X tengelyt.
+Shows the Y axis.	Megmutatja az Y tengelyt.
+Shows the Z axis.	Megmutatja a Z tengelyt.
+Shows the attack cooldown for the item types picked here.	Az itt kiválasztott tárgytípusoknál mutatja a támadás töltődését.
+Shows the cooldown of held items like ender pearls, chorus fruit and wind charges.	A kézben tartott tárgyak, például az enderszem, a kórusgyümölcs és a széltöltet töltődését mutatja.
+Shows the crosshair in third person too.	Külső nézetben is mutatja a célkeresztet.
+Shows the crosshair the whole time you're spectating. Vanilla only shows it when you look at something you can interact with.	Néző módban végig mutatja a célkeresztet. A vanilla csak akkor, ha olyasmire nézel, amivel interakcióba léphetsz.
+Shows the debug crosshair in third person too.	Külső nézetben is mutatja a hibakereső célkeresztet.
+Shows the key bound to each slot instead of its number.	Minden tárgyhelynél a hozzárendelt billentyűt mutatja a sorszáma helyett.
+Shows this below your crosshair while you're wearing an elytra.	Ez látszik a célkereszted alatt, amíg elytrát viselsz.
+Shows this crosshair when you aren't looking at a friendly or enemy target. Turn this off to fall back to the vanilla crosshair. Its look, including Show in Third Person, comes from Customize Vanilla Crosshair when that's on.	Ez a célkereszt látszik, ha nem baráti vagy ellenséges célpontra nézel. Kikapcsolva a vanilla célkereszt jelenik meg. A kinézetét – a Megjelenítés külső nézetben opciót is – a Vanilla célkereszt testreszabása adja, ha az be van kapcsolva.
+Shows this crosshair when you look at enemy targets. Turn this off to use the Normal crosshair instead.	Ez a célkereszt látszik, ha ellenséges célpontra nézel. Kikapcsolva a Normál célkereszt jelenik meg.
+Shows this crosshair when you look at friendly targets. Turn this off to use the Normal crosshair instead.	Ez a célkereszt látszik, ha baráti célpontra nézel. Kikapcsolva a Normál célkereszt jelenik meg.
+Shows who is in your party voice, who is talking, and who is muted.	Megmutatja, ki van a parti hangcsevegésében, ki beszél és ki van némítva.
+Shows your player beside the menu. In Spotlight, it only shows when the camera can't move to you.	A menü mellett látszik a játékosod. Reflektor módban csak akkor, ha a kamera nem tud hozzád mozdulni.
+Shows your player with Social and Wardrobe beside the menu.	A menü mellett látszik a játékosod a Közösség és a Gardrób gombbal.
+Shriek	Sikoly
+Shulker bullets don't produce bubble particles when moving through water	A shulkerlövedékek nem adnak buborékrészecskéket, amikor vízben haladnak
+Sides	Oldalak
+Silence the lobby music and Lunarya's ambience without changing your track or volume.	Elnémítja a lobbi zenéjét és a Lunarya háttérhangjait anélkül, hogy a számot vagy a hangerőt módosítaná.
+Size	Méret
+Size Variation	Méretváltozatosság
+Size of ping markers, in percent.	A pingjelölők mérete, százalékban.
+Skeletons and illusioners aren't looking up / down at their target while strafing\nEntities with a ranged bow attack goal are forced to look at their target.	A csontvázak és illuzionisták oldalazás közben nem néznek fel vagy le a célpontjukra\nAz íjjal távolról támadó lények kötelezően a célpontjukra néznek.
+Skip Level Loading Delay	Pályabetöltési várakozás kihagyása
+Skip clearing chat history when disconnecting from a world.	Világból kilépéskor nem törli a chatelőzményt.
+Skip the narrator entirely while Master or Voice/Speech volume is 0%% to prevent lagspikes.	Kihagyja a narrátort, amíg a Fő vagy a Beszéd hangereje 0%%, hogy ne szaggasson.
+Skips chunk sections hidden behind nearer terrain when the GPU is the bottleneck.	Kihagyja a közelebbi terep mögött rejtőző chunkszeleteket, ha a videókártya a szűk keresztmetszet.
+Skips client ticks of chests with resting lids and of spawners with no player nearby.	Kihagyja a csukott tetejű ládák és a közeli játékos nélküli idézők kliensoldali tickjeit.
+Skips particles in chunk sections Sodium has culled.	Kihagyja a Sodium által kivágott chunkszeletekben lévő részecskéket.
+Sky Brightness Override	Ég fényerejének felülírása
+Sky In Main Pass	Ég a fő renderlépésben
+Sleep Progress	Alvás állapota
+Slider	Csúszka
+Slides everything, instead of just the background	Mindent becsúsztat, nem csak a hátteret
+Slides the bar down when chat is opened.	Chat megnyitásakor lecsúsztatja a sávot.
+Slides the selection between slots instead of jumping.	A kijelölés csúszik a tárgyhelyek között, nem ugrik.
+Slime	Nyálka
+Slot Dividers	Tárgyhely-elválasztók
+Slot Numbers	Tárgyhelyek számai
+Slot Sized Selection	Tárgyhely méretű kijelölés
+Smoke	Füst
+Smooth Camera	Sima kamera
+Smooth Chat Messages	Sima chatüzenetek
+Smooth Chat Scrolling	Sima chatgörgetés
+Smooth Scaling	Sima méretezés
+Smooth Selection	Sima kijelölés
+Smooth Transition	Fokozatos átmenet
+Smoothly animate chat messages when they appear.	A chatüzenetek megjelenése finoman animált.
+Smoothly animate scrolling when scrolling through the chat.	A chat görgetése finoman animált.
+Sneak Key Cancels Toggle	A lopakodás billentyűje kikapcsolja a kapcsolót
+Snow	Hó
+Snow Amount	Hó mennyisége
+Snow Color	Hó színe
+Snow Glow	Hó ragyogása
+Snow intensity	Havazás erőssége
+Snowball	Hógolyó
+Snowflake	Hópehely
+Social Media Stats	Közösségi média statisztikái
+Social Menu	Közösség menü
+Social Menu Size	Közösség menü mérete
+Socials Menu	Közösség menü
+Solid leaves	Tömör levelek
+Some servers do not report the damage type correctly, so hits may be tinted with the wrong color or fall back to the main damage tint color.	Egyes szerverek rosszul jelentik a sebzés típusát, így a találat rossz színt kaphat, vagy a fő sebzésszínt kapja.
+Some witch huts spawn the incorrect cat	Néhány boszorkánykunyhóban rossz macska jelenik meg
+Sonic Boom	Hangrobbanás
+Soul Fire Flame	Lélektűz lángja
+Sound Behavior	Hangok viselkedése
+Sound Listener Throttle	Hangfigyelő ritkítása
+Soundboard	Hangtábla
+Soundboard Volume	Hangtábla hangereje
+Specifies how text should be rendered in the chat. Shadow displays a drop shadow behind the text (the vanilla style); No Shadow renders the text flat.	A chat szövegének megjelenése. Az Árnyék vetett árnyékot rajzol a szöveg mögé (vanilla stílus), az Árnyék nélkül laposan rajzolja.
+Speed	Sebesség
+Speed in percentage per second \nwhen Smooth Transition is enabled	Sebesség százalék per másodpercben,\nha be van kapcsolva a fokozatos átmenet
+Speed of the selection box and hiding animations.	A kijelölőkeret és az elrejtési animációk sebessége.
+Spit	Köpés
+Splash Potion	Dobható bájital
+Spore Blossom Air	Spóravirág a levegőben
+Spread Light Updates	Fényfrissítések elosztása
+Spreads ScalableLux's client light updates over a few frames instead of doing a whole burst of block changes in one frame, and keeps them out of frames that also ran a game tick.	A ScalableLux kliensoldali fényfrissítéseit néhány képkockára osztja el, nem egy képkockában dolgozza fel a teljes blokkváltozás-löketet, és kihagyja azokat a képkockákat, amelyekben játéktick is futott.
+Spreads the crosshair apart after you attack and closes it as the cooldown recovers.	Támadás után szétnyitja a célkeresztet, és a töltődéssel együtt zárja össze.
+Spreads the crosshair apart when you start drawing a bow and closes it as the shot charges.	Az íj feszítésének kezdetekor szétnyitja a célkeresztet, és a lövés töltődésével együtt zárja össze.
+Sprint Key Cancels Toggle	A futás billentyűje kikapcsolja a kapcsolót
+Spyglass	Messzelátó
+Squid/glow squid named "Dinnerbone" or "Grumm" is not upside-down	A „Dinnerbone” vagy „Grumm” nevű tintahal / világító tintahal nem áll fejjel lefelé
+Starting to drag item stacks over other compatible stacks makes the latter invisible until appearance change (stack size increases)	Ha egy tárgycsomagot más, egyező csomagok fölé kezdesz húzni, azok láthatatlanok lesznek, amíg meg nem változik a kinézetük (nő a csomag mérete)
+Startup Time Notification	Indulási idő értesítése
+Static Particle Color	Állandó részecskeszín
+Status Effects	Állapothatások
+Stop Emote	Emote leállítása
+Stop Sounds	Hangok leállítása
+Stop every soundboard sound you're playing.	Leállítja az összes hangtábla-hangot, amelyet lejátszol.
+Stop messages with no content from showing up in chat.	Az üres üzenetek nem jelennek meg a chatben.
+Stop rendering your own potion effect particles.	Nem rajzolja a saját bájitalhatásaid részecskéit.
+Stop the emote you're doing, or cancel a duo emote request	Leállítja az emote-ot, vagy visszavonja a páros emote-kérést
+Stop your party from hearing themselves through your speakers.	A partid nem hallja vissza magát a hangszóródon át.
+Stops ScalableLux from marking a newly loaded chunk's sections for a rebuild several times over; the chunk is still marked once, as in vanilla.	Megakadályozza, hogy a ScalableLux egy frissen betöltött chunk szeleteit többször is újraépítésre jelölje; a chunk a vanillához hasonlóan egyszer így is megjelölődik.
+Stops rendering the HUD whilst zooming in, much like pressing F1.	Nagyítás közben nem rajzolja a HUD-ot, mintha az F1-et nyomnád.
+Stops sending unchanged listener position updates to the sound thread.	Nem küldi el a hangszálnak a hallgató változatlan helyzetét.
+Storage Capacity	Tárolókapacitás
+Stretches the crosshair to fill the new canvas when the grid size changes. Turn this off to keep its size and re-center it.	Rácsméret-változáskor a célkeresztet az új vászonhoz nyújtja. Kikapcsolva megtartja a méretét, és középre igazítja.
+String Quads	Karakterlánc-négyszögek
+Stronger Near Cursor	Erősebb a kurzor közelében
+Structure mirroring breaking apart double chests\nCorrectly rotates double chests when a structure that is mirrored is placed.	A szerkezet tükrözése szétszedi a dupla ládákat\nTükrözött szerkezet lerakásakor helyesen forgatja el a dupla ládákat.
+StructureTemplate Palette's caches are not thread safe	A StructureTemplate paletta gyorsítótárai nem szálbiztosak
+Structures can't be saved if the game directory is named in a certain way\nUpdates the RegEx filter to include all valid path locations. This allows using structure blocks in certain launchers such as Modrinth or any Linux Flatpak launcher.	A szerkezetek nem menthetők, ha a játékmappa neve bizonyos formájú\nFrissíti a RegEx-szűrőt, hogy minden érvényes útvonalat elfogadjon. Így a szerkezetblokkok egyes launcherekben (pl. Modrinth vagy bármely Linux Flatpak launcher) is használhatók.
+Style	Stílus
+Sub-categories can have requirements too...	Az alkategóriáknak is lehetnek feltételei…
+Subtitle	Alcím
+Suggest commands that contain what you typed instead of only the ones starting with it.	Azokat a parancsokat is javasolja, amelyek tartalmazzák, amit beírtál, nem csak az azzal kezdődőket.
+Suggestion Random Int	Javaslat: véletlen egész
+Supports gradient colors!	Színátmenetet is támogat!
+Suspended	Lebegő
+Swap Quickplay and Player Preview	Gyorsjáték és játékos-előnézet felcserélése
+Swaps Open to LAN for Host World.	A Megnyitás LAN-on gombot Világmegosztásra cseréli.
+Sweep Attack	Söprő támadás
+Switches the hitboxes using the "Toggled" show condition on and off.	Be- és kikapcsolja a „Kapcsolt” megjelenítési feltételű hitboxokat.
+Swords	Kardok
+Synced Data Copies	Szinkronizált adatok másolatai
+Tab List	Játékoslista
+Tab suggestion box has missing padding on right side	A Tab-javaslatdoboz jobb oldalán hiányzik a térköz
+Tabs	Fülek
+Tails	Farkak
+Talk with your party. Changing this needs a restart.	Beszélgess a partiddal. A módosításhoz újraindítás kell.
+Tap to ping what you're looking at. Hold to choose a ping.	Koppintva megjelölöd, amire nézel. Nyomva tartva pingtípust választhatsz.
+Tekst	Szöveg
+Telemetry cannot be disabled\nAdds an option in the telemetry menu to completely disable telemetry. Telemetry is disabled by overriding all outgoing telemetry events to be an empty telemetry event, which is not sent.	A telemetria nem kapcsolható ki\nA telemetria menübe kapcsolót tesz, amellyel teljesen kikapcsolható. Kikapcsoláskor minden kimenő telemetriai eseményt üres eseményre cserél, amelyet nem küld el.
+Text	Szöveg
+Text Color	Szöveg színe
+Text Render Type	Szövegmegjelenítés típusa
+Text Scale	Szöveg mérete
+Text Shadow	Szövegárnyék
+Text Shadows	Szövegárnyékok
+Text color	Szövegszín
+The %% of screen width the small preview uses. Hold Shift to fit the image to the window instead.	A kis előnézet a képernyőszélesség hány %%-át foglalja el. Shift nyomva tartásával inkább kitölti az ablakot.
+The GUI scale to draw the crosshair at. 2 matches the Normal GUI scale.	A célkereszt rajzolásának felületmérete. A 2 a Normál felületméretnek felel meg.
+The GUI scale to draw the indicator at. 2 matches the Normal GUI scale.	A jelző rajzolásának felületmérete. A 2 a Normál felületméretnek felel meg.
+The URL used for the Lunarya API. Only change if you know what you're doing.	A Lunarya API címe. Csak akkor módosítsd, ha tudod, mit csinálsz.
+The accent color of the Lunarya menu	A Lunarya menü kiemelőszíne
+The behavior of the zoom key.	A nagyítás billentyűjének működése.
+The box around the hitbox.	A hitbox körüli doboz.
+The carved pumpkin overlay is rendered in spectator mode	Néző módban is megjelenik a faragott tök rétege
+The color of the background	A háttér színe
+The color of the chat background when hovering over a message.	A chat háttérszíne, ha egy üzenetre mutatsz.
+The color of the chat background while chat is closed. Opacity stacks with Minecraft's own chat background opacity.	A chat háttérszíne, amíg a chat zárva van. Az átlátszatlansága összeadódik a Minecraft saját chathátterének átlátszatlanságával.
+The color of the chat background. Opacity stacks with Minecraft's own chat background opacity.	A chat háttérszíne. Az átlátszatlansága összeadódik a Minecraft saját chathátterének átlátszatlanságával.
+The color of the chat button background when hovered.	A chatgombok háttérszíne rámutatáskor.
+The color of the chat button background.	A chatgombok háttérszíne.
+The color of the chat button icons when hovered.	A chatgombok ikonjainak színe rámutatáskor.
+The color of the chat button icons.	A chatgombok ikonjainak színe.
+The color of the text	A szöveg színe
+The crosshair's color while Invert Colors is off.	A célkereszt színe, ha a Színek megfordítása ki van kapcsolva.
+The experience bar disappears when too many levels are given to the player\nClamps the experience level to the integer limit only when rendering.	A tapasztalatsáv eltűnik, ha túl sok szintet kap a játékos\nCsak rajzoláskor korlátozza a tapasztalati szintet az egész számok határára.
+The freezing effect isn't immediately removed upon switching into spectator mode\nResets frozen time when the player changes to spectator.	A fagyás hatása nem szűnik meg azonnal néző módba váltáskor\nNéző módba váltáskor nullázza a fagyási időt.
+The green nausea overlay isn't removed when switching into spectator mode	A zöld hányingerréteg nem tűnik el néző módba váltáskor
+The health at or below which the crosshair changes color. 20 is full health.	Ennél az életerőnél vagy alatta vált színt a célkereszt. A 20 a teljes életerő.
+The height of the chat window while chat is closed, before the chat scale option is applied.	A chatablak magassága, amíg a chat zárva van, a chat méretezésének alkalmazása előtt.
+The height of the chat window while chat is open, before the chat scale option is applied.	A chatablak magassága, amíg a chat nyitva van, a chat méretezésének alkalmazása előtt.
+The indicator's color while Invert Colors and Charge Colors are off.	A jelző színe, ha a Színek megfordítása és a Töltési színek ki vannak kapcsolva.
+The radius of the rounded corners	A lekerekített sarkok sugara
+The size of the drawing canvas, and how large the crosshair is on screen.	A rajzvászon mérete, és hogy mekkora a célkereszt a képernyőn.
+The sounds of fishing bobbers aren't controlled by the "Players" sound slider	A horgászúszók hangjait nem a „Játékosok” hangerő-csúszka szabályozza
+The sounds of raid horns blaring aren't controlled by the correct sound slider	A rajtaütési kürtök hangjait nem a megfelelő hangerő-csúszka szabályozza
+The text placed after the time. Only used when Chat Timestamps Brackets is set to Custom.	Az idő után kerülő szöveg. Csak akkor használja, ha az Időbélyeg zárójelei Egyéni.
+The text placed before the time. Only used when Chat Timestamps Brackets is set to Custom.	Az idő elé kerülő szöveg. Csak akkor használja, ha az Időbélyeg zárójelei Egyéni.
+The transition type used when zooming in.	A nagyítás átmenetének típusa.
+The transition type used when zooming out.	A kicsinyítés átmenetének típusa.
+The type of shadow to render	A rajzolt árnyék típusa
+The width of the chat window, in GUI pixels.	A chatablak szélessége, felületpontban.
+The zoom level when you first press the keybind.	A nagyítás mértéke a billentyű első lenyomásakor.
+The zoom multiplier applied per scroll step. 1.5x means each step zooms in 50%% more.	Görgetési lépésenkénti nagyítási szorzó. Az 1,5x azt jelenti, hogy minden lépés 50%%-kal jobban nagyít.
+Themes	Témák
+Thin Lines with Distance	Vékonyabb vonalak a távolsággal
+Thin With Distance	Vékonyodás a távolsággal
+This mod uses its own Night Vision icon to \ndistinguish it from the vanilla one. \nEnable this option if you prefer for this \nmod to use the vanilla icon anyway.	Ez a mod saját éjjellátás-ikont használ,\nhogy megkülönböztesse a vanillától.\nKapcsold be, ha inkább\na vanilla ikont szeretnéd.
+This sub category depends on Cool being toggled	Ez az alkategória a Menő bekapcsolásától függ
+Thunder intensity	Mennydörgés erőssége
+Time	Idő
+Time Before Fade	Idő a halványulás előtt
+Time Changer	Időváltó
+Timestamps	Időbélyegek
+Title	Cím
+Title Screen	Címképernyő
+Toggle Custom Block Highlight	Egyéni blokkkiemelés be/ki
+Toggle Deafen	Hangkimenet némítása be/ki
+Toggle Gamma	Gamma be/ki
+Toggle Keybind	Kapcsoló billentyű
+Toggle Mute	Némítás be/ki
+Toggle Night Vision	Éjjellátás be/ki
+Toggle Sneak	Lopakodás kapcsolóként
+Toggle Sneak Keybind	Lopakodás kapcsolójának billentyűje
+Toggle Sprint	Futás kapcsolóként
+Toggle Sprint Keybind	Futás kapcsolójának billentyűje
+Toggle all mod features on or off.	A mod összes funkciójának be- vagy kikapcsolása.
+Toggle me...	Kapcsolj be…
+Toggle profiler overlay	Profilozó réteg be/ki
+Toggled Gamma Percentage	Bekapcsolt gamma-százalék
+Toggled Night Vision Percentage	Bekapcsolt éjjellátás-százalék
+Tools	Szerszámok
+Totem	Totem
+Tracks per pixel movement for a more accurate blur. Ignored while Iris shaders are on.	Képpontonként követi a mozgást a pontosabb elmosásért. Iris shaderek mellett nem működik.
+Transition Speed	Átmenet sebessége
+Translation Parallax	Eltolásos parallaxis
+Tridents, Maces and Spears	Szigonyok, buzogányok és lándzsák
+Try EOS Voice on Linux (Experimental)	EOS-hangcsevegés kipróbálása Linuxon (kísérleti)
+Try Epic's voice rooms on Linux. If they fail, voice falls back to peer-to-peer. Changing this needs a restart.	Az Epic hangszobáinak kipróbálása Linuxon. Ha nem működnek, a hangcsevegés közvetlen kapcsolatra vált. A módosításhoz újraindítás kell.
+Turn these down if the lobby lags. Auto uses Reduced on weaker graphics cards.	Csökkentsd ezeket, ha szaggat a lobbi. Az Automatikus gyengébb videókártyákon a Csökkentettet használja.
+Turns PolyBlur on or off.	A Blur be- vagy kikapcsolása.
+Turns every animation in Lunarya on or off	A Lunarya összes animációjának be- vagy kikapcsolása
+Turns on once you agree to the warning that loading images from sites outside the trusted list shares your IP address with them. Turn it off to see the warning again.	Akkor kapcsol be, ha elfogadod a figyelmeztetést, hogy a megbízható listán kívüli oldalakról képet betöltve megosztod velük az IP-címedet. Kapcsold ki, ha újra látni szeretnéd a figyelmeztetést.
+Two-by-two arrangements of jungle or spruce saplings cannot grow when there are adjacent blocks located north or west of the sapling formation	A dzsungel- vagy lucfenyőcsemeték 2×2-es elrendezése nem tud nőni, ha a csemeték északi vagy nyugati oldalán blokkok vannak
+Unbreakable flint and steels are completely consumed when igniting a creeper	A törhetetlen kovakő és acél teljesen elfogy, amikor kúszót gyújtasz meg vele
+Underline	Aláhúzás
+Underlined Links	Aláhúzott linkek
+Unfocused	Háttérben
+Unfocused Chat Background Color	Chat háttérszíne háttérben
+Unfocused Height (px)	Magasság háttérben (px)
+Unsneak on Flight Start	Lopakodás vége repülés kezdetekor
+Update Toggle Value	Kapcsolóérték frissítése
+Usable items continue to be used on the death screen after dying when the keepInventory gamerule is set to enabled	A használható tárgyak a halálképernyőn is használatban maradnak, ha a keepInventory játékszabály be van kapcsolva
+Use Accent Color	Kiemelőszín használata
+Use Custom Scale	Egyéni méret használata
+Use Elytra Crosshair	Elytra célkereszt használata
+Use Enemy Crosshair	Ellenséges célkereszt használata
+Use Flake Colors	Pelyhek színeinek használata
+Use Friendly Crosshair	Baráti célkereszt használata
+Use GUI Scale	Felületméret használata
+Use IRL lunar phase	Valódi holdfázis használata
+Use IRL time	Valódi idő használata
+Use IRL weather	Valódi időjárás használata
+Use Java Sound for Voice	Java hang használata a hangcsevegéshez
+Use Java's own audio for peer-to-peer voice instead of OpenAL. Try this if your microphone or speaker doesn't work.	A közvetlen hangcsevegéshez az OpenAL helyett a Java saját hangkezelését használja. Próbáld ki, ha nem működik a mikrofonod vagy a hangszóród.
+Use Minecraft keybinds to control scroll zoom instead of the scroll wheel.	A görgős nagyítást Minecraft-billentyűkkel irányítod, nem görgővel.
+Use Normal Crosshair	Normál célkereszt használata
+Use With Invert Colors	Használat a Színek megfordításával
+Use a different background color while chat is closed.	Más háttérszín, amíg a chat zárva van.
+Use a gradient for multiple flake colors.	Színátmenet több pehelyszínnél.
+Use a separate keybind for Toggle Sneak.	Külön billentyű a lopakodás kapcsolásához.
+Use a separate keybind for Toggle Sprint.	Külön billentyű a futás kapcsolásához.
+Use separate colors while the entity is in its invulnerability frames (i-frames) from a recent hit, so you can see when it can be damaged again. Takes priority over the hover colors.	Más színeket használ, amíg a lény egy friss találat utáni sebezhetetlenségi időben van, így látod, mikor sebezhető újra. Elsőbbséget élvez a rámutatási színekkel szemben.
+Use the Lunarya panorama instead of the vanilla Minecraft one.	A vanilla Minecraft panoráma helyett a Lunaryáét használja.
+Use the best view around you, or a random good one.	A legjobb kilátás körülötted, vagy egy véletlenszerű jó nézet.
+Use vanilla icon	Vanilla ikon használata
+Uses Lunarya's Realms screens.	A Lunarya Realms-képernyőit használja.
+Uses Lunarya's screens for making and editing worlds.	A Lunarya képernyőit használja a világok létrehozásához és szerkesztéséhez.
+Uses Lunarya's screens while joining and leaving servers and worlds.	A Lunarya képernyőit használja szerverekbe és világokba lépéskor és kilépéskor.
+Uses Lunarya's settings, controls and resource packs pages.	A Lunarya beállítás-, irányítás- és forráscsomag-oldalait használja.
+Uses an alternate field of view value for your hand and held item.	Külön látószöget használ a kezedhez és a kezedben lévő tárgyhoz.
+Uses these colors instead of the Blending Color while Invert Colors is on.	Ezeket a színeket használja a Keverőszín helyett, ha a Színek megfordítása be van kapcsolva.
+Using Riptide on a trident with an item in your off-hand causes visual glitch with said item	A hullámlovas szigony használata, miközben a másik kezedben tárgy van, látványhibát okoz azon a tárgyon
+Velocity Buffer	Sebességpuffer
+Vertical Offset	Függőleges eltolás
+Vertical padding around the text	Függőleges térköz a szöveg körül
+Vertically center the chat head with the message instead of offsetting it upwards.	A chatfejet függőlegesen az üzenet közepéhez igazítja, nem tolja felfelé.
+Vibration	Rezgés
+View Ray	Nézési sugár
+Vignette	Vignetta
+Visibility	Láthatóság
+Voice	Hangcsevegés
+Voice Activity Threshold	Hangaktivitási küszöb
+WARNING: This category contains fixes that may be an unfair advantage!	FIGYELEM: ez a kategória olyan javításokat tartalmaz, amelyek tisztességtelen előnyt adhatnak!
+Warn on startup when an installed mod is on Lunarya's list of mods known to cause crashes or conflicts.	Indításkor figyelmeztet, ha egy telepített mod rajta van a Lunarya összeomlást vagy ütközést okozó modjainak listáján.
+Warped Spore	Torz spóra
+Water Bubble	Vízbuborék
+Water Drip	Víz csöpögése
+Water Splash	Vízcsobbanás
+Water Wake	Vízhullám
+Watermark	Vízjel
+Watermark size, as a percentage of normal.	A vízjel mérete a normál százalékában.
+Wax Off	Viasz eltávolítása
+Wax On	Viaszolás
+Weather Changer	Időjárás-váltó
+Web Links	Webes linkek
+Weight	Súly
+What to do when taking a screenshot.	Mi történjen képernyőkép készítésekor.
+When a Dolphin holds an item, it is rendered upside-down	Ha a delfin tárgyat tart, az fejjel lefelé jelenik meg
+When a shulker bullet hits an entity, the explodes sound is not played and particles are not produced	Ha a shulkerlövedék eltalál egy lényt, nem szól a robbanás hangja, és nem keletkeznek részecskék
+When enabled Night Vision will also brighten \nthe fog color, just like vanilla Night Vision	Bekapcsolva az éjjellátás a köd színét is\nvilágosítja, mint a vanilla éjjellátás
+When this overlaps the vanilla attack indicator, the indicator moves down to sit this far below it.	Ha ez fedi a vanilla támadásjelzőt, a jelző ennyivel lejjebb kerül alá.
+When to draw this hitbox. "Toggled" is switched on and off with the toggle keybind.	Mikor rajzolja ezt a hitboxot. A „Kapcsolt” a kapcsoló billentyűvel kapcsolható be és ki.
+When to play the zoom in and out sounds from the spyglass.	Mikor szóljon a messzelátó nagyítási és kicsinyítési hangja.
+When to show the debug crosshair. Overlay shows it with the debug screen, Always shows it the whole time.	Mikor látszódjon a hibakereső célkereszt. A Réteg a hibakereső képernyővel együtt, a Mindig végig mutatja.
+When to show the spyglass overlay.	Mikor látszódjon a messzelátó rétege.
+When turned on, block entity state extraction will be culled based on the camera's view frustum. This can improve performance in case your modloader/another mod doesn't do this already.	Bekapcsolva a blokk-entitások állapotának kigyűjtését a kamera látómezeje szerint szűri. Javíthat a teljesítményen, ha a modbetöltőd vagy egy másik mod ezt még nem teszi meg.
+When turned on, display entities without a bounding box will get assigned a default bounding box for culling purposes. This can improve performance for maps/servers that do not configure their display entities correctly, but can cause visual issues.	Bekapcsolva a befoglaló doboz nélküli megjelenítő lények alapértelmezett dobozt kapnak a kivágáshoz. Javíthat a teljesítményen olyan térképeken és szervereken, amelyek rosszul állítják be a megjelenítő lényeiket, de látványhibákat okozhat.
+When turned on, leaves will be treated as solid for culling purposes. This can improve performance in forests, but also cause visual issues. Useful when setting 'See-Through Leaves' to Off, or using a bushy leaves resource pack.	Bekapcsolva a levelek a kivágás szempontjából tömörnek számítanak. Erdőkben javíthat a teljesítményen, de látványhibákat okozhat. Hasznos, ha az „Átlátszó levelek” ki van kapcsolva, vagy bokros levelű forráscsomagot használsz.
+When you lead a party and host a world, choose what happens when a member asks to join.	Ha te vezeted a partit és megosztod a világodat, itt választhatod ki, mi történjen, amikor egy tag csatlakozni szeretne.
+When you lead a party, let members see lobby scenes captured in your own worlds.	Ha te vezeted a partit, a tagok láthatják a saját világaidban rögzített lobbijeleneteket.
+When zooming, keep the FOV of the hand normal while the world view zooms in.	Nagyításkor a kéz látószöge normál marad, miközben a világ nagyítódik.
+Where the label is placed.	Hol legyen a felirat.
+Where the watermark sits on your screen.	Hol legyen a vízjel a képernyőn.
+Where the widgets sit on the Classic pause screen.	Hol legyenek az elemek a Klasszikus szünetképernyőn.
+Where the widgets sit on the Compact pause screen.	Hol legyenek az elemek a Kompakt szünetképernyőn.
+Whether Line Distance and Cursor Range is calculated using a circle or a square.	A vonaltávolságot és a kurzor hatótávolságát körrel vagy négyzettel számolja.
+Whether to render a background behind the nametag	Legyen-e háttér a névtábla mögött
+Whether to show your own nametag	Látszódjon-e a saját névtáblád
+Which messages are shown in chat.	Mely üzenetek jelenjenek meg a chatben.
+White Ash	Fehér hamu
+White Smoke	Fehér füst
+Whose cosmetics can play sounds. Own means only yours.	Kiknek a kozmetikumai adhatnak hangot. A Saját csak a tiédet jelenti.
+Widget position	Elemek helyzete
+Wild wolves show breeding hearts but do not breed\nOnly initiate breeding if the wolf is tamed.	A vad farkasok szaporodási szíveket mutatnak, de nem szaporodnak\nCsak a megszelídített farkas kezd szaporodni.
+Wings	Szárnyak
+Witch Spell	Boszorkányvarázslat
+With Sodium on OpenGL, has the GPU read terrain draw commands from a buffer instead of passing each one through the driver.	Sodiummal OpenGL-en a videókártya pufferből olvassa a terep rajzolási parancsait, nem egyenként kapja őket az illesztőprogramon át.
+With Sodium, draws each terrain face direction's quads nearest plane first so the GPU shades fewer hidden faces. Applies to sections built after the change.	Sodiummal a terep minden lapirányának négyszögeit a legközelebbi síktól kezdve rajzolja, így a videókártya kevesebb rejtett lapot árnyal. A változtatás után épített szeletekre érvényes.
+With vsync off on Vulkan, takes the next screen image right after the GPU wait instead of after the client tick.	Vulkanon kikapcsolt vsyncnél a következő képernyőképet közvetlenül a videókártyára várás után kéri le, nem a kliens tick után.
+Wither Skull	Wither-koponya
+Wrong position passed to getCollisionShape from CampfireBlock#isSmokingBlockAt	Rossz pozíciót kap a getCollisionShape a CampfireBlock#isSmokingBlockAt hívásból
+X Axis	X tengely
+Xaero's Minimap HUD Caching	Xaero's Minimap HUD gyorsítótárazása
+Xaero's Radar Icon Caching	Xaero's radarikonok gyorsítótárazása
+Xaero's World Map Region Throttling	Xaero's World Map régiófrissítés ritkítása
+Y Axis	Y tengely
+Yaw	Elfordulás
+Yes this is some beautiful tooltip\nOh and this is the second line!	Igen, ez egy gyönyörű súgószöveg\nÉs ez a második sora!
+You can view through blocks on small scales (near plane clipping)	Kis léptékben át lehet látni a blokkokon (közeli sík vágása)
+Your normal sneak key also untoggles sneaking.	A szokásos lopakodás billentyűje is kikapcsolja a lopakodást.
+Your normal sprint key also untoggles sprinting.	A szokásos futás billentyűje is kikapcsolja a futást.
+Z Axis	Z tengely
+Zombies breaking doors do not show break particles	Az ajtót törő zombik nem adnak törésrészecskéket
+Zoom	Nagyítás
+Zoom (Hold)	Nagyítás (nyomva tartva)
+Zoom Amount	Nagyítás mértéke
+Zoom Behavior	Nagyítás viselkedése
+Zoom In Time	Nagyítás ideje
+Zoom In Transition	Nagyítás átmenete
+Zoom Key Behavior	Nagyítás billentyűjének működése
+Zoom Out Time	Kicsinyítés ideje
+Zoom Out Transition	Kicsinyítés átmenete
+Zoom Per Step	Nagyítás lépésenként
+doMobLoot gamerule doesn't prevent foxes from dropping their items	A doMobLoot játékszabály nem akadályozza meg, hogy a rókák eldobják a tárgyaikat
+scales everything in when a screen opens.	képernyő megnyitásakor mindent kicsiből felnagyítva jelenít meg.

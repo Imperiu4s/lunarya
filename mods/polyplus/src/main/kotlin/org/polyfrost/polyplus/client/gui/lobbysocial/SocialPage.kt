@@ -44,7 +44,7 @@ private const val CONNECT_GRACE_MILLIS = 4000L
 private const val POLL_MILLIS = 500L
 
 private fun liveAvailability(deadline: Long): SocialAvailability = when {
-    !PrivacyConsent.allowsOnlineServices() -> SocialAvailability.Declined
+    !PrivacyConsent.allowsSocial() -> SocialAvailability.Declined
     PolyConnection.isConnected -> SocialAvailability.Ready
     System.currentTimeMillis() < deadline -> SocialAvailability.Connecting
     else -> SocialAvailability.SignedOut

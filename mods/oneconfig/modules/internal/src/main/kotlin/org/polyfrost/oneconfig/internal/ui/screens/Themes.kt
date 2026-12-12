@@ -256,7 +256,7 @@ private fun ThemeCard(family: String, variants: List<UITheme>, modifier: Modifie
 }
 
 private val FamilyCaptions = mapOf(
-    "polyfrosted" to "Frosted panels, the OneConfig look",
+    "polyfrosted" to "Frosted panels, the Lunarya look",
     "polyglass" to "See-through glass over your game",
     "minecraft" to "Blocky, like the vanilla menus",
 )

@@ -441,6 +441,17 @@ const MIGRATIONS = [
   CREATE INDEX creator_support_coupon ON creator_support(coupon_id, created_at);
   CREATE INDEX creator_support_ref ON creator_support(ref);
   `,
+  // 4: a kliens barátlistájának tiltásai és a játékbeli állapot (online / láthatatlan)
+  `
+  CREATE TABLE blocks (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    blocked_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, blocked_id)
+  );
+  CREATE INDEX blocks_blocked ON blocks(blocked_id);
+  ALTER TABLE users ADD COLUMN appear_offline INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 let db;

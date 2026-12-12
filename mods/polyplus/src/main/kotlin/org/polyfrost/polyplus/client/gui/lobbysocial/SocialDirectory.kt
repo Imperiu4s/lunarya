@@ -82,7 +82,7 @@ private fun ThreadsColumn(state: SocialPageState, snapshot: SocialSnapshot, modi
                 list::toggleUnread,
             )
             ToggleIconButton(LobbyIcons.SEARCH, list.searching, if (list.searching) "Close search" else "Search conversations", list::toggleSearch)
-            IconButton(
+            if (!org.polyfrost.polyplus.LunaryaOnline.SOCIAL) IconButton(
                 icon = LobbyIcons.PLUS,
                 contentDescription = "New group",
                 onClick = { state.dialog = SocialDialog.NewGroup },
@@ -101,6 +101,10 @@ private fun ThreadsColumn(state: SocialPageState, snapshot: SocialSnapshot, modi
             )
         }
         SelfStatusPicker(Modifier.fillMaxWidth())
+        if (org.polyfrost.polyplus.LunaryaOnline.SOCIAL) {
+            EmptyState("Coming soon", Modifier.weight(1f).fillMaxWidth(), text = "Private and group messages arrive in a later Lunarya update. Friends and parties already work.")
+            return@Column
+        }
         if (snapshot.delegations.isNotEmpty()) ChatAsPicker(state, snapshot)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             list.tabs(snapshot).forEach { entry ->

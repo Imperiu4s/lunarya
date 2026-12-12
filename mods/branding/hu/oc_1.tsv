@@ -1,0 +1,200 @@
+preferences.category.gui	Felület
+preferences.category.advanced	Haladó
+preferences.reduce_transparency.title	Kevesebb átlátszóság
+preferences.reduce_transparency.description	A menü paneljei tömörek lesznek, a háttér elmosása és ragyogása kikapcsol.
+preferences.keybind.title	Lunarya-gyorsbillentyű
+preferences.keybind.description	Ezzel a billentyűvel nyílik a Lunarya menü.
+search.anything	Keress bármire
+search.jump_to_option	Ugrás a beállításhoz
+minimal.settings	Beállítások
+preferences.minimal_keybind.title	Gyorskeresés billentyűje
+preferences.minimal_keybind.description	Egy egyszerű, csak keresősávos Lunarya menüt nyit. Egy találat megnyitásakor teljes menüvé bővül.
+preferences.keybind_closes_gui.title	A billentyű bezárja a menüt
+preferences.keybind_closes_gui.description	Ha a menü vagy a HUD-szerkesztő nyitva van, a Lunarya-billentyű bezárja, ahelyett hogy a kettő között váltana.
+preferences.hud_first.title	Indulás a HUD-szerkesztőben
+preferences.hud_first.description	A Lunarya-billentyű a menü helyett a HUD-szerkesztőt nyitja meg. A modokhoz a képernyő közepén lévő logóra kattintva jutsz. A billentyű újbóli megnyomása is működik, hacsak nem a menük bezárására van állítva.
+preferences.category.hud_editor	HUD-szerkesztő
+preferences.hud_settings_keybind.title	HUD-beállítások megnyitása
+preferences.hud_settings_keybind.description	Megnyitja a HUD-szerkesztőben kijelölt HUD beállításait.
+preferences.hud_visibility_keybind.title	HUD megjelenítése/elrejtése
+preferences.hud_visibility_keybind.description	Ki- vagy bekapcsolja a HUD-szerkesztőben kijelölt HUD-ok láthatóságát.
+preferences.hud_lock_keybind.title	HUD zárolása/feloldása
+preferences.hud_lock_keybind.description	Zárolja vagy feloldja a HUD-szerkesztőben kijelölt HUD-okat.
+preferences.hud_copy_keybind.title	HUD másolása
+preferences.hud_copy_keybind.description	A HUD-szerkesztőben kijelölt HUD-okat a vágólapra másolja.
+preferences.hud_cut_keybind.title	HUD kivágása
+preferences.hud_cut_keybind.description	A HUD-szerkesztőben kijelölt HUD-okat a vágólapra másolja, majd törli őket.
+preferences.hud_paste_keybind.title	HUD beillesztése
+preferences.hud_paste_keybind.description	A vágólapon lévő HUD-okat a mutató helyére illeszti be a HUD-szerkesztőben.
+preferences.hud_duplicate_keybind.title	HUD megkettőzése
+preferences.hud_duplicate_keybind.description	Megkettőzi a HUD-szerkesztőben kijelölt HUD-ot.
+preferences.hud_reset_keybind.title	HUD-beállítások visszaállítása
+preferences.hud_reset_keybind.description	Visszaállítja a HUD-szerkesztőben kijelölt HUD-ok beállításait.
+preferences.hud_delete_keybind.title	HUD törlése
+preferences.hud_delete_keybind.description	Törli a HUD-szerkesztőben kijelölt HUD-okat.
+preferences.hud_select_all_keybind.title	Minden HUD kijelölése
+preferences.hud_select_all_keybind.description	Kijelöli a HUD-szerkesztőben az összes nem zárolt HUD-ot.
+preferences.hud_undo_keybind.title	HUD-módosítás visszavonása
+preferences.hud_undo_keybind.description	Visszavonja a HUD-szerkesztőben végzett utolsó módosítást.
+preferences.hud_redo_keybind.title	HUD-módosítás újra
+preferences.hud_redo_keybind.description	Újra elvégzi a HUD-szerkesztőben utoljára visszavont módosítást.
+preferences.hud_redo_alt_keybind.title	HUD-módosítás újra (másik billentyű)
+preferences.hud_redo_alt_keybind.description	Második gyorsbillentyű a HUD-szerkesztőben utoljára visszavont módosítás újbóli elvégzéséhez.
+preferences.hud_shortcuts_keybind.title	A HUD-szerkesztő gyorsbillentyűi
+preferences.hud_shortcuts_keybind.description	Megnyitja a HUD-szerkesztő gyorsbillentyűinek listáját.
+preferences.hud_shortcuts_alt_keybind.title	A HUD-szerkesztő gyorsbillentyűi (másik billentyű)
+preferences.hud_shortcuts_alt_keybind.description	Második gyorsbillentyű a HUD-szerkesztő gyorsbillentyű-listájának megnyitásához.
+preferences.hud_show_keybind_hints.title	Gyorsbillentyűk mutatása
+preferences.hud_show_keybind_hints.description	A HUD-szerkesztő helyi menüjében minden művelet mellett megjelenik a gyorsbillentyűje.
+preferences.hud_marquee_anim.title	Kijelölőkeret animációja
+preferences.hud_marquee_anim.description	A HUD-ok húzással történő kijelölésekor a kijelölőkeret be- és kiúszik.
+preferences.hud_marquee_anim_duration.title	Kijelölőkeret animációjának hossza (ms)
+preferences.hud_marquee_anim_duration.description	A húzással rajzolt kijelölőkeret elhalványulásának ideje ezredmásodpercben.
+preferences.category.huds	HUD-ok
+preferences.hud_toggle_all_keybind.title	Minden HUD elrejtése
+preferences.hud_toggle_all_keybind.description	Ideiglenesen elrejt minden HUD-ot. Minden HUD-nak saját billentyűje is lehet a Láthatóság beállításai között.
+preferences.hud_toggle_all_mode.title	A HUD-elrejtés módja
+preferences.hud_toggle_all_mode.description	Nyomva tartás: csak addig rejti el a HUD-okat, amíg a billentyűt nyomod. Kapcsoló: minden lenyomásra vált. Gyors lenyomás: egy koppintásra vált, hosszabb nyomva tartás után elengedve pedig visszavált.
+preferences.hud_toggle_all_hold_threshold.title	Nyomva tartási küszöb (ms)
+preferences.hud_toggle_all_hold_threshold.description	Gyors lenyomás módban ennyi ideig kell nyomva tartani a billentyűt ahhoz, hogy elengedéskor visszaváltson.
+preferences.key_mode.held	Nyomva tartás
+preferences.key_mode.toggle	Kapcsoló
+preferences.key_mode.quick_press	Gyors lenyomás
+preferences.background_blur.title	Háttér elmosása
+preferences.background_blur.description	Elmossa a játék hátterét, amíg a Lunarya menü nyitva van.
+preferences.reduced_motion.title	Kevesebb mozgás
+preferences.reduced_motion.description	A csúszó, nagyító és pattogó animációk helyett gyors áttűnéseket használ, a Lunaryában és az erre épülő modokban is.
+preferences.hud_drag_ui_opacity.title	Menü áttetszősége HUD húzásakor
+preferences.hud_drag_ui_opacity.description	Mennyire látszik a Lunarya menü, amíg egy HUD-ot húzol. 0 elrejti, 100 teljesen látható marad.
+preferences.page_opacity.title	Oldal átlátszatlansága
+preferences.page_opacity.description	A Lunarya tartalompaneljének hátterét mennyire takarja. 0 = teljesen átlátszó, 100 = teljesen fedett.
+preferences.sidebar_opacity.title	Oldalsáv átlátszatlansága
+preferences.sidebar_opacity.description	A Lunarya oldalsávjának hátterét mennyire takarja. 0 = teljesen átlátszó, 100 = teljesen fedett.
+preferences.glow_opacity.title	Háttérragyogás erőssége
+preferences.glow_opacity.description	A Lunarya menü mögötti, kiemelőszínű ragyogás erőssége. 0 = rejtett, 100 = teljes.
+preferences.pause_game.title	Játék szüneteltetése
+preferences.pause_game.description	Az egyjátékos világok szünetelnek, amíg a Lunarya menü nyitva van.
+preferences.ui_scale.title	Felület mérete
+preferences.ui_scale.description	A Lunarya menü mérete százalékban. 100 esetén kitölti az ablakot.
+preferences.pixel_grid.title	Pixelrács
+preferences.pixel_grid.description	Kerekíti a felület méretét, hogy a pixeles betűk élesek maradjanak. Automatikusan ezt csak a Minecraft témánál teszi.
+preferences.pixel_grid.auto	Automatikus
+preferences.pixel_grid.always	Mindig
+preferences.pixel_grid.never	Soha
+preferences.remember_last_page.title	Utolsó oldal megjegyzése
+preferences.remember_last_page.description	Ha ennyi időn belül visszatérsz, a legutóbbi oldalad nyílik meg, különben a Modok oldal.
+preferences.remember_last_page.never	Soha
+preferences.remember_last_page.15_seconds	15 másodperc
+preferences.remember_last_page.1_minute	1 perc
+preferences.remember_last_page.5_minutes	5 perc
+preferences.remember_last_page.always	Mindig
+preferences.restore_hud_editor.title	HUD-szerkesztő újranyitása
+preferences.restore_hud_editor.description	Ha legutóbb a HUD-szerkesztőt zártad be, a Lunarya menü helyett az nyílik meg újra.
+preferences.show_opening_page_animation.title	Nyitóoldal animációja
+preferences.show_opening_page_animation.description	A menü első megnyitásakor lejátssza az oldalanimációt.
+preferences.instant_search.title	Azonnali keresés
+preferences.instant_search.description	A menü megnyitásakor és oldalváltáskor a szűrőmezőbe kerül a fókusz.
+preferences.animate_search_results.title	Keresési találatok animációja
+preferences.animate_search_results.description	A találatok megjelenéskor beúsznak, felnagyulnak és a helyükre csúsznak. Kísérleti.
+preferences.search_keybind.title	Szűrés billentyűje
+preferences.search_keybind.description	A Lunarya menüben a szűrőmezőre, a HUD-szerkesztőben a keresésre ugrik.
+preferences.palette_keybind.title	Mindenre keresés billentyűje
+preferences.palette_keybind.description	Megnyitja a keresőt, amely a Lunarya menü bármely pontjáról megtalálja a modokat, beállításokat, billentyűket és oldalakat.
+preferences.show_option_action_buttons.title	További műveletek gomb
+preferences.show_option_action_buttons.description	Az aktív beállítássorokon megjelenik a további műveletek gombja. Ugyanez a menü jobb kattintással is előhívható.
+preferences.category.search	Keresés
+preferences.search_distance.title	Elírás-tűrés
+preferences.search_distance.description	Hány elírás mellett talál még a keresés. 0 esetén csak a pontos egyezést mutatja.
+preferences.category.animations	Animációk
+preferences.opening_animation.title	Nyitási animáció
+preferences.opening_animation.description	Animációt játszik le a Lunarya menü megnyitásakor.
+preferences.closing_animation.title	Zárási animáció
+preferences.closing_animation.description	Animációt játszik le a Lunarya menü bezárásakor.
+preferences.opening_time.title	Nyitási idő
+preferences.opening_time.description	A menü megnyitásának ideje másodpercben. A bezárás ugyanennyi, legfeljebb 0,16 másodperc.
+preferences.show_page_animations.title	Oldalanimációk
+preferences.show_page_animations.description	Animált átmenet az oldalak között.
+preferences.category.sounds	Hangok
+themes.sound_theme.title	Hangtéma
+themes.sound_theme.match	A témához igazodik
+themes.sound_theme.match.caption	A témádat követi, most: %s
+themes.sound_theme.oneconfig	Lunarya
+themes.sound_theme.oneconfig.caption	Lágy, modern felülethangok
+themes.sound_theme.minecraft	Minecraft
+themes.sound_theme.minecraft.caption	A Minecraft klasszikus felülethangjai
+themes.fonts.slot.display	Címsorok
+themes.fonts.slot.mono	Kód
+themes.fonts.slot.pixel	Pixeles betű
+themes.fonts.default	A téma alapértelmezése
+themes.fonts.size	%s méret
+themes.fonts.open_folder	Betűtípusok mappája
+themes.fonts.open_failed	Nem sikerült megnyitni a betűtípusok mappáját
+themes.fonts.rescan	Újrakeresés
+themes.fonts.install_failed	Nem sikerült hozzáadni a betűtípust
+themes.fonts.empty	Húzz TTF, OTF vagy TTC fájlokat egy betűtípus-választóra vagy a betűtípusok mappájába.
+themes.fonts.problem.unsupported_type	A(z) %s nem TTF, OTF vagy TTC betűtípus.
+themes.fonts.problem.missing	Nem található: %s.
+themes.fonts.problem.outside_folder	A(z) %s a mappáján kívülre mutat.
+themes.fonts.problem.too_large	A(z) %s nagyobb 10 MB-nál.
+themes.fonts.problem.unreadable	A(z) %s nem működő betűtípus.
+themes.fonts.problem.family_not_found	Nem található a(z) %s betűtípus.
+themes.fonts.problem.cannot_save	Nem sikerült a(z) %s mentése a betűtípusok mappájába.
+themes.fonts.problem.no_folder	Nincs betűtípus-mappa.
+themes.caption.polyfrosted	Matt panelek, a Lunarya megjelenése
+themes.caption.polyglass	Átlátszó üveg a játék fölött
+themes.caption.minecraft	Kockás, mint az alap menük
+themes.caption.custom	Készíts sajátot bármelyik témából
+themes.tooltip.dark	Sötét
+themes.tooltip.light	Világos
+themes.tooltip.tint.clear	Áttetsző
+themes.tooltip.tint.stained	Színezett
+themes.tooltip.tint.biome	Biom
+themes.tooltip.player_accent	Saját kiemelőszín
+themes.tooltip.custom_new	Új saját téma
+themes.tooltip.custom_copy	Megosztható kód másolása
+themes.tooltip.custom_paste	Téma hozzáadása kódból
+themes.tooltip.custom_reset	Az alaptéma színeinek visszaállítása
+themes.custom	Saját
+themes.custom.name	Név
+themes.custom.name.placeholder	A téma neve
+themes.custom.base	Alap
+themes.custom.base.polyfrosted	Lunarya
+themes.custom.base.polyglass	Üveg
+themes.custom.base.minecraft	Minecraft
+themes.custom.colours	Színek
+themes.custom.colour.background	Háttér
+themes.custom.colour.surface	Felület
+themes.custom.colour.text	Szöveg
+themes.custom.colour.text_secondary	Másodlagos szöveg
+themes.custom.colour.border	Keret
+themes.custom.contrast.text	A szöveg nehezen olvasható ezen a háttéren
+themes.custom.contrast.secondary	A másodlagos szöveg nehezen olvasható ezen a háttéren
+themes.custom.contrast.fix	Javítás
+themes.custom.accent	Kiemelőszín
+themes.custom.accent.player	Saját kiemelőszín
+themes.custom.corners	Sarkok
+themes.custom.corners.rounded	Kerek
+themes.custom.corners.soft	Lágy
+themes.custom.corners.square	Szögletes
+themes.custom.font	Betűtípus
+themes.custom.font.poppins	Poppins
+themes.custom.font.minecraft	Minecraft
+themes.custom.glass	Üveg
+themes.custom.copy	Kód másolása
+themes.custom.copied	Kód kimásolva
+themes.custom.copy_failed	Nem sikerült elérni a vágólapot
+themes.custom.paste	Kód beillesztése
+themes.custom.paste_invalid	Ez nem témakód
+themes.custom.duplicate	Megkettőzés
+themes.custom.copy_name	%s másolata
+themes.custom.copy_name_numbered	%s másolata #%d
+themes.custom.reset	Vissza az alaphoz
+themes.custom.delete	Törlés
+themes.custom.delete_confirm	Kattints újra a törléshez
+themes.custom.import_prompt	Hozzáadod a(z) „%s” témát?
+themes.custom.import	Hozzáadás
+themes.custom.cancel	Mégse
+themes.custom.full	Legfeljebb %d saját témád lehet
+themes.custom.start_from	Kiindulás
+themes.custom.start_from.yours	Saját témáid
+themes.tooltip.make_copy	Saját másolat készítése

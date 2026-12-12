@@ -58,7 +58,7 @@ function readCookie(req, name) {
 }
 
 /** Minden kérésnél: ha van érvényes munkamenet, req.user és req.session beállítva. */
-const LAUNCHER_PATHS = ['/api/auth/me', '/api/auth/logout', '/api/game/'];
+const LAUNCHER_PATHS = ['/api/auth/me', '/api/auth/logout', '/api/game/', '/api/plus/'];
 
 export function loadUser(req, _res, next) {
   let token = null;

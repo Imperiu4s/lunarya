@@ -37,6 +37,7 @@ import org.polyfrost.design.ui.internal.themes.LocalTheme
 import org.polyfrost.oneconfig.api.ui.v1.ModSortMode
 import org.polyfrost.oneconfig.api.ui.v1.ModSortModes
 import org.polyfrost.oneconfig.internal.ui.api.ModSortStore
+import org.polyfrost.oneconfig.internal.ui.components.LunaryaText
 import org.polyfrost.oneconfig.internal.ui.components.Text
 import org.polyfrost.oneconfig.internal.ui.components.translated
 
@@ -53,7 +54,7 @@ private fun ModSortMode.label(): String = when (id) {
     ModSortStore.ALPHABETICAL -> translated("oneconfig.mods.sort.alphabetical", title)
     ModSortStore.ENABLED_FIRST -> translated("oneconfig.mods.sort.enabled_first", title)
     ModSortStore.DISABLED_FIRST -> translated("oneconfig.mods.sort.disabled_first", title)
-    else -> title
+    else -> LunaryaText.of(title)
 }
 
 private fun ModSortMode.hint(): String? = when (id) {
@@ -101,8 +102,8 @@ fun ModSortControl(modifier: Modifier = Modifier) {
             expanded = confirming,
             onDismiss = { confirming = false },
             text = translated("oneconfig.mods.sort.confirm.title", "Sort by %s?", mode.label()) +
-                " " + mode.confirmation.orEmpty(),
-            confirmLabel = mode.confirmLabel ?: translated("oneconfig.mods.sort.confirm", "Switch"),
+                " " + mode.confirmation?.let(LunaryaText::of).orEmpty(),
+            confirmLabel = mode.confirmLabel?.let(LunaryaText::of) ?: translated("oneconfig.mods.sort.confirm", "Switch"),
             onConfirm = { apply(mode) },
             style = ControlStyle.Primary,
             placement = Placement.BelowEnd,

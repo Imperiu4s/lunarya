@@ -1,0 +1,180 @@
+mods.toggle.unavailable	Ez a mod nem kapcsolható ki és be.
+mods.sort.custom	Saját sorrend
+mods.sort.custom.hint	Húzással rendezheted a kártyákat
+mods.sort.alphabetical	Név szerint, A–Z
+mods.sort.enabled_first	Bekapcsoltak elöl
+mods.sort.disabled_first	Kikapcsoltak elöl
+mods.sort.button	Modok rendezése: %s
+mods.sort.tooltip	Rendezés: %s
+mods.sort.confirm.title	Rendezés: %s?
+mods.sort.confirm	Váltás
+modconfig.unknown	A mod nem található
+modconfig.unknown.text	Nincs betöltve %s azonosítójú mod.
+modconfig.external	Ennek a modnak saját beállítási képernyője van.
+modconfig.external.open	Beállítások megnyitása
+modconfig.own	Ez a mod maga kezeli a beállításait.
+preview.show	Előnézet megjelenítése
+preview.hide	Előnézet elrejtése
+preview.larger	Előnézet nagyítása
+preview.smaller	Előnézet kicsinyítése
+preferences.empty	Nincsenek beállítások
+search.other	Egyéb
+sidebar.notifications	Értesítések
+menu.option.unbind	Billentyű törlése
+option.more_actions	További műveletek. Gyorsabb: jobb kattintás a beállításon.
+option.more_actions.changed	További műveletek. Eltér az alapértéktől. Gyorsabb: jobb kattintás a beállításon.
+config.section.count	%s beállítás
+config.section.count.one	1 beállítás
+keybinds.section.count	%s billentyű
+keybinds.section.count.one	1 billentyű
+keybind.conflicts	Ütközik ezzel: %s
+keymap.title	Billentyűzet és egér
+keymap.hint	Vidd a mutatót egy billentyűre, és látod, mire való. Kattints rá a módosításhoz.
+keymap.legend.bound	Használt
+keymap.legend.conflict	Ütköző
+keymap.legend.free	Szabad
+keymap.layout.auto	Automatikus (%s)
+keymap.layout.us	Amerikai QWERTY
+keymap.layout.uk	Brit QWERTY
+keymap.layout.azerty	Francia AZERTY
+keymap.layout.qwertz	Német QWERTZ
+keymap.layout.dvorak	Dvorak
+keymap.layout.colemak	Colemak
+keymap.unavailable	A Minecraft nem tudja használni ezt a billentyűt
+keymap.unbound	Ezt a billentyűt még semmi sem használja
+keymap.tooltip.conflict	Ezek közül néhány ütközik
+keymap.bound_one	1 funkció használja
+keymap.bound_many	%s funkció használja
+keymap.more	és még %s
+keymap.click	Kattints a módosításhoz
+keymap.click_free	Kattints, és rendelj hozzá valamit
+keymap.add	Funkció rendelése ehhez: %s
+keymap.search	Billentyűk keresése
+keymap.hold	Nyomva tartás
+keymap.no_results	Nincs találat
+keymap.not_bound	Nincs beállítva
+keymap.single_key	%s, csak egyetlen billentyű
+keymap.clash	%s, ütközik
+keymap.space	Szóköz
+keymap.close	Bezárás
+keymap.unbind	Billentyű törlése
+keymap.mouse.left	Bal kattintás
+keymap.mouse.right	Jobb kattintás
+keymap.mouse.middle	Középső kattintás
+keymap.mouse.back	Vissza gomb
+keymap.mouse.forward	Előre gomb
+list.move_up	Feljebb
+list.move_down	Lejjebb
+list.move_up.shortcut	Alt+Fel
+list.move_down.shortcut	Alt+Le
+list.duplicate	Megkettőzés
+list.insert_above	Beszúrás fölé
+list.remove	Eltávolítás
+list.edit	Szerkesztés
+list.entry	%s. elem
+notifications.empty	Nincs új értesítés.
+notifications.dismiss	Elvetés
+notifications.copy	Szöveg másolása
+notifications.clear_all	Minden értesítés törlése
+notifications.unread	Olvasatlan
+sidebar.notifications.unread	Olvasatlan értesítések
+changelog.modrinth.close	Bezárás
+profiles.open_folder.failed	Nem sikerült megnyitni a profilok mappáját
+profiles.action_failed	A profilművelet nem sikerült
+profiles.loading	Profilok betöltése
+profiles.load_failed	Nem sikerült betölteni a profilokat
+profiles.no_favorites	Nincsenek kedvenc profilok.
+profiles.nomatch	Egy profil sem illik erre: „%s”
+profiles.default	Alapértelmezett
+profiles.tab.all	Összes
+profiles.tab.favorited	Kedvencek
+profiles.separate_controls.label	Külön irányítás profilonként
+profiles.separate_controls.tooltip	Minden profil saját Minecraft-irányítást tárol.
+profiles.open_folder.menu	Profilok mappájának megnyitása
+profiles.import	Profil importálása…
+profiles.import.title	Profil importálása
+profiles.import.not_zip	Válassz egy Lunaryából exportált .zip fájlt.
+profiles.import.exists	Már van „%s” nevű profil. Nevezd át a fájlt, és próbáld újra.
+profiles.import.invalid	Ez a fájl nem Lunarya-profil.
+profiles.import.file_exists	A profilok mappájában már van „%s” nevű fájl. Nevezd át az egyiket, és próbáld újra.
+profiles.keybind.title	Profilbillentyű
+profiles.keybind.text	Játék közben bárhol megnyomva erre a profilra váltasz.
+profiles.keybind.done	Kész
+profiles.export.title	Profil exportálása
+profiles.export.filter	Zip-archívum
+profiles.busy.title	Profilmódosítások alkalmazása…
+profiles.busy.text	A játék nem reagál, amíg ez be nem fejeződik.
+profiles.new	Új profil
+profiles.create	Profil létrehozása
+profiles.options	Profilbeállítások
+profiles.name_placeholder	A profil neve
+profiles.name_required	Adj meg egy nevet
+profiles.rename.title	Profil átnevezése
+profiles.clone.title	Profil klónozása
+profiles.menu.rename	Átnevezés
+profiles.menu.clone	Klónozás
+profiles.menu.switch	Váltás erre a profilra
+profiles.menu.keybind	Billentyű módosítása
+profiles.menu.export_zip	Exportálás zip-be…
+profiles.menu.icon	Ikon módosítása
+profiles.menu.delete	Törlés
+profiles.delete.title	Törlöd a profilt?
+profiles.delete.text	A(z) „%s” profil és minden beállítása törlődik.
+profiles.delete.confirm	Profil törlése
+hud.panel.arrange	Elrendezés
+hud.panel.group_background	Közös háttér a csoportnak
+hud.panel.text	Szöveg
+hud.panel.font	Betűtípus
+hud.panel.size	Méret
+hud.panel.modifiers	Módosítók
+hud.panel.weight	Vastagság
+hud.panel.case	Kis- és nagybetűk
+hud.panel.color	Szín
+hud.panel.shadow	Árnyék
+hud.panel.mode.normal	Normál
+hud.panel.mode.full	Teljes
+hud.panel.shadow_color	Árnyék színe
+hud.panel.text_color	Szöveg színe
+hud.panel.background	Háttér
+hud.panel.radius	Lekerekítés
+hud.panel.merge	Összevonás a szomszédokkal
+hud.panel.mode.diagonal	Átlós
+hud.panel.keep_hidden	Rejtve marad
+hud.panel.border	Keret
+hud.panel.border_size	Keret vastagsága
+hud.panel.border_color	Keret színe
+hud.panel.mode.off	Ki
+hud.panel.position_scale	Helyzet és méretarány
+hud.panel.position	Helyzet
+hud.panel.lock_position	Helyzet zárolása
+hud.panel.scale	Méretarány
+hud.panel.follow_gui_scale	A felület méretarányát követi
+hud.panel.reset_to_follow	Helyzet visszaállítása a követéshez
+hud.panel.size_alignment	Méret és igazítás
+hud.panel.static_size	Rögzített méret
+hud.panel.width	Szélesség
+hud.panel.height	Magasság
+hud.panel.anchor	Rögzítési pont
+hud.panel.content_alignment	Tartalom igazítása
+hud.panel.content_alignment.hint	A tartalom igazítása a rögzített dobozon belül
+hud.alignment.top_left	Bal felül
+hud.alignment.top	Felül
+hud.alignment.top_right	Jobb felül
+hud.alignment.left	Balra
+hud.alignment.center	Középen
+hud.alignment.right	Jobbra
+hud.alignment.bottom_left	Bal alul
+hud.alignment.bottom	Alul
+hud.alignment.bottom_right	Jobb alul
+hud.panel.anchor.hint	Ezt a sarkot vagy élt a helyén tartja;\na HUD csak ettől távolodva nő
+hud.panel.padding	Belső margó
+hud.panel.horizontal	Vízszintes
+hud.panel.vertical	Függőleges
+hud.panel.per_side	Oldalanként
+hud.panel.left	Bal
+hud.panel.right	Jobb
+hud.panel.top	Felső
+hud.panel.bottom	Alsó
+hud.panel.visibility	Láthatóság
+hud.panel.show_in_f3	Megjelenítés az F3 képernyőn
+hud.panel.show_in_tab	Megjelenítés a Tab-listában

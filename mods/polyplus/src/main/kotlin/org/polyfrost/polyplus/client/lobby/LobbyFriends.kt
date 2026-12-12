@@ -55,7 +55,7 @@ object LobbyFriends {
     private var ticks = 0
 
     fun refresh() {
-        if (PrivacyConsent.allowsOnlineServices()) FriendsRepository.refreshAll()
+        if (PrivacyConsent.allowsSocial()) FriendsRepository.refreshAll()
     }
 
     fun tick() {
@@ -65,7 +65,7 @@ object LobbyFriends {
     }
 
     fun cast(): LobbyCast {
-        if (!PrivacyConsent.allowsOnlineServices()) return EMPTY
+        if (!PrivacyConsent.allowsSocial()) return EMPTY
         val members = PartyRepository.party.value?.members.orEmpty()
         val figures = PartyScene.figures().orEmpty()
         val party = figures.map { it.player }

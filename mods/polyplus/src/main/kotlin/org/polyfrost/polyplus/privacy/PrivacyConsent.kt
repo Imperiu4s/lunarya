@@ -67,6 +67,10 @@ object PrivacyConsent {
         latestPrivacyVersion = privacy
     }
 
+    /** Lunarya: a barátok és a parti (a Központon át, Lunarya-fiókkal) vagy a teljes online mód */
+    @JvmStatic
+    fun allowsSocial(): Boolean = org.polyfrost.polyplus.LunaryaOnline.SOCIAL || allowsOnlineServices()
+
     @JvmStatic
     fun allowsOnlineServices(): Boolean = org.polyfrost.polyplus.LunaryaOnline.ENABLED && when (state()) {
         State.ACCEPTED -> true

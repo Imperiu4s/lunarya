@@ -342,7 +342,7 @@ private fun SearchResults(state: SocialPageState, list: SocialListState, snapsho
 @Composable
 private fun GroupsBody(state: SocialPageState, list: SocialListState, snapshot: SocialSnapshot, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Inset)) {
-        TextButton(
+        if (!org.polyfrost.polyplus.LunaryaOnline.SOCIAL) TextButton(
             text = "New group",
             icon = LobbyIcons.PLUS,
             onClick = { state.dialog = SocialDialog.NewGroup },

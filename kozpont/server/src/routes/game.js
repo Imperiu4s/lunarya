@@ -201,8 +201,13 @@ profileRouter.get('/profiles', (req, res) => {
   res.json({ profiles: rows.map(profile) });
 });
 
+/** Játékos profilja név vagy UUID alapján (a launcher a UUID-dal kéri a skint). */
 profileRouter.get('/profile/:username', (req, res) => {
-  const u = q.get('SELECT * FROM users WHERE username_lower = ?', String(req.params.username).toLowerCase());
+  const ref = String(req.params.username).trim();
+  const hex = ref.replaceAll('-', '').toLowerCase();
+  const u = /^[0-9a-f]{32}$/.test(hex)
+    ? q.get('SELECT * FROM users WHERE uuid = ?', `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`)
+    : q.get('SELECT * FROM users WHERE username_lower = ?', ref.toLowerCase());
   if (!u) fail(404, 'Nincs ilyen játékos.');
   res.set('Cache-Control', 'public, max-age=60');
   res.json(profile(u));

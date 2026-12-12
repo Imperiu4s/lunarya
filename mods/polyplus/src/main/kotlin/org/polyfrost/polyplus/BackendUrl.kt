@@ -5,7 +5,7 @@ enum class BackendUrl(private val defaultUrl: String) {
     STAGING(LunaryaOnline.PLUS_URL),
     LOCAL("http://localhost:8080");
 
-    val url: String get() = OVERRIDE ?: defaultUrl
+    val url: String get() = OVERRIDE ?: LunaryaOnline.SOCIAL_API ?: defaultUrl
 
     override fun toString(): String {
         return url
